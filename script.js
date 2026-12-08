@@ -38,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initPalette();
     initKeyboard();
     initDropzone();
+    initCadLazy();
 
     const initialTab = window.location.hash.replace('#', '');
     switchTab(VALID_TABS.includes(initialTab) ? initialTab : 'about', false);
@@ -346,6 +347,7 @@ function initCursor() {
 
     const hoverSel = 'a, button, label, input, [data-cursor], .chip, .tile, td.flag, .risk-note';
     document.addEventListener('pointerover', e => {
+        document.body.classList.toggle('cursor-native', !!e.target.closest('[data-cursor-native]'));
         const labelEl = e.target.closest('[data-cursor-label]');
         if (labelEl) {
             label.textContent = labelEl.dataset.cursorLabel;
@@ -940,4 +942,24 @@ function showToast(message) {
         toast.classList.remove('is-in');
         setTimeout(() => toast.remove(), 400);
     }, 3200);
+}
+
+/* ---------- CAD viewer (lazy: three.js + model load only when the viewer approaches) ---------- */
+function initCadLazy() {
+    const root = document.getElementById('cad-viewer');
+    if (!root) return;
+    let started = false;
+    const io = new IntersectionObserver(entries => {
+        if (started || !entries.some(e => e.isIntersecting)) return;
+        started = true;
+        io.disconnect();
+        import('./cad-viewer.js')
+            .then(m => m.initCadViewer(root))
+            .catch(() => {
+                root.classList.add('cad-failed');
+                const t = root.querySelector('.cad-load-text');
+                if (t) t.textContent = 'The 3D viewer could not start in this browser.';
+            });
+    }, { rootMargin: '600px 0px' });
+    io.observe(root);
 }

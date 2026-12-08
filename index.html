@@ -26,6 +26,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <!-- Lucide Icons (pinned) -->
     <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+    <!-- three.js (loaded on demand by the CAD viewer) -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+            }
+        }
+    </script>
     <!-- Portfolio Stylesheet -->
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
@@ -699,6 +708,61 @@
                                 </div>
                                 <p class="fig-cap">Figure 4 — CAD Density & Cost Analysis (1:7.87 Scale)</p>
                             </div>
+                        </div>
+
+                        <!-- INTERACTIVE CAD MODEL -->
+                        <div class="card card-pad-lg cad-card" data-reveal id="cad-viewer" data-model="assets/cad/solar-ac-assembly.glb.gz">
+                            <div class="cad-head">
+                                <div class="stack" style="--gap:10px">
+                                    <span class="eyebrow amber">Prototype 02 • Interactive SolidWorks Assembly</span>
+                                    <h3 class="h3">SolarACAssemb2 — Explore the 3D CAD Model</h3>
+                                </div>
+                                <div class="seg cad-views" role="group" aria-label="Camera view">
+                                    <button type="button" class="cad-view-btn is-active" data-cad-view="iso">Iso</button>
+                                    <button type="button" class="cad-view-btn" data-cad-view="front">Front</button>
+                                    <button type="button" class="cad-view-btn" data-cad-view="side">Side</button>
+                                    <button type="button" class="cad-view-btn" data-cad-view="top">Top</button>
+                                    <button type="button" class="cad-view-btn" data-cad-view="back">Rear</button>
+                                </div>
+                            </div>
+
+                            <div class="cad-body">
+                                <div class="cad-stage" data-cursor-native>
+                                    <div class="cad-loader" aria-live="polite">
+                                        <svg class="cad-ring" viewBox="0 0 40 40" aria-hidden="true"><circle class="cad-ring-track" cx="20" cy="20" r="18"/><circle class="cad-ring-prog" cx="20" cy="20" r="18"/></svg>
+                                        <span class="cad-progress">0%</span>
+                                        <span class="cad-load-text">Loading SolidWorks assembly…</span>
+                                    </div>
+                                    <div class="cad-tooltip" aria-hidden="true"><span class="tt-group"></span><span class="tt-name"></span></div>
+                                    <div class="cad-stage-actions">
+                                        <button type="button" class="cad-icon-btn" data-cad-action="reset" title="Reset view" aria-label="Reset view"><i data-lucide="rotate-ccw"></i></button>
+                                        <button type="button" class="cad-icon-btn" data-cad-action="fullscreen" title="Fullscreen" aria-label="Fullscreen"><i data-lucide="maximize-2"></i></button>
+                                    </div>
+                                    <span class="cad-hint"></span>
+                                    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+                                </div>
+
+                                <aside class="cad-panel">
+                                    <div class="cad-control">
+                                        <label for="cad-explode"><span>Exploded view</span><output data-cad-out="explode">0%</output></label>
+                                        <input type="range" id="cad-explode" data-cad="explode" min="0" max="100" value="0">
+                                    </div>
+                                    <div class="cad-control">
+                                        <label for="cad-section"><span>Section cut</span><output data-cad-out="section">Off</output></label>
+                                        <input type="range" id="cad-section" data-cad="section" min="0" max="100" value="100" style="--fill:100%">
+                                    </div>
+                                    <div class="cad-toggles">
+                                        <button type="button" class="cad-toggle" data-cad-toggle="xray" aria-pressed="false"><span class="sw" aria-hidden="true"></span>X-ray shell</button>
+                                        <button type="button" class="cad-toggle" data-cad-toggle="spin" aria-pressed="true"><span class="sw" aria-hidden="true"></span>Turntable</button>
+                                    </div>
+                                    <div>
+                                        <div class="cad-legend-title"><span>Components</span><span class="caption">click to isolate</span></div>
+                                        <div class="cad-legend"></div>
+                                    </div>
+                                </aside>
+                            </div>
+
+                            <p class="fig-cap">Figure 4b — Declan's SolidWorks assembly (SolarACAssemb2), rendered live from the model's saved display geometry. Drag to orbit, explode the parts, or cut a section to see inside.</p>
                         </div>
 
                         <!-- PROTOTYPE 3 -->
