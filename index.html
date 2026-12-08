@@ -235,7 +235,7 @@
     </div>
 
     <!-- Frutiger Aero Atmospheric Bokeh, Aurora Waves & Scroll-Driven Frosted-Glass Gears (Full-Viewport Background Layer) -->
-    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0 no-print" aria-hidden="true">
+    <div id="aero-gear-layer" class="pointer-events-none fixed inset-0 overflow-hidden z-0 no-print" aria-hidden="true">
         <!-- Sunlit Lens Flare Glow (Top Left) -->
         <div class="absolute -top-28 -left-24 w-[34rem] h-[34rem] rounded-full bg-white/75 dark:bg-sky-500/10 blur-3xl"></div>
         <!-- Eco-Mint & Aqua Bokeh Glow (Top Right) -->
@@ -534,11 +534,11 @@
                         </div>
                     </div>
 
-                    <!-- Right Glossy Profile & Photo Card (4 Cols) -->
+                    <!-- Right Glossy Profile & Photo Card (4 Cols) — Strictly Clean Portrait Frame Across All Breakpoints -->
                     <div class="lg:col-span-4">
                         <div class="tilt-card rounded-3xl border border-white/95 dark:border-slate-800 bg-gradient-to-b from-white/90 via-sky-50/75 to-emerald-50/70 dark:from-slate-900 dark:to-slate-950 p-5 shadow-aero-glass space-y-4 relative overflow-hidden">
-                            <!-- Clean Portrait / Headshot Frame (No Gears Inside) -->
-                            <div class="aspect-square w-full rounded-2xl bg-gradient-to-br from-sky-400 via-cyan-500 to-emerald-400 overflow-hidden relative flex flex-col items-center justify-center text-center p-4 shadow-inner border border-white/80">
+                            <!-- Clean Portrait / Headshot Square (Zero Gears or CAD Rings on Desktop or Mobile) -->
+                            <div id="headshot-frame" class="aspect-square w-full rounded-2xl bg-gradient-to-br from-sky-400 via-cyan-500 to-emerald-400 overflow-hidden relative flex flex-col items-center justify-center text-center p-4 shadow-inner border border-white/80">
                                 <!-- Glossy Aero Top Sheen -->
                                 <div class="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/35 to-transparent pointer-events-none"></div>
 
