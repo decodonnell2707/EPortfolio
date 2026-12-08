@@ -1,10 +1,3 @@
-Here is the updated `index.html` with `ubc-logo-png-transparent.png` placed on a crisp light/high-contrast badge in the header, slightly faster ambient gear rotation, and a custom clickable thumbnail overlay using `TC1.jpg` over the summary YouTube video.
-
-> **Note:** Make sure `ubc-logo-png-transparent.png` and `TC1.jpg` are saved in the same folder as `index.html` (or update their `src` paths if they are inside an `assets/` or `images/` folder).
-
-### `index.html`
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,7 +5,7 @@ Here is the updated `index.html` with `ubc-logo-png-transparent.png` placed on a
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Declan Joseph O'Donnell — Engineering ePortfolio</title>
     <!-- DO Browser Tab Icon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230284c7'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23ffffff' font-family='JetBrains Mono, monospace' font-weight='700' font-size='26' letter-spacing='-1'%3EDO%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230284c7'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-weight='700' font-size='26' letter-spacing='-1'%3EDO%3C/text%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -23,6 +16,18 @@ Here is the updated `index.html` with `ubc-logo-png-transparent.png` placed on a
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Portfolio Stylesheet -->
     <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Guaranteed fixed positioning even before utility classes initialize */
+        #telemetry-hud {
+            position: fixed !important;
+            bottom: 20px !important;
+            left: 20px !important;
+            top: auto !important;
+            right: auto !important;
+            z-index: 40 !important;
+        }
+    </style>
 
     <script>
         tailwind.config = {
@@ -156,14 +161,14 @@ Here is the updated `index.html` with `ubc-logo-png-transparent.png` placed on a
         </div>
     </div>
 
-    <!-- Floating Telemetry Bar (Scroll % removed) -->
-    <aside id="telemetry-hud" class="hidden md:flex fixed bottom-5 left-5 z-40 items-center gap-3 px-4 py-2.5 rounded-xl eng-tile font-mono text-[11px] text-slate-700 dark:text-slate-200 no-print">
+    <!-- Floating Bottom-Left Telemetry Bar -->
+    <aside id="telemetry-hud" class="hidden md:flex items-center gap-3 px-4 py-2.5 rounded-xl eng-tile font-mono text-[11px] text-slate-700 dark:text-slate-200 no-print">
         <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-xs bg-sky-600 dark:bg-sky-400"></span>
             <span id="hud-section-code" class="font-bold text-slate-900 dark:text-white">01 // ABOUT ME</span>
         </div>
         <span class="text-slate-300 dark:text-slate-700">|</span>
-        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to Top" class="inline-flex items-center gap-1 text-slate-900 dark:text-white hover:text-sky-600 dark:hover:text-sky-400 font-bold">
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to Top" class="inline-flex items-center gap-1 text-slate-900 dark:text-white hover:text-sky-600 dark:hover:text-sky-400 font-bold cursor-pointer">
             <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
             <span>TOP</span>
         </button>
@@ -174,8 +179,8 @@ Here is the updated `index.html` with `ubc-logo-png-transparent.png` placed on a
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <div class="flex items-center gap-3">
-                    <button onclick="switchTab('about')" class="flex items-center gap-3 text-left group focus:outline-none" aria-label="UBC Engineering Home">
-                        <!-- UBC Logo on High-Contrast Light Container so Navy & Gold Shield Always Stand Out -->
+                    <button onclick="switchTab('about')" class="flex items-center gap-3 text-left group focus:outline-none cursor-pointer" aria-label="UBC Engineering Home">
+                        <!-- UBC Logo on Crisp Light Container -->
                         <div class="w-10 h-10 rounded-lg bg-white border border-slate-300 dark:border-slate-600 p-1 flex items-center justify-center group-hover:scale-105 transition-transform shadow-xs">
                             <img src="ubc-logo-png-transparent.png" alt="UBC Logo" class="w-full h-full object-contain">
                         </div>
@@ -187,23 +192,23 @@ Here is the updated `index.html` with `ubc-logo-png-transparent.png` placed on a
                 </div>
 
                 <nav class="hidden lg:flex items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800" aria-label="ePortfolio Sections">
-                    <button onclick="switchTab('about')" data-tab="about" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all">About Me</button>
-                    <button onclick="switchTab('design-project')" data-tab="design-project" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5">
+                    <button onclick="switchTab('about')" data-tab="about" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">About Me</button>
+                    <button onclick="switchTab('design-project')" data-tab="design-project" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer">
                         <span class="w-2 h-2 rounded-full bg-amber-500"></span>
                         <span>APSC 169 Design Project</span>
                     </button>
-                    <button onclick="switchTab('reflection')" data-tab="reflection" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all">Personal Reflection</button>
-                    <button onclick="switchTab('experience')" data-tab="experience" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all">Experience & Projects</button>
-                    <button onclick="switchTab('skills')" data-tab="skills" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all">Skills & Education</button>
+                    <button onclick="switchTab('reflection')" data-tab="reflection" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">Personal Reflection</button>
+                    <button onclick="switchTab('experience')" data-tab="experience" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">Experience & Projects</button>
+                    <button onclick="switchTab('skills')" data-tab="skills" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">Skills & Education</button>
                 </nav>
 
                 <div class="flex items-center gap-2">
-                    <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Color Theme" title="Switch Light / Dark Mode" class="eng-btn-secondary p-2">
+                    <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Color Theme" title="Switch Light / Dark Mode" class="eng-btn-secondary p-2 cursor-pointer">
                         <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
                         <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
                     </button>
 
-                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open Navigation Menu" class="lg:hidden eng-btn-secondary p-2">
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open Navigation Menu" class="lg:hidden eng-btn-secondary p-2 cursor-pointer">
                         <i data-lucide="menu" class="w-4 h-4"></i>
                     </button>
                 </div>
@@ -223,7 +228,7 @@ Here is the updated `index.html` with `ubc-logo-png-transparent.png` placed on a
     <main class="relative z-20 flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
 
         <!-- ========================================================= -->
-        <!-- PAGE 1: ABOUT ME (UNBOXED HERO + FLOATING SPEC STRIP)      -->
+        <!-- PAGE 1: ABOUT ME                                          -->
         <!-- ========================================================= -->
         <section id="section-about" class="tab-section print-include space-y-20">
 
@@ -271,15 +276,15 @@ Here is the updated `index.html` with `ubc-logo-png-transparent.png` placed on a
                     </div>
 
                     <div class="flex flex-wrap items-center gap-3.5 pt-1 no-print">
-                        <button onclick="switchTab('design-project')" class="eng-btn-primary inline-flex items-center gap-2 px-5 py-2.5 font-semibold text-sm">
+                        <button onclick="switchTab('design-project')" class="eng-btn-primary inline-flex items-center gap-2 px-5 py-2.5 font-semibold text-sm cursor-pointer">
                             <span>Explore APSC 169 Design Project</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </button>
-                        <button onclick="switchTab('reflection')" class="eng-btn-secondary inline-flex items-center gap-2 px-5 py-2.5 font-semibold text-sm">
+                        <button onclick="switchTab('reflection')" class="eng-btn-secondary inline-flex items-center gap-2 px-5 py-2.5 font-semibold text-sm cursor-pointer">
                             <i data-lucide="video" class="w-4 h-4 text-amber-600"></i>
                             <span>Personal Reflection</span>
                         </button>
-                        <button onclick="copyToClipboard('decodonnell2007@outlook.com', 'Copied decodonnell2007@outlook.com')" class="eng-btn-secondary inline-flex items-center gap-2 px-4 py-2.5 font-mono text-xs font-semibold">
+                        <button onclick="copyToClipboard('decodonnell2007@outlook.com', 'Copied decodonnell2007@outlook.com')" class="eng-btn-secondary inline-flex items-center gap-2 px-4 py-2.5 font-mono text-xs font-semibold cursor-pointer">
                             <i data-lucide="copy" class="w-3.5 h-3.5 text-sky-600"></i>
                             <span>Copy Email</span>
                         </button>
@@ -464,7 +469,7 @@ Here is the updated `index.html` with `ubc-logo-png-transparent.png` placed on a
         </section>
 
         <!-- ========================================================= -->
-        <!-- PAGE 2: APSC 169 DESIGN PROJECT (UNBOXED + BIG STAGES)    -->
+        <!-- PAGE 2: APSC 169 DESIGN PROJECT                             -->
         <!-- ========================================================= -->
         <section id="section-design-project" class="tab-section hidden space-y-20">
 
@@ -511,17 +516,7 @@ Here is the updated `index.html` with `ubc-logo-png-transparent.png` placed on a
 
                     <!-- Summary YouTube Video with Custom Thumbnail (TC1.jpg) Overlay -->
                     <div id="summary-video-box" class="eng-media-frame relative w-full aspect-video bg-slate-900">
-                        <iframe
-                            id="summary-youtube-iframe"
-                            class="absolute inset-0 w-full h-full"
-                            data-src="https://www.youtube.com/embed/QNwazUX_4TI?autoplay=1"
-                            src=""
-                            title="APSC 169 Team L2E-4 — Solar-Powered Window-Mounted AC Summary Video"
-                            frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerpolicy="strict-origin-when-cross-origin"
-                            allowfullscreen>
-                        </iframe>
+                        <div id="summary-youtube-slot" class="absolute inset-0 w-full h-full"></div>
 
                         <button
                             id="summary-thumbnail-overlay"
@@ -611,9 +606,9 @@ Here is the updated `index.html` with `ubc-logo-png-transparent.png` placed on a
                         <div class="flex flex-wrap items-center justify-between gap-3">
                             <span class="font-mono text-xs font-bold text-slate-800 dark:text-slate-200">Figure 2 — Interactive WDM Scenario Explorer</span>
                             <div class="flex items-center gap-1 bg-white dark:bg-slate-900 p-1 rounded-lg border border-slate-200 dark:border-slate-800 font-mono text-[10px]">
-                                <button onclick="updateWdmChart('baseline')" id="wdm-btn-baseline" class="wdm-btn px-3 py-1 rounded-md bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 font-semibold">Baseline</button>
-                                <button onclick="updateWdmChart('space')" id="wdm-btn-space" class="wdm-btn px-3 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900">Space +20%</button>
-                                <button onclick="updateWdmChart('cost')" id="wdm-btn-cost" class="wdm-btn px-3 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900">Cost 50%</button>
+                                <button onclick="updateWdmChart('baseline')" id="wdm-btn-baseline" class="wdm-btn px-3 py-1 rounded-md bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 font-semibold cursor-pointer">Baseline</button>
+                                <button onclick="updateWdmChart('space')" id="wdm-btn-space" class="wdm-btn px-3 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 cursor-pointer">Space +20%</button>
+                                <button onclick="updateWdmChart('cost')" id="wdm-btn-cost" class="wdm-btn px-3 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 cursor-pointer">Cost 50%</button>
                             </div>
                         </div>
 
@@ -927,7 +922,7 @@ Here is the updated `index.html` with `ubc-logo-png-transparent.png` placed on a
 
                     <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
                         <span class="font-mono text-xs text-slate-500">Next: Personal Learning Reflection</span>
-                        <button onclick="switchTab('reflection')" class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-sky-700 dark:text-sky-400 hover:underline">
+                        <button onclick="switchTab('reflection')" class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-sky-700 dark:text-sky-400 hover:underline cursor-pointer">
                             <span>Go to Reflection</span>
                             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                         </button>
@@ -965,7 +960,7 @@ Here is the updated `index.html` with `ubc-logo-png-transparent.png` placed on a
 
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 no-print">
                         <input type="text" id="reflection-video-url" placeholder="Paste YouTube/Vimeo URL..." class="px-3.5 py-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-600 w-full sm:w-64">
-                        <button onclick="embedReflectionVideo()" class="eng-btn-primary px-4 py-2 font-mono text-xs font-semibold shrink-0">
+                        <button onclick="embedReflectionVideo()" class="eng-btn-primary px-4 py-2 font-mono text-xs font-semibold shrink-0 cursor-pointer">
                             Embed Video
                         </button>
                     </div>
@@ -1210,7 +1205,7 @@ Here is the updated `index.html` with `ubc-logo-png-transparent.png` placed on a
                                 <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs text-amber-800 dark:text-amber-300">Prototyping</span>
                                 <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs text-emerald-800 dark:text-emerald-300">Risk & LCA</span>
                             </div>
-                            <button onclick="switchTab('design-project')" class="eng-btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 font-mono text-xs font-semibold">
+                            <button onclick="switchTab('design-project')" class="eng-btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 font-mono text-xs font-semibold cursor-pointer">
                                 <span>Full Case Study</span>
                                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                             </button>
@@ -1421,16 +1416,24 @@ Here is the updated `index.html` with `ubc-logo-png-transparent.png` placed on a
         });
 
         function playSummaryVideo() {
-            const iframe = document.getElementById('summary-youtube-iframe');
+            const slot = document.getElementById('summary-youtube-slot');
             const overlay = document.getElementById('summary-thumbnail-overlay');
-            if (!iframe) return;
+            if (!slot) return;
 
-            const src = iframe.dataset.src || 'https://www.youtube.com/embed/QNwazUX_4TI?autoplay=1';
-            if (!iframe.src) {
-                iframe.src = src;
-            }
+            slot.innerHTML = `
+                <iframe
+                    class="w-full h-full"
+                    src="https://www.youtube.com/embed/QNwazUX_4TI?autoplay=1&rel=0"
+                    title="APSC 169 Team L2E-4 — Solar-Powered Window-Mounted AC Summary Video"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            `;
+
             if (overlay) {
-                overlay.classList.add('hidden');
+                overlay.style.display = 'none';
             }
         }
 
@@ -1626,7 +1629,6 @@ Here is the updated `index.html` with `ubc-logo-png-transparent.png` placed on a
             const progressBar = document.getElementById('scroll-progress-bar');
             const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            // Slightly brisker ambient rotation speeds while preserving scroll drift + rotation
             const gears = [
                 { el: document.getElementById('machined-gear-1'), drift: 0.16, scrollRot: 0.16, idleDegPerSec: 5.5 },
                 { el: document.getElementById('machined-gear-2'), drift: 0.22, scrollRot: -0.24, idleDegPerSec: -7.5 },
@@ -1897,5 +1899,3 @@ Here is the updated `index.html` with `ubc-logo-png-transparent.png` placed on a
     </script>
 </body>
 </html>
-
-```
