@@ -1,3 +1,1883 @@
+Here is the updated `index.html` and `styles.css` with the UBC crest mark in the header, the `DO` SVG favicon, the print-resume buttons and scroll percentage removed, and drop-in / type-in animations on titles and larger subheadings.
+
+### `index.html`
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Declan Joseph O'Donnell — Engineering ePortfolio</title>
+    <!-- DO Browser Tab Icon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230284c7'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23ffffff' font-family='JetBrains Mono, monospace' font-weight='700' font-size='26' letter-spacing='-1'%3EDO%3C/text%3E%3C/svg%3E">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Portfolio Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="eng-grid-bg text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 antialiased selection:bg-sky-600 selection:text-white relative overflow-x-hidden">
+
+    <!-- Cursor Spotlight Aura -->
+    <div id="cursor-aura" class="pointer-events-none fixed inset-0 z-10 no-print" aria-hidden="true"></div>
+
+    <!-- Top Live Scroll Progress Bar -->
+    <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-slate-200/80 dark:bg-slate-800/80 no-print pointer-events-none">
+        <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-sky-600 via-amber-500 to-emerald-600 transition-[width] duration-75 ease-out"></div>
+    </div>
+
+    <!-- Scroll + Ambient Rotating Machined Gears -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0 no-print" aria-hidden="true">
+        <div id="machined-gear-1" class="machined-gear gear-cad absolute -top-10 -right-10 w-80 h-80 sm:w-[27rem] sm:h-[27rem]">
+            <svg viewBox="0 0 240 240" class="w-full h-full" fill="none" stroke="currentColor">
+                <g transform="translate(120,120)">
+                    <g fill="currentColor" opacity="0.25" stroke="currentColor" stroke-width="1.6">
+                        <rect x="-10" y="-114" width="20" height="24" rx="2.5" transform="rotate(0)"/>
+                        <rect x="-10" y="-114" width="20" height="24" rx="2.5" transform="rotate(30)"/>
+                        <rect x="-10" y="-114" width="20" height="24" rx="2.5" transform="rotate(60)"/>
+                        <rect x="-10" y="-114" width="20" height="24" rx="2.5" transform="rotate(90)"/>
+                        <rect x="-10" y="-114" width="20" height="24" rx="2.5" transform="rotate(120)"/>
+                        <rect x="-10" y="-114" width="20" height="24" rx="2.5" transform="rotate(150)"/>
+                        <rect x="-10" y="-114" width="20" height="24" rx="2.5" transform="rotate(180)"/>
+                        <rect x="-10" y="-114" width="20" height="24" rx="2.5" transform="rotate(210)"/>
+                        <rect x="-10" y="-114" width="20" height="24" rx="2.5" transform="rotate(240)"/>
+                        <rect x="-10" y="-114" width="20" height="24" rx="2.5" transform="rotate(270)"/>
+                        <rect x="-10" y="-114" width="20" height="24" rx="2.5" transform="rotate(300)"/>
+                        <rect x="-10" y="-114" width="20" height="24" rx="2.5" transform="rotate(330)"/>
+                    </g>
+                    <circle r="92" stroke-width="2.2"/>
+                    <circle r="76" stroke-width="1.5" stroke-dasharray="6 4"/>
+                    <circle r="56" stroke-width="2"/>
+                    <line x1="-56" y1="0" x2="56" y2="0" stroke-width="2"/>
+                    <line x1="0" y1="-56" x2="0" y2="56" stroke-width="2"/>
+                    <line x1="-39.6" y1="-39.6" x2="39.6" y2="39.6" stroke-width="1.6"/>
+                    <line x1="-39.6" y1="39.6" x2="39.6" y2="-39.6" stroke-width="1.6"/>
+                    <circle r="24" fill="currentColor" fill-opacity="0.14" stroke-width="2.2"/>
+                    <circle r="10" stroke-width="2"/>
+                </g>
+            </svg>
+        </div>
+
+        <div id="machined-gear-2" class="machined-gear gear-solar absolute top-44 right-[15%] w-48 h-48 sm:w-56 sm:h-56">
+            <svg viewBox="0 0 200 200" class="w-full h-full" fill="none" stroke="currentColor">
+                <g transform="translate(100,100)">
+                    <g fill="currentColor" opacity="0.25" stroke="currentColor" stroke-width="1.5">
+                        <rect x="-8" y="-92" width="16" height="20" rx="2" transform="rotate(0)"/>
+                        <rect x="-8" y="-92" width="16" height="20" rx="2" transform="rotate(45)"/>
+                        <rect x="-8" y="-92" width="16" height="20" rx="2" transform="rotate(90)"/>
+                        <rect x="-8" y="-92" width="16" height="20" rx="2" transform="rotate(135)"/>
+                        <rect x="-8" y="-92" width="16" height="20" rx="2" transform="rotate(180)"/>
+                        <rect x="-8" y="-92" width="16" height="20" rx="2" transform="rotate(225)"/>
+                        <rect x="-8" y="-92" width="16" height="20" rx="2" transform="rotate(270)"/>
+                        <rect x="-8" y="-92" width="16" height="20" rx="2" transform="rotate(315)"/>
+                    </g>
+                    <circle r="74" stroke-width="2"/>
+                    <circle r="44" stroke-width="1.8"/>
+                    <line x1="-44" y1="0" x2="44" y2="0" stroke-width="1.8"/>
+                    <line x1="0" y1="-44" x2="0" y2="44" stroke-width="1.8"/>
+                    <circle r="18" fill="currentColor" fill-opacity="0.16" stroke-width="2"/>
+                </g>
+            </svg>
+        </div>
+
+        <div id="machined-gear-3" class="machined-gear gear-eco absolute top-[23rem] -left-14 w-72 h-72 sm:w-96 sm:h-96">
+            <svg viewBox="0 0 240 240" class="w-full h-full" fill="none" stroke="currentColor">
+                <g transform="translate(120,120)">
+                    <g fill="currentColor" opacity="0.22" stroke="currentColor" stroke-width="1.6">
+                        <rect x="-9" y="-108" width="18" height="22" rx="2" transform="rotate(18)"/>
+                        <rect x="-9" y="-108" width="18" height="22" rx="2" transform="rotate(54)"/>
+                        <rect x="-9" y="-108" width="18" height="22" rx="2" transform="rotate(90)"/>
+                        <rect x="-9" y="-108" width="18" height="22" rx="2" transform="rotate(126)"/>
+                        <rect x="-9" y="-108" width="18" height="22" rx="2" transform="rotate(162)"/>
+                        <rect x="-9" y="-108" width="18" height="22" rx="2" transform="rotate(198)"/>
+                        <rect x="-9" y="-108" width="18" height="22" rx="2" transform="rotate(234)"/>
+                        <rect x="-9" y="-108" width="18" height="22" rx="2" transform="rotate(270)"/>
+                        <rect x="-9" y="-108" width="18" height="22" rx="2" transform="rotate(306)"/>
+                        <rect x="-9" y="-108" width="18" height="22" rx="2" transform="rotate(342)"/>
+                    </g>
+                    <circle r="88" stroke-width="2"/>
+                    <circle r="54" stroke-width="1.8"/>
+                    <line x1="-54" y1="0" x2="54" y2="0" stroke-width="1.8"/>
+                    <line x1="0" y1="-54" x2="0" y2="54" stroke-width="1.8"/>
+                    <circle r="20" fill="currentColor" fill-opacity="0.16" stroke-width="2"/>
+                </g>
+            </svg>
+        </div>
+
+        <div id="machined-gear-4" class="machined-gear gear-slate bottom-12 right-[6%] w-56 h-56 sm:w-64 sm:h-64">
+            <svg viewBox="0 0 200 200" class="w-full h-full" fill="none" stroke="currentColor">
+                <g transform="translate(100,100)">
+                    <g fill="currentColor" opacity="0.22" stroke="currentColor" stroke-width="1.5">
+                        <rect x="-8" y="-92" width="16" height="20" rx="2" transform="rotate(0)"/>
+                        <rect x="-8" y="-92" width="16" height="20" rx="2" transform="rotate(45)"/>
+                        <rect x="-8" y="-92" width="16" height="20" rx="2" transform="rotate(90)"/>
+                        <rect x="-8" y="-92" width="16" height="20" rx="2" transform="rotate(135)"/>
+                        <rect x="-8" y="-92" width="16" height="20" rx="2" transform="rotate(180)"/>
+                        <rect x="-8" y="-92" width="16" height="20" rx="2" transform="rotate(225)"/>
+                        <rect x="-8" y="-92" width="16" height="20" rx="2" transform="rotate(270)"/>
+                        <rect x="-8" y="-92" width="16" height="20" rx="2" transform="rotate(315)"/>
+                    </g>
+                    <circle r="74" stroke-width="2"/>
+                    <circle r="42" stroke-width="1.8"/>
+                    <line x1="-42" y1="0" x2="42" y2="0" stroke-width="1.6"/>
+                    <line x1="0" y1="-42" x2="0" y2="42" stroke-width="1.6"/>
+                    <circle r="16" fill="currentColor" fill-opacity="0.16" stroke-width="2"/>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Floating Telemetry Bar (Scroll % removed) -->
+    <aside id="telemetry-hud" class="hidden md:flex fixed bottom-5 left-5 z-40 items-center gap-3 px-4 py-2.5 rounded-xl eng-tile font-mono text-[11px] text-slate-700 dark:text-slate-200 no-print">
+        <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-xs bg-sky-600 dark:bg-sky-400"></span>
+            <span id="hud-section-code" class="font-bold text-slate-900 dark:text-white">01 // ABOUT ME</span>
+        </div>
+        <span class="text-slate-300 dark:text-slate-700">|</span>
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to Top" class="inline-flex items-center gap-1 text-slate-900 dark:text-white hover:text-sky-600 dark:hover:text-sky-400 font-bold">
+            <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+            <span>TOP</span>
+        </button>
+    </aside>
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-40 w-full bg-white/92 dark:bg-slate-950/92 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <button onclick="switchTab('about')" class="flex items-center gap-3 text-left group focus:outline-none" aria-label="UBC Engineering Home">
+                        <!-- UBC Shield / Crest Mark -->
+                        <div class="w-9 h-9 rounded-lg bg-[#002145] dark:bg-[#002145] border border-[#002145] dark:border-sky-500/40 text-white flex items-center justify-center group-hover:scale-105 transition-transform shadow-2xs">
+                            <svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" aria-hidden="true">
+                                <!-- Shield Outline -->
+                                <path d="M8 6.5H28V17.5C28 24.5 18 30.5 18 30.5C18 30.5 8 24.5 8 17.5V6.5Z" fill="#002145" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+                                <!-- Gold Top Bar -->
+                                <path d="M8.8 7.5H27.2V11.2H8.8V7.5Z" fill="#F2A900"/>
+                                <!-- Cross / Quartering Lines -->
+                                <line x1="18" y1="11.2" x2="18" y2="29.6" stroke="#ffffff" stroke-width="1.35"/>
+                                <line x1="8.4" y1="18.5" x2="27.6" y2="18.5" stroke="#ffffff" stroke-width="1.35"/>
+                                <!-- Subtle Wave Accent -->
+                                <path d="M11 21.5C12.5 20.5 14 22.5 15.5 21.5" stroke="#6EC4E8" stroke-width="1.3" stroke-linecap="round"/>
+                                <path d="M20.5 15C22 14 23.5 16 25 15" stroke="#F2A900" stroke-width="1.3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-display font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white block leading-none">Declan O'Donnell</span>
+                            <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400 block mt-1">UBC Okanagan • BASc Engineering</span>
+                        </div>
+                    </button>
+                </div>
+
+                <nav class="hidden lg:flex items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800" aria-label="ePortfolio Sections">
+                    <button onclick="switchTab('about')" data-tab="about" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all">About Me</button>
+                    <button onclick="switchTab('design-project')" data-tab="design-project" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                        <span>APSC 169 Design Project</span>
+                    </button>
+                    <button onclick="switchTab('reflection')" data-tab="reflection" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all">Personal Reflection</button>
+                    <button onclick="switchTab('experience')" data-tab="experience" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all">Experience & Projects</button>
+                    <button onclick="switchTab('skills')" data-tab="skills" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all">Skills & Education</button>
+                </nav>
+
+                <div class="flex items-center gap-2">
+                    <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Color Theme" title="Switch Light / Dark Mode" class="eng-btn-secondary p-2">
+                        <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                    </button>
+
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open Navigation Menu" class="lg:hidden eng-btn-secondary p-2">
+                        <i data-lucide="menu" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1">
+            <button onclick="switchTab('about'); toggleMobileMenu();" data-tab-mobile="about" class="mobile-nav-tab w-full text-left px-3.5 py-2 rounded-lg text-sm font-medium">1. About Me</button>
+            <button onclick="switchTab('design-project'); toggleMobileMenu();" data-tab-mobile="design-project" class="mobile-nav-tab w-full text-left px-3.5 py-2 rounded-lg text-sm font-medium">2. APSC 169 Design Project (Solar AC)</button>
+            <button onclick="switchTab('reflection'); toggleMobileMenu();" data-tab-mobile="reflection" class="mobile-nav-tab w-full text-left px-3.5 py-2 rounded-lg text-sm font-medium">3. Personal Reflection</button>
+            <button onclick="switchTab('experience'); toggleMobileMenu();" data-tab-mobile="experience" class="mobile-nav-tab w-full text-left px-3.5 py-2 rounded-lg text-sm font-medium">4. Experience & Projects</button>
+            <button onclick="switchTab('skills'); toggleMobileMenu();" data-tab-mobile="skills" class="mobile-nav-tab w-full text-left px-3.5 py-2 rounded-lg text-sm font-medium">5. Skills, Education & Certifications</button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="relative z-20 flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+
+        <!-- ========================================================= -->
+        <!-- PAGE 1: ABOUT ME (UNBOXED HERO + FLOATING SPEC STRIP)      -->
+        <!-- ========================================================= -->
+        <section id="section-about" class="tab-section print-include space-y-20">
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="reveal-left is-visible lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 text-sky-800 dark:text-sky-300 font-mono text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-xs bg-emerald-600 dark:bg-emerald-400"></span>
+                        <span>Bachelor of Applied Science • UBC Okanagan (Sept. 2026 – Present)</span>
+                    </div>
+
+                    <div>
+                        <h1 class="heading-drop type-in font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.04]">
+                            Declan Joseph O'Donnell
+                        </h1>
+                        <p class="mt-3 text-lg sm:text-xl font-display font-bold text-sky-700 dark:text-sky-400">
+                            First-Year Engineering Student • CAD/CAM Manufacturing & Sustainable Design
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
+                        <p>
+                            I am a first-year Bachelor of Applied Science (Engineering) student at the <strong class="text-slate-900 dark:text-white font-semibold">University of British Columbia — Okanagan Campus</strong> in Kelowna, BC. My path into engineering grew naturally out of a lifelong fascination with physics, hands-on fabrication, and understanding how mechanical systems work from the shop floor up.
+                        </p>
+                        <p>
+                            Before starting at UBC Okanagan, I graduated from Port Credit Secondary School with a <strong class="text-slate-900 dark:text-white font-semibold">Specialist High Skills Major (SHSM) in Manufacturing</strong> and completed a manufacturing co-op at Westway Machinery Ltd. There, I gained practical experience in Onshape CAD, Mastercam CNC programming, manual milling and lathe operations, and industrial metal-forming machinery—culminating in designing and machining a functional aluminum roller coaster wheel assembly.
+                        </p>
+                        <p>
+                            Alongside manufacturing, I have spent over three years working for the <strong class="text-slate-900 dark:text-white font-semibold">City of Mississauga</strong> as a Lifeguard, Aquatics Instructor, and Deck Coordinator. Leading emergency readiness, deck logistics, and instruction shapes how I approach engineering teams: prioritizing safety, clear communication, structured planning, and calm troubleshooting under pressure.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-y-2 gap-x-6 pt-3 text-xs font-mono text-slate-600 dark:text-slate-300 border-t border-slate-200/80 dark:border-slate-800">
+                        <span class="inline-flex items-center gap-1.5">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-600 dark:text-sky-400"></i>
+                            Kelowna, British Columbia
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
+                            647-676-0870
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <i data-lucide="mail" class="w-3.5 h-3.5 text-sky-600 dark:text-sky-400"></i>
+                            decodonnell2007@outlook.com
+                        </span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3.5 pt-1 no-print">
+                        <button onclick="switchTab('design-project')" class="eng-btn-primary inline-flex items-center gap-2 px-5 py-2.5 font-semibold text-sm">
+                            <span>Explore APSC 169 Design Project</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="switchTab('reflection')" class="eng-btn-secondary inline-flex items-center gap-2 px-5 py-2.5 font-semibold text-sm">
+                            <i data-lucide="video" class="w-4 h-4 text-amber-600"></i>
+                            <span>Personal Reflection</span>
+                        </button>
+                        <button onclick="copyToClipboard('decodonnell2007@outlook.com', 'Copied decodonnell2007@outlook.com')" class="eng-btn-secondary inline-flex items-center gap-2 px-4 py-2.5 font-mono text-xs font-semibold">
+                            <i data-lucide="copy" class="w-3.5 h-3.5 text-sky-600"></i>
+                            <span>Copy Email</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="reveal-right is-visible lg:col-span-5">
+                    <div class="eng-card p-5 space-y-4 border-t-4 border-t-sky-600">
+                        <div class="eng-media-frame aspect-[4/3] w-full bg-slate-900 relative flex flex-col items-center justify-center text-center p-4">
+                            <img id="headshot-preview" src="" alt="Declan Joseph O'Donnell" class="eng-img-zoom hidden absolute inset-0 w-full h-full object-cover z-10">
+
+                            <div id="headshot-fallback" class="relative z-0 flex flex-col items-center justify-center text-slate-200 space-y-2.5">
+                                <div class="w-20 h-20 rounded-xl bg-slate-800 border border-sky-500/40 flex items-center justify-center">
+                                    <i data-lucide="user" class="w-10 h-10 text-sky-400"></i>
+                                </div>
+                                <div>
+                                    <div class="font-display text-sm font-bold text-white">Declan O'Donnell</div>
+                                    <div class="font-mono text-[11px] text-sky-300">UBC Okanagan Engineering</div>
+                                </div>
+                            </div>
+
+                            <label for="headshot-input" class="no-print cursor-pointer absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white/95 dark:bg-slate-900/95 border border-slate-300 dark:border-slate-700 text-[11px] font-mono font-semibold text-slate-800 dark:text-slate-200 hover:border-sky-500 transition-colors">
+                                <i data-lucide="camera" class="w-3.5 h-3.5 text-sky-600"></i>
+                                <span>Add Photo</span>
+                            </label>
+                            <input type="file" id="headshot-input" accept="image/*" class="hidden" onchange="previewHeadshot(event)">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5 font-mono text-xs">
+                            <div class="eng-tile p-3 bg-slate-50/90 dark:bg-slate-950/80">
+                                <span class="text-slate-400 block text-[10px]">CAMPUS</span>
+                                <span class="text-slate-900 dark:text-white font-bold">UBC Okanagan</span>
+                            </div>
+                            <div class="eng-tile p-3 bg-slate-50/90 dark:bg-slate-950/80">
+                                <span class="text-slate-400 block text-[10px]">DESIGN TEAM</span>
+                                <span class="text-sky-700 dark:text-sky-400 font-bold">APSC 169 • L2E-4</span>
+                            </div>
+                            <div class="eng-tile p-3 bg-slate-50/90 dark:bg-slate-950/80">
+                                <span class="text-slate-400 block text-[10px]">CREDENTIALS</span>
+                                <span class="text-slate-900 dark:text-white font-bold">OSSD + SHSM Mfg.</span>
+                            </div>
+                            <div class="eng-tile p-3 bg-slate-50/90 dark:bg-slate-950/80">
+                                <span class="text-slate-400 block text-[10px]">SAFETY CERTS</span>
+                                <span class="text-emerald-700 dark:text-emerald-400 font-bold">8 Active</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Staggered Highlights Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 items-start">
+                <button type="button" onclick="switchTab('design-project')" class="reveal-left eng-card text-left p-6 border-t-4 border-t-amber-500 group cursor-pointer">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-amber-700 dark:text-amber-400 font-bold uppercase tracking-wider">Solar / Thermal</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                    </div>
+                    <div class="mt-3 font-display text-2xl font-extrabold text-slate-900 dark:text-white"><span class="count-up" data-target="3" data-suffix=" Prototypes">3 Prototypes</span></div>
+                    <div class="text-xs font-semibold text-amber-700 dark:text-amber-400 mt-0.5">Solar Window AC</div>
+                    <p class="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">22,200 BTU/h sustainable cooling retrofit & PV bench tests.</p>
+                </button>
+
+                <button type="button" onclick="switchTab('experience')" style="transition-delay: 80ms;" class="reveal-item lg:mt-5 eng-card text-left p-6 border-t-4 border-t-sky-600 group cursor-pointer">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-sky-700 dark:text-sky-400 font-bold uppercase tracking-wider">CAD / CAM / CNC</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-sky-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                    </div>
+                    <div class="mt-3 font-display text-2xl font-extrabold text-slate-900 dark:text-white">6061 Al</div>
+                    <div class="text-xs font-semibold text-sky-700 dark:text-sky-400 mt-0.5">CNC Wheel Assembly</div>
+                    <p class="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Onshape CAD, Mastercam CNC engraving, manual mill & lathe machining.</p>
+                </button>
+
+                <button type="button" onclick="switchTab('experience')" style="transition-delay: 160ms;" class="reveal-item eng-card text-left p-6 border-t-4 border-t-emerald-600 group cursor-pointer">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 font-bold uppercase tracking-wider">Operations</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                    </div>
+                    <div class="mt-3 font-display text-2xl font-extrabold text-slate-900 dark:text-white"><span class="count-up" data-target="3" data-suffix="+ Yrs">3+ Yrs</span></div>
+                    <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5">Aquatics Ops</div>
+                    <p class="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Deck Coordinator, Lifeguard & Instructor with City of Mississauga.</p>
+                </button>
+
+                <button type="button" onclick="switchTab('skills')" style="transition-delay: 240ms;" class="reveal-right lg:mt-5 eng-card text-left p-6 border-t-4 border-t-slate-800 dark:border-t-slate-300 group cursor-pointer">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-slate-700 dark:text-slate-300 font-bold uppercase tracking-wider">Safety & Compliance</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-slate-700 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                    </div>
+                    <div class="mt-3 font-display text-2xl font-extrabold text-slate-900 dark:text-white"><span class="count-up" data-target="8" data-suffix=" Certs">8 Certs</span></div>
+                    <div class="text-xs font-semibold text-slate-700 dark:text-slate-300 mt-0.5">Active Credentials</div>
+                    <p class="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Lockout/Tagout, Confined Space Entry, National Lifeguard & First Aid.</p>
+                </button>
+            </div>
+
+            <!-- Unboxed Editorial Interests + Contact Rail -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pt-2">
+                <div class="reveal-left lg:col-span-8 space-y-6">
+                    <div class="editorial-rule">
+                        <span class="font-mono text-xs text-sky-700 dark:text-sky-400 font-bold uppercase tracking-wider">01.2 • Outside the Shop</span>
+                        <h2 class="heading-drop type-in font-display text-2xl font-bold text-slate-900 dark:text-white mt-0.5">Personal Interests & Motivations</h2>
+                    </div>
+
+                    <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                        Outside of engineering coursework and machine shops, I am drawn to creative storytelling and exploring the outdoors—especially since moving to the Okanagan Valley. These interests directly reinforce how I communicate complex ideas visually and collaborate on multidisciplinary design teams:
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                        <div class="eng-tile p-4 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg bg-sky-600/15 text-sky-700 dark:text-sky-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="camera" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <div class="font-display font-bold text-xs text-slate-900 dark:text-white">Photography</div>
+                                <div class="text-[11px] text-slate-500">Composition & framing</div>
+                            </div>
+                        </div>
+
+                        <div class="eng-tile p-4 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="mountain" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <div class="font-display font-bold text-xs text-slate-900 dark:text-white">Hiking & Travel</div>
+                                <div class="text-[11px] text-slate-500">Okanagan trails</div>
+                            </div>
+                        </div>
+
+                        <div class="eng-tile p-4 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg bg-amber-600/15 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="film" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <div class="font-display font-bold text-xs text-slate-900 dark:text-white">Visual & Film Art</div>
+                                <div class="text-[11px] text-slate-500">Editing & clarity</div>
+                            </div>
+                        </div>
+
+                        <div class="eng-tile p-4 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg bg-slate-700/15 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
+                                <i data-lucide="music" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <div class="font-display font-bold text-xs text-slate-900 dark:text-white">Music</div>
+                                <div class="text-[11px] text-slate-500">Rhythm & focus</div>
+                            </div>
+                        </div>
+
+                        <div class="eng-tile p-4 flex items-center gap-3 sm:col-span-2">
+                            <div class="w-9 h-9 rounded-lg bg-sky-600/15 text-sky-700 dark:text-sky-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="atom" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <div class="font-display font-bold text-xs text-slate-900 dark:text-white">Applied Physics & Prototyping</div>
+                                <div class="text-[11px] text-slate-500">Translating theory into physical mechanisms</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-right lg:col-span-4 eng-card p-8 flex flex-col justify-between space-y-6 no-print border-t-4 border-t-emerald-600">
+                    <div class="space-y-3">
+                        <div class="w-10 h-10 rounded-lg bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 flex items-center justify-center">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </div>
+                        <h2 class="heading-drop type-in font-display text-xl font-bold text-slate-900 dark:text-white">Get in Touch</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Open to engineering co-op opportunities, student design team collaborations, and technical discussions. Feel free to reach out directly by email or phone.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3 pt-2">
+                        <a href="mailto:decodonnell2007@outlook.com" class="eng-tile w-full flex items-center justify-between px-4 py-3 bg-slate-50/80 dark:bg-slate-900/80">
+                            <span class="font-mono text-xs text-slate-800 dark:text-slate-200 truncate">decodonnell2007@outlook.com</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5 text-sky-600 shrink-0"></i>
+                        </a>
+                        <a href="tel:6476760870" class="eng-tile w-full flex items-center justify-between px-4 py-3 bg-slate-50/80 dark:bg-slate-900/80">
+                            <span class="font-mono text-xs text-slate-800 dark:text-slate-200">647-676-0870</span>
+                            <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold">Kelowna / GTA</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 2: APSC 169 DESIGN PROJECT (UNBOXED + BIG STAGES)    -->
+        <!-- ========================================================= -->
+        <section id="section-design-project" class="tab-section hidden space-y-20">
+
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 editorial-rule pb-8">
+                <div class="space-y-4 max-w-3xl">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-3 py-1 rounded-md bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 font-mono text-xs font-semibold">APSC 169 • Sustainable Engineering Design</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-mono text-xs font-semibold">Section L2E • Team #4</span>
+                    </div>
+                    <h1 class="heading-drop type-in font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
+                        Solar-Powered Window-Mounted Air Conditioning Unit
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                        A sustainable, non-invasive residential cooling retrofit engineered for historic European homes facing record-breaking summer heatwaves—combining a 30°-angled integrated photovoltaic roof with grid-backup smart climate control.
+                    </p>
+                </div>
+
+                <div class="eng-tile lg:w-80 shrink-0 p-5 font-mono text-xs space-y-2.5 border-t-4 border-t-amber-500">
+                    <div class="text-amber-700 dark:text-amber-400 font-bold uppercase tracking-wider text-[11px]">Team L2E-4 Roster</div>
+                    <div class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <strong class="text-slate-900 dark:text-white">Declan O'Donnell</strong>, Ben Lockwood, Osagie Aihobaku, Jack Lindstrand, Max Bosch
+                    </div>
+                    <div class="pt-2.5 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400">
+                        <span class="text-emerald-700 dark:text-emerald-400 font-bold">Declan's Leadership Roles:</span><br>
+                        - Report 2 Deliverable Lead<br>
+                        - Report 4 External Comms Lead<br>
+                        - Report 5 Minute-Taker
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="reveal-left lg:col-span-7 diagram-stage p-6 sm:p-8 space-y-5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-xs bg-amber-500"></span>
+                            <h2 class="heading-drop type-in font-display font-bold text-lg text-slate-900 dark:text-white">Project Summary Video</h2>
+                        </div>
+                        <a href="https://youtu.be/QNwazUX_4TI" target="_blank" rel="noopener noreferrer" class="eng-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-xs font-semibold">
+                            <span>Open on YouTube</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+
+                    <div class="eng-media-frame relative w-full aspect-video bg-slate-900">
+                        <iframe
+                            class="absolute inset-0 w-full h-full"
+                            src="https://www.youtube.com/embed/QNwazUX_4TI"
+                            title="APSC 169 Team L2E-4 — Solar-Powered Window-Mounted AC Summary Video"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <strong class="text-slate-900 dark:text-slate-200">Figure 1 — Executive Video Walkthrough:</strong> Team L2E-4's visual summary tracing our engineering problem definition, weighted decision matrix selection, 3D CAD geometry, and physical solar-powered airflow validation.
+                    </p>
+                </div>
+
+                <div class="reveal-right lg:col-span-5 space-y-6">
+                    <div class="space-y-3">
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-mono text-[11px] font-semibold">
+                            <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                            <span>HOMEOWNER & COMMUNITY CONTEXT</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">Why It Matters (Plain-Language Overview)</h3>
+                        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                            During the summer of 2026, severe European heatwaves caused over <strong>35,000 excess heat-related deaths</strong>, disproportionately affecting seniors living in historic brick and concrete homes built to trap winter heat rather than release summer heat. Installing central ductwork costs €5,500–€8,500 and damages heritage facades.
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                            Our unit mounts directly in a standard window in under a day without ductwork. A built-in rooftop solar panel generates clean electricity during peak afternoon sun—when cooling is needed most—while seamlessly switching to home grid power on cloudy days via simple physical dials or a smartphone app.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3.5 pt-1 font-mono text-xs">
+                        <div class="eng-tile p-4">
+                            <span class="text-slate-500 block text-[10px]">COOLING OUTPUT</span>
+                            <span class="font-bold text-slate-900 dark:text-white text-base"><span class="count-up" data-target="22200" data-comma="true">22,200</span> BTU/h</span>
+                        </div>
+                        <div class="eng-tile p-4">
+                            <span class="text-slate-500 block text-[10px]">PEAK PV OFFSET</span>
+                            <span class="font-bold text-amber-700 dark:text-amber-400 text-base">~<span class="count-up" data-target="112">112</span> W</span>
+                        </div>
+                        <div class="eng-tile p-4">
+                            <span class="text-slate-500 block text-[10px]">INSTALL COST</span>
+                            <span class="font-bold text-slate-900 dark:text-white text-base">~€700</span>
+                        </div>
+                        <div class="eng-tile p-4">
+                            <span class="text-slate-500 block text-[10px]">ACOUSTIC / GRADE</span>
+                            <span class="font-bold text-emerald-700 dark:text-emerald-400 text-base">&lt;40 dB • B+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 1: WDM -->
+            <div class="reveal-item space-y-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 editorial-rule">
+                    <div>
+                        <span class="font-mono text-xs text-sky-700 dark:text-sky-400 font-bold uppercase tracking-wider">Phase 01 • Ideation & Quantitative Selection</span>
+                        <h2 class="heading-drop type-in font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-0.5">From 20 C-Sketch Concepts to Weighted Decision Matrix</h2>
+                    </div>
+                    <span id="wdm-winner-badge" class="font-mono text-xs px-3.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-bold self-start sm:self-center">
+                        Winner: Solution 4 (83.7 / 100)
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-5 space-y-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <p>
+                            Using silent rotational <strong>C-Sketching</strong> and structured brainstorming, our team generated <strong>20 initial concepts</strong> spanning passive shading, green roofs, cold rooms, and hybrid AC systems. After binary pass/fail screening against EU heritage aesthetics, zero-ductwork compatibility, and cost limits, 6 shortlisted concepts were ranked via pairwise comparison and individual voting.
+                        </p>
+                        <p>
+                            We evaluated the top three finalists—<strong>Solution 2</strong> (Interior Wall-Mounted AC), <strong>Solution 4</strong> (Solar-Powered Window-Mounted AC), and <strong>Solution 5</strong> (Portable AC with Ice Maker)—across five stakeholder-weighted criteria: <em>Cooling Effectiveness (30%)</em>, <em>Environmental Impact (20%)</em>, <em>Cost to Install (20%)</em>, <em>Maintenance & Running Cost (20%)</em>, and <em>Space Impediment (10%)</em>.
+                        </p>
+                        <p>
+                            <strong>Sensitivity Analysis Verification:</strong> Use the scenario toggles inside the wide chart stage to test weight shifts—even at 50% installation cost or 30% low floor-space weight, Solution 4 leads decisively.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-7 diagram-stage p-7 sm:p-9 space-y-6">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <span class="font-mono text-xs font-bold text-slate-800 dark:text-slate-200">Figure 2 — Interactive WDM Scenario Explorer</span>
+                            <div class="flex items-center gap-1 bg-white dark:bg-slate-900 p-1 rounded-lg border border-slate-200 dark:border-slate-800 font-mono text-[10px]">
+                                <button onclick="updateWdmChart('baseline')" id="wdm-btn-baseline" class="wdm-btn px-3 py-1 rounded-md bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 font-semibold">Baseline</button>
+                                <button onclick="updateWdmChart('space')" id="wdm-btn-space" class="wdm-btn px-3 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900">Space +20%</button>
+                                <button onclick="updateWdmChart('cost')" id="wdm-btn-cost" class="wdm-btn px-3 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900">Cost 50%</button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-5 py-2">
+                            <div class="space-y-2">
+                                <div class="flex justify-between font-mono text-xs sm:text-sm">
+                                    <span class="font-bold text-sky-700 dark:text-sky-400">Solution 4: Solar Window-Mounted AC</span>
+                                    <span id="wdm-score-s4" class="font-bold text-sky-700 dark:text-sky-400">83.7 / 100</span>
+                                </div>
+                                <div class="w-full h-5 bg-slate-200 dark:bg-slate-800 rounded-sm overflow-hidden">
+                                    <div id="wdm-bar-s4" class="h-full bg-gradient-to-r from-sky-600 to-amber-500 transition-all duration-500 ease-out" style="width: 83.7%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <div class="flex justify-between font-mono text-xs sm:text-sm">
+                                    <span class="font-medium text-slate-700 dark:text-slate-300">Solution 2: Interior Wall-Mounted AC</span>
+                                    <span id="wdm-score-s2" class="font-semibold text-slate-600 dark:text-slate-400">60.3 / 100</span>
+                                </div>
+                                <div class="w-full h-3.5 bg-slate-200 dark:bg-slate-800 rounded-sm overflow-hidden">
+                                    <div id="wdm-bar-s2" class="h-full bg-slate-500 dark:bg-slate-600 transition-all duration-500 ease-out" style="width: 60.3%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <div class="flex justify-between font-mono text-xs sm:text-sm">
+                                    <span class="font-medium text-slate-700 dark:text-slate-300">Solution 5: Portable Ice-Maker AC</span>
+                                    <span id="wdm-score-s5" class="font-semibold text-slate-600 dark:text-slate-400">49.3 / 100</span>
+                                </div>
+                                <div class="w-full h-3.5 bg-slate-200 dark:bg-slate-800 rounded-sm overflow-hidden">
+                                    <div id="wdm-bar-s5" class="h-full bg-slate-400 dark:bg-slate-700 transition-all duration-500 ease-out" style="width: 49.3%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p id="wdm-caption" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 pt-3 border-t border-slate-200 dark:border-slate-800">
+                            Weights: Cooling 30% • Env. Impact 20% • Install Cost 20% • Maint/Run 20% • Space 10%
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: THREE PROTOTYPES -->
+            <div class="space-y-12">
+                <div class="reveal-item flex flex-col sm:flex-row sm:items-end justify-between gap-2 editorial-rule">
+                    <div>
+                        <span class="font-mono text-xs text-amber-700 dark:text-amber-400 font-bold uppercase tracking-wider">Phase 02 • Design Evolution & Validation</span>
+                        <h2 class="heading-drop type-in font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-0.5">Three-Stage Iterative Prototyping</h2>
+                    </div>
+                    <span class="font-mono text-xs text-slate-500">Wide Diagram Stages • Geometry, CAD Mass & Solar Rig</span>
+                </div>
+
+                <!-- PROTOTYPE 1 -->
+                <div class="reveal-left grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 diagram-stage p-6 sm:p-8">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-0.5 rounded bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 font-mono text-xs font-bold">PROTOTYPE 01</span>
+                            <span class="font-mono text-xs text-slate-500">6-View Sketch & PV Sizing</span>
+                        </div>
+                        <svg viewBox="0 0 440 230" class="eng-img-zoom w-full h-auto min-h-[210px]" role="img" aria-label="Prototype 1 Dimensioned Side Elevation Diagram">
+                            <g class="anim-photon">
+                                <line x1="165" y1="16" x2="190" y2="41" stroke="#d97706" stroke-width="2.4" stroke-linecap="round"/>
+                                <line x1="215" y1="26" x2="240" y2="51" stroke="#d97706" stroke-width="2.4" stroke-linecap="round"/>
+                                <line x1="265" y1="38" x2="290" y2="63" stroke="#d97706" stroke-width="2.4" stroke-linecap="round"/>
+                            </g>
+                            <line x1="95" y1="18" x2="95" y2="212" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="5,4"/>
+                            <text x="86" y="34" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b" text-anchor="end">EXT. WALL</text>
+                            <polygon points="95,48 320,122 320,178 95,178" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.4"/>
+                            <line x1="95" y1="45" x2="323" y2="119" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+                            <polyline points="95,178 95,210 250,178" fill="none" stroke="#475569" stroke-width="2.4"/>
+                            <path d="M 265,122 A 52,52 0 0,0 270,104" fill="none" stroke="#d97706" stroke-width="1.8"/>
+                            <line x1="95" y1="122" x2="320" y2="122" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+                            <text x="235" y="114" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#b45309">30° PV Tilt</text>
+                            <text x="225" y="68" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#92400e" transform="rotate(18 225 68)">Roof: 27.6" × 31.5"</text>
+                            <text x="330" y="152" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#1e293b">15.0" Front</text>
+                            <text x="104" y="112" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#1e293b">28.6" Back</text>
+                            <text x="208" y="196" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#1e293b" text-anchor="middle">Depth: 23.6" | Width: 31.5"</text>
+                        </svg>
+                        <p class="text-[11px] text-slate-500 mt-2 text-center font-mono">Figure 3 — Orthographic Elevation & 30° PV Roof Geometry</p>
+                    </div>
+
+                    <div class="lg:col-span-5 eng-card p-7 space-y-4">
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">6-Side Orthographic Sketches & PV Sizing</h3>
+                        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                            Created dimensioned 2D drawings of all six faces plus dual triangular wall-mounting brackets to test the riskiest geometric assumption: fitting a meaningful solar collector inside a standard window footprint.
+                        </p>
+                        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-1.5 font-mono text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">PV Roof Area:</span>
+                                <span class="font-semibold text-slate-900 dark:text-white">869.4 in² (0.56 m²)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Est. Peak Output:</span>
+                                <span class="font-semibold text-amber-700 dark:text-amber-400">~112 W (@ 20% eff.)</span>
+                            </div>
+                            <div class="text-[11px] text-slate-600 dark:text-slate-400 pt-1">
+                                <strong>Key Finding:</strong> Confirms PV offsets daytime fan/control loads, requiring automatic grid-backup switching during peak compressor draw.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROTOTYPE 2 -->
+                <div style="transition-delay: 90ms;" class="reveal-right grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5 eng-card p-7 space-y-4 order-2 lg:order-1">
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">3D CAD Assembly & Structural Mass Analysis</h3>
+                        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                            Built a comprehensive 3D CAD assembly (X:Y:Z ratio 3:4:1.9) integrating louvered intake grilles, interior dual-dial/LCD control panel, and under-window wall brackets. Using CAD shell volume (2.03 in³ scaled by 7.87³ to 0.57 ft³), we tested housing materials against pedestrian safety and cost.
+                        </p>
+                        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-1.5 font-mono text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">CAD Scale Ratio:</span>
+                                <span class="font-semibold text-slate-900 dark:text-white">1 : 7.87 (3 : 4 : 1.9)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Selected Housing:</span>
+                                <span class="font-semibold text-sky-700 dark:text-sky-400">Plastic + Aluminum Core</span>
+                            </div>
+                            <div class="text-[11px] text-slate-600 dark:text-slate-400 pt-1">
+                                <strong>Key Finding:</strong> Eliminated stainless steel (267.9 lb); proposed a multi-layer polymer shell over a thin aluminum frame for weather durability without excessive wall load.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 diagram-stage p-6 sm:p-8 order-1 lg:order-2">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-0.5 rounded bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 font-mono text-xs font-bold">PROTOTYPE 02</span>
+                            <span class="font-mono text-xs text-slate-500">3D CAD & Material Trade-Off</span>
+                        </div>
+                        <svg viewBox="0 0 440 230" class="eng-img-zoom w-full h-auto min-h-[210px]" role="img" aria-label="Prototype 2 CAD Housing Material Weight and Cost Tradeoff Chart">
+                            <text x="14" y="24" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#334155">Full-Scale Housing (0.57 ft³ Vol.)</text>
+                            <text x="14" y="62" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#059669">Plastic</text>
+                            <rect x="108" y="47" width="54" height="18" rx="3" fill="#059669"/>
+                            <text x="170" y="61" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#059669">34.2 lb • $30 CAD</text>
+                            <text x="14" y="122" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0284c7">Aluminum</text>
+                            <rect x="108" y="107" width="150" height="18" rx="3" fill="#0284c7"/>
+                            <text x="266" y="121" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0284c7">96.9 lb • $130 CAD</text>
+                            <text x="14" y="182" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#dc2626">Stainless</text>
+                            <rect x="108" y="167" width="295" height="18" rx="3" fill="#dc2626" opacity="0.88"/>
+                            <text x="108" y="205" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#dc2626">267.9 lb • $185 CAD (Rejected: Safety Hazard)</text>
+                        </svg>
+                        <p class="text-[11px] text-slate-500 mt-2 text-center font-mono">Figure 4 — CAD Density & Cost Analysis (1:7.87 Scale)</p>
+                    </div>
+                </div>
+
+                <!-- PROTOTYPE 3 -->
+                <div style="transition-delay: 180ms;" class="reveal-left grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 diagram-stage p-6 sm:p-8">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-0.5 rounded bg-emerald-700 dark:bg-emerald-500 text-white dark:text-slate-950 font-mono text-xs font-bold">PROTOTYPE 03</span>
+                            <span class="font-mono text-xs text-slate-500">Physical Solar & Airflow Rig</span>
+                        </div>
+                        <svg viewBox="0 0 440 230" class="eng-img-zoom w-full h-auto min-h-[210px]" role="img" aria-label="Prototype 3 Physical Solar Powered Fan and Airflow Test Diagram">
+                            <rect x="92" y="72" width="256" height="114" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="2.4"/>
+                            <rect x="102" y="42" width="236" height="24" rx="3" fill="#0284c7" stroke="#0369a1" stroke-width="1.8"/>
+                            <text x="220" y="58" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#ffffff" text-anchor="middle">FlexSolar 20W PV Panel (5V USB)</text>
+                            <path d="M 338,54 L 368,54 L 368,122 L 308,122" fill="none" stroke="#d97706" stroke-width="2.8" stroke-dasharray="6 4" class="anim-dash-flow"/>
+                            <text x="375" y="92" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#b45309">5V DC</text>
+                            <path d="M 22,114 L 88,114" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="5 3" class="anim-dash-flow"/>
+                            <path d="M 22,146 L 88,146" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="5 3" class="anim-dash-flow"/>
+                            <text x="16" y="102" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#0284c7">Intake Vents</text>
+                            <text x="16" y="164" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#64748b">(Inward Flow)</text>
+                            <rect x="256" y="96" width="46" height="66" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+                            <text x="279" y="125" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">2×40mm</text>
+                            <text x="279" y="139" font-family="JetBrains Mono, monospace" font-size="9" fill="#0369a1" text-anchor="middle">Fans</text>
+                            <path d="M 352,116 L 418,116" stroke="#059669" stroke-width="2.8" stroke-dasharray="6 3" class="anim-dash-flow"/>
+                            <path d="M 352,142 L 418,142" stroke="#059669" stroke-width="2.8" stroke-dasharray="6 3" class="anim-dash-flow"/>
+                            <text x="355" y="164" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#047857">Exhaust Vent</text>
+                            <text x="355" y="177" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#64748b">(3/3 Trials Pass)</text>
+                            <text x="220" y="206" font-family="JetBrains Mono, monospace" font-size="10" fill="#475569" text-anchor="middle">43 cm × 30 cm Housing • $150 CAD Total Build</text>
+                        </svg>
+                        <p class="text-[11px] text-slate-500 mt-2 text-center font-mono">Figure 5 — Physical Solar-to-Fan & Vent Airflow Bench Setup</p>
+                    </div>
+
+                    <div class="lg:col-span-5 eng-card p-7 space-y-4">
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Physical Solar Power & Vent Airflow Validation</h3>
+                        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                            Fabricated a 43 × 30 cm physical prototype ($150 CAD) with a removable roof, a <strong>FlexSolar 20W (450g) photovoltaic panel</strong> outputting 5V USB power, and dual 40 mm upHere U40 fans behind louvered intake/exhaust vents.
+                        </p>
+                        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-1.5 font-mono text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Solar Fan Trials:</span>
+                                <span class="font-semibold text-emerald-700 dark:text-emerald-400">3 / 3 Passed (60s each)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Structural Load Test:</span>
+                                <span class="font-semibold text-slate-900 dark:text-white">4 Hours (Zero Sag)</span>
+                            </div>
+                            <div class="text-[11px] text-slate-600 dark:text-slate-400 pt-1">
+                                <strong>Key Finding:</strong> Verified directional intake/exhaust airflow via tissue-deflection tests and confirmed easy top-panel filter/fan maintenance access.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3: RISK MATRIX & CONTRIBUTIONS -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="reveal-left lg:col-span-7 diagram-stage p-7 sm:p-9 space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <span class="font-mono text-xs text-sky-700 dark:text-sky-400 font-bold uppercase tracking-wider">Phase 03 • Failure Modes & Mitigation</span>
+                            <h2 class="heading-drop type-in font-display text-xl font-bold text-slate-900 dark:text-white mt-0.5">5×5 Engineering Risk Assessment Matrix</h2>
+                        </div>
+                        <span class="font-mono text-[11px] text-slate-500">Score = Likelihood × Severity</span>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                        <table class="w-full text-center font-mono text-xs border-collapse bg-white dark:bg-slate-950">
+                            <thead>
+                                <tr>
+                                    <th class="p-2.5 text-left text-slate-600 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">L \ S</th>
+                                    <th class="p-2.5 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">1 (Neg.)</th>
+                                    <th class="p-2.5 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">2 (Min.)</th>
+                                    <th class="p-2.5 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">3 (Mod.)</th>
+                                    <th class="p-2.5 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">4 (Maj.)</th>
+                                    <th class="p-2.5 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">5 (Crit.)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="p-2.5 text-left font-semibold border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">5 (Certain)</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">5</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-amber-50 text-amber-800">10</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-rose-50 text-rose-800">15</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-rose-50 text-rose-800">20</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-rose-50 text-rose-800">25</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 text-left font-semibold border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">4 (Likely)</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">4</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-amber-50 text-amber-800">8</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-amber-100 text-amber-950 font-bold">12 (R3, R6)</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-rose-100 text-rose-900 font-bold ring-1 ring-inset ring-rose-400">16 (R1)</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-rose-50 text-rose-800">20</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 text-left font-semibold border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">3 (Possible)</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">3</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">6</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-amber-50 text-amber-800">9</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-amber-100 text-amber-950 font-bold">12 (R5)</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-rose-50 text-rose-800">15</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 text-left font-semibold border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">2 (Unlikely)</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">2</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">4</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-emerald-100 text-emerald-950 font-bold">6 (R2)</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-amber-50 text-amber-800">8</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-amber-100 text-amber-950 font-bold">10 (R4)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 text-left font-semibold border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">1 (Rare)</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">1</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">2</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">3</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">4</td>
+                                    <td class="p-2.5 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">5</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs text-slate-700 dark:text-slate-300">
+                        <div class="eng-tile p-3.5 bg-rose-50/90 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900">
+                            <strong class="text-rose-800 dark:text-rose-300 font-mono">R1 (16/25):</strong> Insufficient solar generation during peak heat → Mitigated via automatic grid-backup relay & PV fan-offset sizing.
+                        </div>
+                        <div class="eng-tile p-3.5 bg-amber-50/90 dark:bg-amber-950/30 border-amber-200 dark:border-amber-900">
+                            <strong class="text-amber-800 dark:text-amber-300 font-mono">R4 (10/25, Sev. 5):</strong> Exterior mounting failure → Mitigated by switching from steel to lightweight polymer/aluminum housing & dual wall-anchored brackets.
+                        </div>
+                        <div class="eng-tile p-3.5 bg-slate-50/90 dark:bg-slate-900/90">
+                            <strong class="text-slate-900 dark:text-white font-mono">R3 & R6 (12/25):</strong> Installation cost & cloudy weather output → Standard window-mount geometry & hybrid grid operation.
+                        </div>
+                        <div class="eng-tile p-3.5 bg-emerald-50/90 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900">
+                            <strong class="text-emerald-800 dark:text-emerald-300 font-mono">R2 (6/25) & R5 (12/25):</strong> Vent obstruction & cooling capacity → Top-only 30° PV placement & 22,200 BTU/h unit spec.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-right lg:col-span-5 eng-card p-8 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div>
+                            <span class="font-mono text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase tracking-wider">Individual Ownership</span>
+                            <h2 class="heading-drop type-in font-display text-xl font-bold text-slate-900 dark:text-white mt-0.5">My Contributions to Team L2E-4</h2>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                            Operating under a consensus-driven team contract with a <strong>17-hour critical path</strong> across five engineering reports, I led key technical analysis, visual communication, and project coordination deliverables:
+                        </p>
+
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                            <li class="flex items-start gap-2.5">
+                                <span class="px-1.5 py-0.5 rounded bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 font-mono text-[11px] font-bold shrink-0 mt-0.5">01</span>
+                                <span><strong>Problem Framing & Stakeholder Salience (Reports 1–2):</strong> Authored the core problem statement on European heatwave vulnerability and led the stakeholder salience classification (Power, Legitimacy, Urgency) across homeowners, EU agencies, utilities, and HOAs.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="px-1.5 py-0.5 rounded bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 font-mono text-[11px] font-bold shrink-0 mt-0.5">02</span>
+                                <span><strong>WDM Scoring & Comparison Tables (Report 3):</strong> Built the shortlisted solutions comparison table and executed the Weighted Decision Matrix normalization calculations proving Solution 4's lead.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="px-1.5 py-0.5 rounded bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 font-mono text-[11px] font-bold shrink-0 mt-0.5">03</span>
+                                <span><strong>Prototype 1 Orthographic Sketches & Risk Matrix (Report 4):</strong> Created the 6-view dimensioned sketches and hanger geometry (Prototype 1), authored the 5×5 Risk Assessment, and served as External Communications Lead.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="px-1.5 py-0.5 rounded bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 font-mono text-[11px] font-bold shrink-0 mt-0.5">04</span>
+                                <span><strong>Implementation & Simplified LCA (Report 5):</strong> Led the deployment implementation plan and simplified Life Cycle Analysis evaluating operational grid offset vs. embodied manufacturing impacts.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                        <span class="font-mono text-xs text-slate-500">Next: Personal Learning Reflection</span>
+                        <button onclick="switchTab('reflection')" class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-sky-700 dark:text-sky-400 hover:underline">
+                            <span>Go to Reflection</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 3: PERSONAL REFLECTION                               -->
+        <!-- ========================================================= -->
+        <section id="section-reflection" class="tab-section hidden space-y-16">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 editorial-rule">
+                <div>
+                    <span class="font-mono text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase tracking-wider">APSC 169 ePortfolio • Metacognitive Reflection</span>
+                    <h1 class="heading-drop type-in font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Personal Engineering Reflection</h1>
+                </div>
+                <span class="font-mono text-xs text-slate-500">What? • So What? • Now What? • Information Gaps</span>
+            </div>
+
+            <div class="reveal-item diagram-stage p-7 sm:p-10 space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800 font-mono text-xs font-semibold">
+                            <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                            <span>VIDEO REFLECTION SUBMISSION</span>
+                        </div>
+                        <h2 class="heading-drop type-in font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-2">
+                            APSC 169 Learning & Growth Reflection Video
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+                            Paste your unlisted YouTube or Vimeo link below (or select a local MP4/MOV file) to embed your video reflection directly on this page.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 no-print">
+                        <input type="text" id="reflection-video-url" placeholder="Paste YouTube/Vimeo URL..." class="px-3.5 py-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-600 w-full sm:w-64">
+                        <button onclick="embedReflectionVideo()" class="eng-btn-primary px-4 py-2 font-mono text-xs font-semibold shrink-0">
+                            Embed Video
+                        </button>
+                    </div>
+                </div>
+
+                <div id="reflection-video-container" class="relative w-full aspect-video max-h-[480px] rounded-xl overflow-hidden bg-white/70 dark:bg-slate-900/70 border-2 border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center p-6 text-center">
+                    <div class="w-12 h-12 rounded-lg bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 flex items-center justify-center mb-3">
+                        <i data-lucide="play" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Ready for Your Video Reflection Embed</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md mt-1">
+                        Once you upload your reflection video to YouTube (Unlisted) or Vimeo, paste the link in the box above and click <strong>Embed Video</strong>—or load a local video file below to preview it immediately.
+                    </p>
+                    <label for="reflection-file-input" class="mt-4 cursor-pointer eng-btn-secondary inline-flex items-center gap-2 px-4 py-2 text-xs font-mono font-semibold">
+                        <i data-lucide="upload" class="w-3.5 h-3.5 text-sky-600"></i>
+                        <span>Preview Local Video File (.mp4 / .mov)</span>
+                    </label>
+                    <input type="file" id="reflection-file-input" accept="video/*" class="hidden" onchange="previewLocalReflectionVideo(event)">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-9 items-start">
+                <article class="reveal-left eng-card p-8 space-y-3 border-t-4 border-t-sky-600">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800 font-mono text-xs font-bold">3.1 WHAT?</span>
+                        <span class="font-mono text-xs text-slate-500">What I Learned</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">
+                        Engineering Design Starts With Constraints, Not Just Ideas
+                    </h3>
+                    <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                        Coming into APSC 169 with a background in machining and CAD, my instinct was to jump straight into building a mechanism. Through this project, I learned that structured problem framing, stakeholder salience mapping, and risk-driven prototyping prevent wasted effort early on. For example, calculating our roof area (0.56 m²) and shell mass in CAD before building a full-scale frame immediately challenged our initial assumption that a solar panel could independently run a compressor—and proved that stainless steel (267.9 lb) would create a severe mounting hazard.
+                    </p>
+                    <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                        I also recognized a personal learning need: while I am confident in visual diagramming, planning, and fabrication, I need to pair physical intuition with rigorous thermodynamic and electrical power-balance calculations earlier in the design cycle.
+                    </p>
+                </article>
+
+                <article style="transition-delay: 80ms;" class="reveal-right md:mt-6 eng-card p-8 space-y-3 border-t-4 border-t-emerald-600">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-mono text-xs font-bold">3.2 SO WHAT?</span>
+                        <span class="font-mono text-xs text-slate-500">Why It Matters</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">
+                        Connecting Trade-Offs to Real-World Safety & Sustainability
+                    </h3>
+                    <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                        As a future engineer, real design problems rarely have a single "perfect" answer—every decision balances competing stakeholder priorities. Seeing how our Weighted Decision Matrix and sensitivity analysis kept Solution 4 ahead even when shifting weights toward installation cost (50%) or space (30%) showed me how quantitative justification builds defensible engineering decisions.
+                    </p>
+                    <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                        Furthermore, just as in my lifeguarding and lockout/tagout safety training, identifying high-severity residual risks (like exterior bracket failure, Severity 5/5) reinforced that public safety and environmental sustainability must be designed into a product's geometry and materials from day one.
+                    </p>
+                </article>
+
+                <article style="transition-delay: 160ms;" class="reveal-left eng-card p-8 space-y-3 border-t-4 border-t-amber-500">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 font-mono text-xs font-bold">3.3 NOW WHAT?</span>
+                        <span class="font-mono text-xs text-slate-500">Future Application</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">
+                        How I Will Approach Future Courses & Engineering Projects
+                    </h3>
+                    <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                        In upcoming upper-year design courses, co-op placements, and student design teams, I will apply three concrete practices from this experience:
+                    </p>
+                    <ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300 list-disc list-outside ml-4 marker:text-sky-600">
+                        <li><strong>Test the riskiest assumption first</strong> using quick low-fidelity calculations and sketches before investing hours in detailed CAD or machining.</li>
+                        <li><strong>Instrument physical prototypes quantitatively</strong>—instead of relying solely on qualitative tissue-deflection airflow checks, I will incorporate anemometers, multimeters, and logged sensor telemetry.</li>
+                        <li><strong>Maintain clear rotating team roles and WBS critical paths</strong> so collaborative deliverables stay ahead of deadlines without last-minute bottlenecks.</li>
+                    </ul>
+                </article>
+
+                <article style="transition-delay: 240ms;" class="reveal-right md:mt-6 eng-card p-8 space-y-3 border-t-4 border-t-slate-800 dark:border-t-slate-300">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono text-xs font-bold">3.4 INFORMATION GAPS</span>
+                        <span class="font-mono text-xs text-slate-500">Knowledge Strategy</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">
+                        Bridging Small-Scale DC Fan Tests to Full-Scale HVAC Loads
+                    </h3>
+                    <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <strong>Specific Knowledge Gap Identified:</strong> During Prototype 3, we validated that a 20 W FlexSolar panel could power two 5 V USB fans, but I lacked the thermodynamic and power-electronics background to accurately model transient compressor startup surge currents, Coefficient of Performance (COP), and hourly solar irradiance losses under European weather conditions.
+                    </p>
+                    <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <strong>Strategy & Sources Used / Next Steps:</strong> To address this during the project, I consulted peer-reviewed solar tilt studies (<em>Ferry et al., Solar Energy, 2025</em>), EU Energy Label efficiency benchmarks, and standard window-AC wattage data. Moving forward, I plan to close this gap through UBC Okanagan's thermodynamics and circuits courses, ASHRAE HVAC sizing handbooks, and NREL/PVGIS Typical Meteorological Year (TMY) hourly solar simulation tools.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 4: WORK EXPERIENCE & FABRICATION PROJECTS            -->
+        <!-- ========================================================= -->
+        <section id="section-experience" class="tab-section print-include hidden space-y-16">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 editorial-rule">
+                <div>
+                    <span class="font-mono text-xs text-sky-700 dark:text-sky-400 font-bold uppercase tracking-wider">Industry, Operations & Builds</span>
+                    <h1 class="heading-drop type-in font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Work Experience & Engineering Projects</h1>
+                </div>
+                <p class="text-xs font-mono text-slate-500">
+                    Mississauga, ON • Kelowna, BC
+                </p>
+            </div>
+
+            <div class="space-y-6">
+                <h2 class="heading-drop type-in font-display text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i data-lucide="briefcase" class="w-5 h-5 text-sky-600"></i>
+                    <span>Work Experience</span>
+                </h2>
+
+                <div class="relative pl-6 sm:pl-8 border-l-2 border-slate-300 dark:border-slate-800 space-y-9 ml-2">
+                    <article class="reveal-left relative eng-card p-7 sm:p-8 border-l-4 border-l-sky-600">
+                        <span class="absolute -left-[35px] sm:-left-[43px] top-8 w-4 h-4 rounded-xs bg-sky-600 ring-4 ring-slate-100 dark:ring-slate-950"></span>
+
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Aquatics Instructor / Lifeguard / Deck Coordinator</h3>
+                                    <span class="px-2.5 py-0.5 text-[11px] font-mono font-semibold rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Sept. 2023 – Present</span>
+                                </div>
+                                <div class="text-sm font-semibold text-sky-700 dark:text-sky-400 mt-0.5">
+                                    City of Mississauga <span class="text-slate-300 dark:text-slate-600 mx-1.5">•</span> <span class="text-slate-600 dark:text-slate-400 font-normal">Recreation & Community Services</span>
+                                </div>
+                            </div>
+                            <div class="font-mono text-xs text-slate-500 md:text-right shrink-0">
+                                <div class="font-semibold text-slate-700 dark:text-slate-300">Mississauga, Ontario</div>
+                            </div>
+                        </div>
+
+                        <ul class="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-300 list-disc list-outside ml-4 marker:text-sky-600">
+                            <li>Instruct swimming lessons across progressive skill levels and support swimmer development in a safe, structured learning environment.</li>
+                            <li>Monitor high-traffic aquatic activities, enforce strict municipal safety protocols, and execute immediate emergency response when required.</li>
+                            <li>Coordinate deck operations, resolve patron and customer concerns, and maintain a well-organized, compliant aquatic facility.</li>
+                        </ul>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2">
+                            <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-mono text-xs">Deck Operations</span>
+                            <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-mono text-xs">Emergency Response</span>
+                            <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-mono text-xs">Instruction & Leadership</span>
+                            <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-mono text-xs">Public Safety Compliance</span>
+                        </div>
+                    </article>
+
+                    <article style="transition-delay: 100ms;" class="reveal-right relative eng-card p-7 sm:p-8 border-l-4 border-l-emerald-600">
+                        <span class="absolute -left-[35px] sm:-left-[43px] top-8 w-4 h-4 rounded-xs bg-emerald-600 ring-4 ring-slate-100 dark:ring-slate-950"></span>
+
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">SHSM Manufacturing Co-op</h3>
+                                    <span class="px-2.5 py-0.5 text-[11px] font-mono font-semibold rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Jan. 2024 – June 2024</span>
+                                </div>
+                                <div class="text-sm font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5">
+                                    Westway Machinery Ltd. <span class="text-slate-300 mx-1.5">•</span> <span class="text-slate-600 dark:text-slate-400 font-normal">Industrial Metal-Forming Machinery</span>
+                                </div>
+                            </div>
+                            <div class="font-mono text-xs text-slate-500 md:text-right shrink-0">
+                                <div class="font-semibold text-slate-700 dark:text-slate-300">Mississauga, Ontario</div>
+                            </div>
+                        </div>
+
+                        <ul class="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-300 list-disc list-outside ml-4 marker:text-emerald-600">
+                            <li>Gained hands-on exposure to industrial manufacturing processes, tooling setups, and heavy metal-forming machinery in a professional workplace setting.</li>
+                            <li>Learned the technical and operational inner workings of a specialized metal-forming machine dealership, including equipment inspection, logistics, and client applications.</li>
+                        </ul>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2">
+                            <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-mono text-xs">Metal-Forming Equipment</span>
+                            <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-mono text-xs">Industrial Manufacturing</span>
+                            <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-mono text-xs">Shop Safety & Operations</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="space-y-6 pt-2">
+                <h2 class="heading-drop type-in font-display text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i data-lucide="wrench" class="w-5 h-5 text-sky-600"></i>
+                    <span>Engineering & Manufacturing Projects</span>
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-9 items-start">
+                    <article class="reveal-left eng-card overflow-hidden flex flex-col justify-between border-t-4 border-t-sky-600">
+                        <div>
+                            <div class="h-48 bg-slate-900 text-white border-b border-slate-800 p-5 flex flex-col items-center justify-center relative text-center">
+                                <span class="px-2.5 py-0.5 rounded bg-sky-600 text-white font-mono text-[11px] font-semibold absolute top-3.5 left-3.5">CAD / CAM / CNC</span>
+                                <span class="px-2.5 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[11px] text-slate-300 absolute top-3.5 right-3.5">June 2025</span>
+
+                                <div class="eng-img-zoom w-12 h-12 rounded-xl bg-slate-800 border border-sky-500/40 text-sky-400 flex items-center justify-center mb-2.5">
+                                    <i data-lucide="layers" class="w-6 h-6"></i>
+                                </div>
+                                <div class="font-mono text-xs font-bold text-white">6061 Aluminum Multi-Component Build</div>
+                                <div class="font-mono text-[11px] text-sky-400 mt-0.5">Onshape 3D CAD • Mastercam CNC • Manual Mill & Lathe</div>
+                            </div>
+
+                            <div class="p-7 sm:p-8 space-y-3">
+                                <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">
+                                    Roller Coaster Wheel Assembly Manufacturing Project
+                                </h3>
+                                <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300 list-disc list-outside ml-4 marker:text-sky-600">
+                                    <li>Designed and manufactured a multi-component roller coaster car wheel assembly from raw aluminum stock.</li>
+                                    <li>Modelled the full 3D assembly and generated a dimensioned technical drawing package using <strong>Onshape CAD</strong> software.</li>
+                                    <li>Created a custom engraving design and programmed CNC toolpaths using <strong>Mastercam CAM</strong> software.</li>
+                                    <li>Manufactured final components from aluminum using CNC machining, manual milling machines, lathes, and shop equipment.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="px-7 sm:px-8 pb-7 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
+                            <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs text-sky-800 dark:text-sky-300">Onshape CAD</span>
+                            <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs text-sky-800 dark:text-sky-300">Mastercam CNC</span>
+                            <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs text-slate-700 dark:text-slate-300">Manual Mill & Lathe</span>
+                            <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs text-slate-700 dark:text-slate-300">Technical Drawings</span>
+                        </div>
+                    </article>
+
+                    <article style="transition-delay: 120ms;" class="reveal-right md:mt-5 eng-card overflow-hidden flex flex-col justify-between border-t-4 border-t-amber-500">
+                        <div>
+                            <div class="h-48 bg-slate-900 text-white border-b border-slate-800 p-5 flex flex-col items-center justify-center relative text-center">
+                                <span class="px-2.5 py-0.5 rounded bg-amber-600 text-white font-mono text-[11px] font-semibold absolute top-3.5 left-3.5">Sustainable Design</span>
+                                <span class="px-2.5 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[11px] text-slate-300 absolute top-3.5 right-3.5">Fall 2026</span>
+
+                                <div class="eng-img-zoom w-12 h-12 rounded-xl bg-slate-800 border border-amber-500/40 text-amber-400 flex items-center justify-center mb-2.5">
+                                    <i data-lucide="sun" class="w-6 h-6"></i>
+                                </div>
+                                <div class="font-mono text-xs font-bold text-white">UBC Okanagan • APSC 169</div>
+                                <div class="font-mono text-[11px] text-amber-400 mt-0.5">30° PV Roof • 3 Prototypes • WDM Score 83.7</div>
+                            </div>
+
+                            <div class="p-7 sm:p-8 space-y-3">
+                                <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">
+                                    Solar-Powered Window-Mounted Air Conditioning Unit
+                                </h3>
+                                <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                                    Collaborated on a 5-person UBC Okanagan engineering design team (Section L2E, Team #4) to develop a sustainable residential cooling retrofit for European heatwaves. Executed stakeholder salience mapping, WDM sensitivity analysis, 6-view dimensioned sketches, 3D CAD material trade-offs, and a physical 20W solar-powered airflow testbed.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-7 sm:px-8 pb-7 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 no-print">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs text-amber-800 dark:text-amber-300">Prototyping</span>
+                                <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs text-emerald-800 dark:text-emerald-300">Risk & LCA</span>
+                            </div>
+                            <button onclick="switchTab('design-project')" class="eng-btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 font-mono text-xs font-semibold">
+                                <span>Full Case Study</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 5: SKILLS, EDUCATION & CERTIFICATIONS                -->
+        <!-- ========================================================= -->
+        <section id="section-skills" class="tab-section print-include hidden space-y-16">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 editorial-rule">
+                <div>
+                    <span class="font-mono text-xs text-sky-700 dark:text-sky-400 font-bold uppercase tracking-wider">Qualifications & Capabilities</span>
+                    <h1 class="heading-drop type-in font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Education, Technical Skills & Certifications</h1>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="reveal-left eng-card p-8 space-y-3 border-t-4 border-t-sky-600">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="font-mono text-xs text-sky-700 dark:text-sky-400 font-bold">UNIVERSITY</span>
+                            <h2 class="heading-drop type-in font-display text-lg font-bold text-slate-900 dark:text-white mt-0.5">University of British Columbia — Okanagan Campus</h2>
+                            <p class="text-sm font-medium text-slate-700 dark:text-slate-300">Bachelor of Applied Science (Engineering)</p>
+                        </div>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800 font-semibold shrink-0">
+                            Sept. 2026 – Present
+                        </span>
+                    </div>
+                    <p class="text-xs font-mono text-slate-500">Kelowna, British Columbia • First-Year Engineering Design (APSC 169)</p>
+                </div>
+
+                <div style="transition-delay: 100ms;" class="reveal-right eng-card p-8 space-y-3 border-t-4 border-t-emerald-600">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="font-mono text-xs text-emerald-700 dark:text-emerald-400 font-bold">SECONDARY EDUCATION</span>
+                            <h2 class="heading-drop type-in font-display text-lg font-bold text-slate-900 dark:text-white mt-0.5">Port Credit Secondary School</h2>
+                            <p class="text-sm font-medium text-slate-700 dark:text-slate-300">Ontario Secondary School Diploma; SHSM in Manufacturing</p>
+                        </div>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-semibold shrink-0">
+                            Sept. 2021 – June 2025
+                        </span>
+                    </div>
+                    <p class="text-xs font-mono text-slate-500">Mississauga, Ontario • Specialist High Skills Major (Manufacturing)</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+                <div class="reveal-left eng-card p-8 space-y-4 border-t-4 border-t-sky-600">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2.5 rounded-lg bg-sky-600/15 text-sky-700 dark:text-sky-400">
+                            <i data-lucide="settings" class="w-4 h-4"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">CAD, CAM & Machining</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Onshape CAD</span>
+                        <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Mastercam CAM</span>
+                        <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">CNC Machining</span>
+                        <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Manual Milling</span>
+                        <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Lathe Operations</span>
+                        <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Technical Drawing Packages</span>
+                    </div>
+                </div>
+
+                <div style="transition-delay: 90ms;" class="reveal-item md:mt-5 eng-card p-8 space-y-4 border-t-4 border-t-emerald-600">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2.5 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-400">
+                            <i data-lucide="compass" class="w-4 h-4"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Engineering Design</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Weighted Decision Matrices</span>
+                        <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Sensitivity Analysis</span>
+                        <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">5×5 Risk Assessment</span>
+                        <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">WBS & Critical Path</span>
+                        <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Stakeholder Salience</span>
+                        <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Iterative Prototyping</span>
+                    </div>
+                </div>
+
+                <div style="transition-delay: 180ms;" class="reveal-right eng-card p-8 space-y-4 border-t-4 border-t-amber-500">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2.5 rounded-lg bg-amber-600/15 text-amber-700 dark:text-amber-400">
+                            <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Communication & Tools</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Graphic Design</span>
+                        <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Engineering Diagramming</span>
+                        <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Editing & Troubleshooting</span>
+                        <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Technical Reporting</span>
+                        <span class="eng-chip px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Simplified LCA</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal-item space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 editorial-rule">
+                    <div>
+                        <h2 class="heading-drop type-in font-display text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-emerald-600"></i>
+                            <span>Safety, Industrial & Aquatic Certifications</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Verified industrial workplace safety and Lifesaving Society instructor credentials</p>
+                    </div>
+                    <span class="font-mono text-xs px-3 py-1 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-bold self-start sm:self-center">
+                        <span class="count-up" data-target="8" data-suffix=" Active Credentials">8 Active Credentials</span>
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="eng-tile p-4">
+                        <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Standard First Aid & CPR-C</div>
+                        <div class="font-mono text-xs text-sky-700 dark:text-sky-400 mt-1">Nov. 2025 (Recertified)</div>
+                    </div>
+
+                    <div class="eng-tile p-4">
+                        <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Confined Space Entry</div>
+                        <div class="font-mono text-xs text-emerald-700 dark:text-emerald-400 mt-1">April 2025 • Industrial Safety</div>
+                    </div>
+
+                    <div class="eng-tile p-4">
+                        <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Lockout / Tagout (LOTO)</div>
+                        <div class="font-mono text-xs text-emerald-700 dark:text-emerald-400 mt-1">Dec. 2024 • Machine Safety</div>
+                    </div>
+
+                    <div class="eng-tile p-4">
+                        <div class="font-display font-bold text-sm text-slate-900 dark:text-white">LSS National Lifeguard</div>
+                        <div class="font-mono text-xs text-sky-700 dark:text-sky-400 mt-1">Feb. 2025 (Recertified)</div>
+                    </div>
+
+                    <div class="eng-tile p-4">
+                        <div class="font-display font-bold text-sm text-slate-900 dark:text-white">LSS Swim Instructor</div>
+                        <div class="font-mono text-xs text-slate-500 mt-1">April 2025 (Recertified)</div>
+                    </div>
+
+                    <div class="eng-tile p-4">
+                        <div class="font-display font-bold text-sm text-slate-900 dark:text-white">LSS Emergency First Aid Instructor</div>
+                        <div class="font-mono text-xs text-slate-500 mt-1">April 2025 (Recertified)</div>
+                    </div>
+
+                    <div class="eng-tile p-4">
+                        <div class="font-display font-bold text-sm text-slate-900 dark:text-white">LSS Lifesaving Instructor</div>
+                        <div class="font-mono text-xs text-slate-500 mt-1">April 2025 (Recertified)</div>
+                    </div>
+
+                    <div class="eng-tile p-4">
+                        <div class="font-display font-bold text-sm text-slate-900 dark:text-white">HIGH FIVE PHCD</div>
+                        <div class="font-mono text-xs text-slate-500 mt-1">March 2023 • Healthy Child Dev.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-20 border-t border-slate-200 dark:border-slate-800 bg-white/92 dark:bg-slate-950/92 backdrop-blur-md py-8 mt-20 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+            <div>
+                © <span id="current-year"></span> Declan Joseph O'Donnell • Kelowna, BC
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="mailto:decodonnell2007@outlook.com" class="hover:text-sky-600 transition-colors">decodonnell2007@outlook.com</a>
+                <span>•</span>
+                <span>647-676-0870</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+    <script>
+        const SECTION_CODES = {
+            'about': '01 // ABOUT ME',
+            'design-project': '02 // APSC 169 SOLAR AC',
+            'reflection': '03 // REFLECTION',
+            'experience': '04 // EXPERIENCE & BUILDS',
+            'skills': '05 // SKILLS & CERTS'
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            const savedTheme = localStorage.getItem('declan-portfolio-theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+
+            prepareTypeInHeadings();
+            initScrollRevealObserver();
+            initUniformCursorInteractions();
+            initScrollAndAmbientGears();
+
+            const initialTab = window.location.hash.replace('#', '') || 'about';
+            const validTabs = ['about', 'design-project', 'reflection', 'experience', 'skills'];
+            switchTab(validTabs.includes(initialTab) ? initialTab : 'about', false);
+        });
+
+        // Wraps heading text in staggered character/word spans for smooth drop-in + type-in reveal
+        function prepareTypeInHeadings() {
+            document.querySelectorAll('h1.type-in, h2.type-in').forEach(heading => {
+                if (heading.dataset.typePrepared === 'true') return;
+                heading.dataset.typePrepared = 'true';
+
+                const isH1 = heading.tagName === 'H1';
+                const step = isH1 ? 0.022 : 0.016;
+                let charIndex = 0;
+
+                function buildNodes(node) {
+                    if (node.nodeType === Node.TEXT_NODE) {
+                        const text = node.textContent;
+                        if (!text.trim()) return document.createTextNode(text);
+
+                        const frag = document.createDocumentFragment();
+                        const tokens = text.split(/(\s+)/);
+                        tokens.forEach(token => {
+                            if (!token) return;
+                            if (/^\s+$/.test(token)) {
+                                const sp = document.createElement('span');
+                                sp.className = 'type-space';
+                                sp.textContent = ' ';
+                                frag.appendChild(sp);
+                            } else {
+                                const wordSpan = document.createElement('span');
+                                wordSpan.className = 'type-word';
+                                for (const ch of token) {
+                                    const chSpan = document.createElement('span');
+                                    chSpan.className = 'type-char';
+                                    chSpan.style.transitionDelay = `${Math.min(charIndex * step, 0.75).toFixed(3)}s`;
+                                    chSpan.textContent = ch;
+                                    wordSpan.appendChild(chSpan);
+                                    charIndex++;
+                                }
+                                frag.appendChild(wordSpan);
+                            }
+                        });
+                        return frag;
+                    }
+
+                    if (node.nodeType === Node.ELEMENT_NODE) {
+                        const clone = node.cloneNode(false);
+                        node.childNodes.forEach(child => clone.appendChild(buildNodes(child)));
+                        return clone;
+                    }
+
+                    return node.cloneNode(true);
+                }
+
+                const originalNodes = Array.from(heading.childNodes);
+                heading.textContent = '';
+                originalNodes.forEach(n => heading.appendChild(buildNodes(n)));
+            });
+        }
+
+        function triggerHeadingTypeIn(el) {
+            const targets = el.matches('h1.type-in, h2.type-in')
+                ? [el]
+                : Array.from(el.querySelectorAll('h1.type-in, h2.type-in'));
+
+            targets.forEach(h => {
+                h.classList.remove('typed-active');
+                void h.offsetWidth;
+                h.classList.add('typed-active');
+            });
+        }
+
+        function initUniformCursorInteractions() {
+            const aura = document.getElementById('cursor-aura');
+            if (aura && window.innerWidth >= 768) {
+                window.addEventListener('mousemove', (e) => {
+                    aura.style.setProperty('--cx', `${e.clientX}px`);
+                    aura.style.setProperty('--cy', `${e.clientY}px`);
+                }, { passive: true });
+            }
+
+            document.querySelectorAll('.eng-card, .eng-tile, .diagram-stage').forEach(el => {
+                el.addEventListener('mousemove', (e) => {
+                    const rect = el.getBoundingClientRect();
+                    const px = e.clientX - rect.left;
+                    const py = e.clientY - rect.top;
+                    el.style.setProperty('--mx', `${px.toFixed(1)}px`);
+                    el.style.setProperty('--my', `${py.toFixed(1)}px`);
+
+                    if (window.innerWidth >= 768 && (el.classList.contains('eng-card') || el.classList.contains('eng-tile'))) {
+                        const nx = px / rect.width - 0.5;
+                        const ny = py / rect.height - 0.5;
+                        el.style.setProperty('--rx', `${(-ny * 5.5).toFixed(2)}deg`);
+                        el.style.setProperty('--ry', `${(nx * 5.5).toFixed(2)}deg`);
+                    }
+                });
+
+                el.addEventListener('mouseleave', () => {
+                    el.style.setProperty('--mx', '50%');
+                    el.style.setProperty('--my', '50%');
+                    el.style.setProperty('--rx', '0deg');
+                    el.style.setProperty('--ry', '0deg');
+                });
+            });
+        }
+
+        let revealObserver = null;
+        function initScrollRevealObserver() {
+            revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        triggerHeadingTypeIn(entry.target);
+                        entry.target.querySelectorAll('span.count-up').forEach(el => {
+                            if (el.childElementCount === 0) animateCountUp(el);
+                        });
+                        if (entry.target.matches('span.count-up') && entry.target.childElementCount === 0) {
+                            animateCountUp(entry.target);
+                        }
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.08,
+                rootMargin: '0px 0px -15px 0px'
+            });
+
+            observeVisibleSectionItems();
+        }
+
+        function observeVisibleSectionItems() {
+            if (!revealObserver) return;
+            const activeSection = document.querySelector('.tab-section:not(.hidden)');
+            if (!activeSection) return;
+
+            activeSection.querySelectorAll('.reveal-item, .reveal-left, .reveal-right').forEach(el => {
+                if (!el.classList.contains('is-visible')) {
+                    revealObserver.observe(el);
+                } else {
+                    triggerHeadingTypeIn(el);
+                }
+            });
+
+            activeSection.querySelectorAll('h1.type-in, h2.type-in').forEach(h => {
+                const rect = h.getBoundingClientRect();
+                if (rect.top < window.innerHeight + 40 && !h.classList.contains('typed-active')) {
+                    triggerHeadingTypeIn(h);
+                }
+            });
+
+            activeSection.querySelectorAll('span.count-up').forEach(el => {
+                if (el.childElementCount === 0 && !el.dataset.counted) {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight + 60) {
+                        animateCountUp(el);
+                    }
+                }
+            });
+        }
+
+        function animateCountUp(el) {
+            if (!el || el.dataset.counting === 'true') return;
+            const target = parseFloat(el.dataset.target);
+            if (isNaN(target)) return;
+            el.dataset.counting = 'true';
+            el.dataset.counted = 'true';
+
+            const suffix = el.dataset.suffix || '';
+            const prefix = el.dataset.prefix || '';
+            const useComma = el.dataset.comma === 'true';
+            const duration = 900;
+            const startTime = performance.now();
+
+            function formatNum(n) {
+                const rounded = Math.round(n);
+                return useComma ? rounded.toLocaleString() : String(rounded);
+            }
+
+            function update(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = prefix + formatNum(target * eased) + suffix;
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    el.textContent = prefix + formatNum(target) + suffix;
+                    el.dataset.counting = 'false';
+                }
+            }
+            requestAnimationFrame(update);
+        }
+
+        function initScrollAndAmbientGears() {
+            const progressBar = document.getElementById('scroll-progress-bar');
+            const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            const gears = [
+                { el: document.getElementById('machined-gear-1'), drift: 0.16, scrollRot: 0.16, idleDegPerSec: 3.2 },
+                { el: document.getElementById('machined-gear-2'), drift: 0.22, scrollRot: -0.24, idleDegPerSec: -4.5 },
+                { el: document.getElementById('machined-gear-3'), drift: 0.14, scrollRot: -0.18, idleDegPerSec: -2.6 },
+                { el: document.getElementById('machined-gear-4'), drift: 0.12, scrollRot: 0.20, idleDegPerSec: 3.8 }
+            ];
+
+            let currentScrollY = window.scrollY;
+            let ambientAngle = 0;
+            let lastTime = performance.now();
+
+            function updateScrollBar() {
+                currentScrollY = window.scrollY;
+                const docHeight = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+                const ratio = Math.min(Math.max(currentScrollY / docHeight, 0), 1);
+                const pct = Math.round(ratio * 100);
+                if (progressBar) progressBar.style.width = `${pct}%`;
+            }
+
+            window.addEventListener('scroll', updateScrollBar, { passive: true });
+            updateScrollBar();
+
+            function tickGears(now) {
+                const dt = Math.min((now - lastTime) / 1000, 0.1);
+                lastTime = now;
+
+                if (!prefersReduced) {
+                    ambientAngle += dt;
+                }
+
+                gears.forEach(g => {
+                    if (!g.el) return;
+                    const driftY = currentScrollY * g.drift;
+                    const totalRot = (currentScrollY * g.scrollRot) + (ambientAngle * g.idleDegPerSec);
+                    g.el.style.transform = `translate3d(0, ${driftY.toFixed(1)}px, 0) rotate(${totalRot.toFixed(2)}deg)`;
+                });
+
+                requestAnimationFrame(tickGears);
+            }
+
+            requestAnimationFrame(tickGears);
+        }
+
+        const WDM_SCENARIOS = {
+            baseline: {
+                s4: 83.7,
+                s2: 60.3,
+                s5: 49.3,
+                caption: 'Weights: Cooling 30% • Env. Impact 20% • Install Cost 20% • Maint/Run 20% • Space 10%'
+            },
+            space: {
+                s4: 86.1,
+                s2: 73.3,
+                s5: 53.7,
+                caption: 'Sensitivity #1 (Low Space Impediment): Space 30% • Cooling 20% • Env 20% • Maint 20% • Cost 10%'
+            },
+            cost: {
+                s4: 80.4,
+                s2: 46.0,
+                s5: 62.0,
+                caption: 'Sensitivity #2 (Upfront Affordability): Install Cost 50% • Cooling 20% • Space 10% • Maint 10% • Env 10%'
+            }
+        };
+
+        function tickScoreText(el, targetScore) {
+            const duration = 500;
+            const start = performance.now();
+            const from = parseFloat(el.textContent) || 0;
+            function step(now) {
+                const p = Math.min((now - start) / duration, 1);
+                const val = from + (targetScore - from) * (1 - Math.pow(1 - p, 3));
+                el.textContent = `${val.toFixed(1)} / 100`;
+                if (p < 1) requestAnimationFrame(step);
+                else el.textContent = `${targetScore.toFixed(1)} / 100`;
+            }
+            requestAnimationFrame(step);
+        }
+
+        function updateWdmChart(scenarioKey) {
+            const data = WDM_SCENARIOS[scenarioKey];
+            if (!data) return;
+
+            document.getElementById('wdm-bar-s4').style.width = `${data.s4}%`;
+            document.getElementById('wdm-bar-s2').style.width = `${data.s2}%`;
+            document.getElementById('wdm-bar-s5').style.width = `${data.s5}%`;
+
+            tickScoreText(document.getElementById('wdm-score-s4'), data.s4);
+            tickScoreText(document.getElementById('wdm-score-s2'), data.s2);
+            tickScoreText(document.getElementById('wdm-score-s5'), data.s5);
+
+            document.getElementById('wdm-winner-badge').textContent = `Winner: Solution 4 (${data.s4.toFixed(1)} / 100)`;
+            document.getElementById('wdm-caption').textContent = data.caption;
+
+            document.querySelectorAll('.wdm-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'dark:bg-sky-500', 'text-white', 'dark:text-slate-950', 'font-semibold');
+                btn.classList.add('text-slate-600', 'dark:text-slate-400');
+            });
+            const activeBtn = document.getElementById(`wdm-btn-${scenarioKey}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-slate-900', 'dark:bg-sky-500', 'text-white', 'dark:text-slate-950', 'font-semibold');
+                activeBtn.classList.remove('text-slate-600', 'dark:text-slate-400');
+            }
+        }
+
+        function switchTab(tabId, shouldScroll = true) {
+            document.querySelectorAll('.tab-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            const targetSection = document.getElementById(`section-${tabId}`);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                targetSection.querySelectorAll('span.count-up').forEach(el => delete el.dataset.counted);
+                targetSection.querySelectorAll('h1.type-in, h2.type-in').forEach(h => h.classList.remove('typed-active'));
+            }
+
+            const hudLabel = document.getElementById('hud-section-code');
+            if (hudLabel && SECTION_CODES[tabId]) {
+                hudLabel.textContent = SECTION_CODES[tabId];
+            }
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                const isActive = btn.getAttribute('data-tab') === tabId;
+                if (isActive) {
+                    btn.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-900', 'dark:text-white', 'shadow-2xs', 'font-semibold');
+                    btn.classList.remove('text-slate-600', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-white');
+                } else {
+                    btn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-900', 'dark:text-white', 'shadow-2xs', 'font-semibold');
+                    btn.classList.add('text-slate-600', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-white');
+                }
+            });
+
+            document.querySelectorAll('.mobile-nav-tab').forEach(btn => {
+                const isActive = btn.getAttribute('data-tab-mobile') === tabId;
+                if (isActive) {
+                    btn.classList.add('bg-sky-50', 'dark:bg-sky-950/60', 'text-sky-700', 'dark:text-sky-400', 'font-semibold');
+                } else {
+                    btn.classList.remove('bg-sky-50', 'dark:bg-sky-950/60', 'text-sky-700', 'dark:text-sky-400', 'font-semibold');
+                }
+            });
+
+            history.replaceState(null, '', `#${tabId}`);
+            observeVisibleSectionItems();
+
+            if (shouldScroll) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            localStorage.setItem('declan-portfolio-theme', html.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        function previewHeadshot(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById('headshot-preview');
+                const fallback = document.getElementById('headshot-fallback');
+                img.src = e.target.result;
+                img.classList.remove('hidden');
+                fallback.classList.add('hidden');
+                showToast('Headshot photo updated!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function embedReflectionVideo() {
+            const rawUrl = document.getElementById('reflection-video-url').value.trim();
+            if (!rawUrl) {
+                showToast('Please paste a YouTube or Vimeo link first.');
+                return;
+            }
+
+            let embedSrc = '';
+            const ytMatch = rawUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+            const vimeoMatch = rawUrl.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+
+            if (ytMatch && ytMatch[1]) {
+                embedSrc = `https://www.youtube.com/embed/${ytMatch[1]}`;
+            } else if (vimeoMatch && vimeoMatch[1]) {
+                embedSrc = `https://player.vimeo.com/video/${vimeoMatch[1]}`;
+            } else {
+                showToast('Could not parse video ID. Try a standard YouTube or Vimeo URL.');
+                return;
+            }
+
+            const container = document.getElementById('reflection-video-container');
+            container.className = 'eng-media-frame relative w-full aspect-video bg-slate-900';
+            container.innerHTML = `
+                <iframe
+                    class="absolute inset-0 w-full h-full"
+                    src="${embedSrc}"
+                    title="Declan O'Donnell — APSC 169 Personal Reflection Video"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            `;
+            showToast('Reflection video embedded!');
+        }
+
+        function previewLocalReflectionVideo(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const videoUrl = URL.createObjectURL(file);
+            const container = document.getElementById('reflection-video-container');
+            container.className = 'eng-media-frame relative w-full aspect-video bg-slate-900';
+            container.innerHTML = `
+                <video class="w-full h-full object-contain" controls src="${videoUrl}"></video>
+            `;
+            showToast(`Loaded "${file.name}" for preview.`);
+        }
+
+        function copyToClipboard(text, successMsg) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast(successMsg || 'Copied to clipboard'))
+                    .catch(() => fallbackCopy(text, successMsg));
+            } else {
+                fallbackCopy(text, successMsg);
+            }
+        }
+
+        function fallbackCopy(text, successMsg) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg || 'Copied to clipboard');
+            } catch (err) {
+                showToast('Unable to copy automatically');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-2.5 rounded-lg eng-tile text-slate-800 dark:text-white text-xs font-mono shadow-lg transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-xs bg-sky-600 dark:bg-sky-400 shrink-0"></span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
+
+```
+
+### `styles.css`
+
+```css
 /* ==========================================================================
    Declan Joseph O'Donnell — Engineering ePortfolio Stylesheet
    ========================================================================== */
@@ -49,6 +1929,47 @@ html.dark #cursor-aura {
 
 html.dark .editorial-rule {
     border-left-color: #38bdf8;
+}
+
+/* Drop-In + Type-In Animations for Titles (h1) & Larger Subheadings (h2) */
+.heading-drop {
+    animation: headingDropIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes headingDropIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-14px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.type-in .type-word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.type-in .type-space {
+    display: inline;
+    white-space: pre;
+}
+
+.type-in .type-char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.94);
+    transition:
+        opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.type-in.typed-active .type-char {
+    opacity: 1;
+    transform: translateY(0) scale(1);
 }
 
 /* Uniform Cursor Glow, 3D Tilt & Pop-Up */
@@ -346,9 +2267,12 @@ html.dark .gear-slate { color: rgba(148, 163, 184, 0.08); }
 @media (prefers-reduced-motion: reduce) {
     .reveal-item,
     .reveal-left,
-    .reveal-right {
+    .reveal-right,
+    .heading-drop,
+    .type-in .type-char {
         opacity: 1 !important;
         transform: none !important;
+        animation: none !important;
         transition: none !important;
     }
     .anim-photon,
@@ -368,65 +2292,4 @@ html.dark .gear-slate { color: rgba(148, 163, 184, 0.08); }
     }
 }
 
-/* Print / Save as PDF Stylesheet */
-@media print {
-    @page {
-        size: letter;
-        margin: 0.55in;
-    }
-
-    body {
-        background: #ffffff !important;
-        background-image: none !important;
-        color: #0f172a !important;
-        font-size: 10.5pt !important;
-        line-height: 1.45 !important;
-    }
-
-    .no-print,
-    header,
-    footer,
-    #telemetry-hud,
-    #scroll-progress-bar,
-    #cursor-aura {
-        display: none !important;
-    }
-
-    main {
-        max-width: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
-    }
-
-    .tab-section.print-include {
-        display: block !important;
-    }
-
-    .tab-section:not(.print-include) {
-        display: none !important;
-    }
-
-    .reveal-item,
-    .reveal-left,
-    .reveal-right {
-        opacity: 1 !important;
-        transform: none !important;
-    }
-
-    .eng-card,
-    .eng-tile,
-    .diagram-stage {
-        background: #ffffff !important;
-        border: 1px solid #cbd5e1 !important;
-        box-shadow: none !important;
-        transform: none !important;
-        break-inside: avoid;
-        page-break-inside: avoid;
-        margin-bottom: 12pt !important;
-    }
-
-    a {
-        color: #0f172a !important;
-        text-decoration: none !important;
-    }
-}
+```
