@@ -9,7 +9,7 @@
     <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     
@@ -31,8 +31,8 @@
                         }
                     },
                     boxShadow: {
-                        'soft': '0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02)',
-                        'card-hover': '0 12px 28px -6px rgba(37, 99, 235, 0.09), 0 4px 12px -2px rgba(15, 23, 42, 0.04)',
+                        'soft': '0 4px 20px -2px rgba(15, 23, 42, 0.045), 0 2px 6px -1px rgba(15, 23, 42, 0.02)',
+                        'card-hover': '0 16px 34px -8px rgba(37, 99, 235, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.04)',
                     }
                 }
             }
@@ -49,22 +49,141 @@
             background: transparent;
         }
         ::-webkit-scrollbar-thumb {
-            background: rgba(148, 163, 184, 0.35);
+            background: rgba(148, 163, 184, 0.38);
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: rgba(100, 116, 139, 0.55);
+            background: rgba(37, 99, 235, 0.55);
         }
 
         .bg-grid-light {
             background-size: 36px 36px;
-            background-image: linear-gradient(to right, rgba(203, 213, 225, 0.32) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(203, 213, 225, 0.32) 1px, transparent 1px);
+            background-image: linear-gradient(to right, rgba(203, 213, 225, 0.34) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(203, 213, 225, 0.34) 1px, transparent 1px);
         }
         .dark .bg-grid-dark {
             background-size: 36px 36px;
-            background-image: linear-gradient(to right, rgba(30, 41, 59, 0.4) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(30, 41, 59, 0.4) 1px, transparent 1px);
+            background-image: linear-gradient(to right, rgba(30, 41, 59, 0.42) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(30, 41, 59, 0.42) 1px, transparent 1px);
+        }
+
+        /* Precision CAD Corner Crosshair Ticks */
+        .cad-card {
+            position: relative;
+        }
+        .cad-card::before,
+        .cad-card::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            border-color: rgba(37, 99, 235, 0.32);
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+        .cad-card::before {
+            top: 8px;
+            left: 8px;
+            border-top: 1.5px solid;
+            border-left: 1.5px solid;
+            border-top-left-radius: 4px;
+        }
+        .cad-card::after {
+            bottom: 8px;
+            right: 8px;
+            border-bottom: 1.5px solid;
+            border-right: 1.5px solid;
+            border-bottom-right-radius: 4px;
+        }
+        .cad-card:hover::before,
+        .cad-card:hover::after {
+            border-color: rgba(13, 148, 136, 0.75);
+        }
+
+        /* Scroll-Triggered Staggered Reveal Kinematics */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(22px) scale(0.985);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        .reveal-item.reveal-left {
+            transform: translateX(-24px);
+        }
+        .reveal-item.reveal-right {
+            transform: translateX(24px);
+        }
+        .reveal-item.is-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+
+        /* Continuous Mechanical & Flow SVG Animations */
+        @keyframes spin-cw {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes spin-ccw {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        @keyframes dash-flow {
+            to { stroke-dashoffset: -36; }
+        }
+        @keyframes photon-pulse {
+            0%, 100% { opacity: 0.35; transform: translate(0, 0); }
+            50% { opacity: 1; transform: translate(4px, 4px); }
+        }
+        @keyframes marquee-scroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        @keyframes marquee-scroll-reverse {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+
+        .anim-spin-cw {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: spin-cw 22s linear infinite;
+        }
+        .anim-spin-ccw {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: spin-ccw 16s linear infinite;
+        }
+        .anim-spin-fast {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: spin-cw 4.5s linear infinite;
+        }
+        .anim-dash-flow {
+            animation: dash-flow 1.4s linear infinite;
+        }
+        .anim-photon {
+            animation: photon-pulse 2.2s ease-in-out infinite;
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll 34s linear infinite;
+        }
+        .marquee-track-reverse {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll-reverse 38s linear infinite;
+        }
+        .marquee-wrapper:hover .marquee-track,
+        .marquee-wrapper:hover .marquee-track-reverse {
+            animation-play-state: paused;
+        }
+
+        /* 3D Tilt Card Specular Sheen */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.18s ease-out, box-shadow 0.25s ease, border-color 0.25s ease;
         }
 
         /* Print Media Styles: Clean Resume View */
@@ -77,11 +196,12 @@
             .no-print {
                 display: none !important;
             }
-            .print-resume-only {
-                display: block !important;
-            }
             .tab-section {
                 display: none !important;
+            }
+            .reveal-item {
+                opacity: 1 !important;
+                transform: none !important;
             }
             #section-about.print-include,
             #section-experience.print-include,
@@ -102,16 +222,64 @@
         }
     </style>
 </head>
-<body class="bg-[#FAFBFD] text-slate-800 dark:bg-slate-950 dark:text-slate-100 bg-grid-light dark:bg-grid-dark min-h-screen flex flex-col transition-colors duration-200 antialiased selection:bg-blue-600 selection:text-white relative">
+<body class="bg-[#FAFBFD] text-slate-800 dark:bg-slate-950 dark:text-slate-100 bg-grid-light dark:bg-grid-dark min-h-screen flex flex-col transition-colors duration-200 antialiased selection:bg-blue-600 selection:text-white relative overflow-x-hidden">
 
-    <!-- Subtle Daylight Ambient Glow (Top) -->
-    <div class="pointer-events-none fixed inset-x-0 top-0 h-96 bg-gradient-to-b from-sky-50/95 via-blue-50/45 to-transparent dark:from-blue-950/20 dark:via-transparent dark:to-transparent -z-10 no-print"></div>
+    <!-- Top Live Scroll Progress Bar -->
+    <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-slate-200/50 dark:bg-slate-800/60 no-print pointer-events-none">
+        <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-blue-600 via-sky-500 to-teal-400 transition-[width] duration-75 ease-out"></div>
+    </div>
 
-    <!-- Toast Notification Container (Replaces alert()) -->
+    <!-- Parallax CAD Blueprint Watermarks & Margin Spline Traces -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10 no-print" aria-hidden="true">
+        <!-- Daylight Ambient Sky Glow -->
+        <div class="absolute inset-x-0 top-0 h-[28rem] bg-gradient-to-b from-sky-100/80 via-blue-50/45 to-transparent dark:from-blue-950/25 dark:via-transparent dark:to-transparent"></div>
+        
+        <!-- Parallax Radial CAD Protractor Ring (Top Right) -->
+        <svg id="parallax-gear-tr" class="absolute -top-24 -right-24 w-[420px] h-[420px] text-blue-600/[0.055] dark:text-blue-400/[0.06]" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+            <circle cx="100" cy="100" r="68" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="100" cy="100" r="44" fill="none" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 3"/>
+            <line x1="100" y1="4" x2="100" y2="196" stroke="currentColor" stroke-width="0.75"/>
+            <line x1="4" y1="100" x2="196" y2="100" stroke="currentColor" stroke-width="0.75"/>
+        </svg>
+
+        <!-- Parallax Blueprint Axis (Bottom Left) -->
+        <svg id="parallax-gear-bl" class="absolute -bottom-28 -left-24 w-[380px] h-[380px] text-teal-600/[0.06] dark:text-teal-400/[0.06]" viewBox="0 0 200 200">
+            <rect x="24" y="24" width="152" height="152" rx="16" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4"/>
+            <circle cx="100" cy="100" r="56" fill="none" stroke="currentColor" stroke-width="1.25"/>
+            <path d="M 30,170 L 170,30" stroke="currentColor" stroke-width="0.75" stroke-dasharray="3 3"/>
+        </svg>
+
+        <!-- Scroll-Reactive Left Margin CAD Trace Line -->
+        <svg class="hidden xl:block fixed left-5 top-24 bottom-12 w-6 h-[calc(100vh-9rem)] text-blue-500/20" viewBox="0 0 24 600" preserveAspectRatio="none">
+            <line x1="12" y1="0" x2="12" y2="600" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5"/>
+            <line id="margin-trace-line" x1="12" y1="0" x2="12" y2="0" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    <!-- Floating Engineering Telemetry HUD (Bottom Left on Desktop) -->
+    <aside id="telemetry-hud" class="hidden md:flex fixed bottom-5 left-5 z-40 items-center gap-3 px-3.5 py-2 rounded-xl bg-white/92 dark:bg-slate-900/92 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 shadow-soft font-mono text-[11px] text-slate-600 dark:text-slate-300 no-print">
+        <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
+            <span id="hud-section-code" class="font-bold text-blue-600 dark:text-blue-400">01 // ABOUT</span>
+        </div>
+        <span class="text-slate-300 dark:text-slate-700">|</span>
+        <div class="flex items-center gap-1.5">
+            <span class="text-slate-400">SCROLL:</span>
+            <span id="hud-scroll-pct" class="font-semibold text-slate-900 dark:text-white w-8 text-right">0%</span>
+        </div>
+        <span class="text-slate-300 dark:text-slate-700">|</span>
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Return to Datum 0.0" class="inline-flex items-center gap-1 text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+            <i data-lucide="arrow-up" class="w-3 h-3"></i>
+            <span>TOP</span>
+        </button>
+    </aside>
+
+    <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
 
     <!-- Top Navigation Header -->
-    <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/92 dark:bg-slate-950/88 border-b border-slate-200/80 dark:border-slate-800 shadow-[0_1px_3px_rgba(15,23,42,0.02)] no-print">
+    <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/90 dark:bg-slate-950/88 border-b border-slate-200/80 dark:border-slate-800 shadow-[0_1px_3px_rgba(15,23,42,0.02)] no-print">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <!-- Brand / Identity -->
@@ -131,7 +299,7 @@
                 <nav class="hidden lg:flex items-center gap-1 bg-slate-100/90 dark:bg-slate-900/80 p-1 rounded-xl border border-slate-200/70 dark:border-slate-800" aria-label="ePortfolio Sections">
                     <button onclick="switchTab('about')" data-tab="about" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all">About Me</button>
                     <button onclick="switchTab('design-project')" data-tab="design-project" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-teal-500 animate-ping"></span>
                         <span>APSC 169 Design Project</span>
                     </button>
                     <button onclick="switchTab('reflection')" data-tab="reflection" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all">Personal Reflection</button>
@@ -141,7 +309,7 @@
 
                 <!-- Utility Actions: Print/Resume & Theme Toggle -->
                 <div class="flex items-center gap-2">
-                    <button onclick="triggerPrintResume()" title="Print or Save Resume as PDF" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 transition-colors shadow-sm shadow-blue-600/15">
+                    <button onclick="triggerPrintResume()" title="Print or Save Resume as PDF" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 transition-all shadow-sm shadow-blue-600/20 hover:shadow-blue-600/30">
                         <i data-lucide="printer" class="w-3.5 h-3.5"></i>
                         <span class="hidden sm:inline">Resume PDF</span>
                     </button>
@@ -176,25 +344,28 @@
         <!-- PAGE 1: ABOUT ME (ePortfolio Page 1 + Resume Profile)     -->
         <!-- ========================================================= -->
         <section id="section-about" class="tab-section print-include space-y-8">
-            <!-- Hero Bio Card -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 sm:p-10 shadow-soft relative overflow-hidden">
+            
+            <!-- Hero Bio & Interactive Mechanical CAD Visualizer Card -->
+            <div class="cad-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 sm:p-10 shadow-soft relative overflow-hidden">
                 <!-- Top Engineering Accent Bar -->
                 <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-blue-600 via-sky-500 to-teal-400"></div>
 
-                <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-8">
-                    <div class="space-y-5 max-w-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left Bio Column (7 Cols) -->
+                    <div class="lg:col-span-7 space-y-5">
                         <!-- Academic / Availability Badge -->
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50/90 dark:bg-teal-950/50 border border-teal-200/80 dark:border-teal-800/60 text-teal-700 dark:text-teal-300 font-mono text-xs font-medium">
                             <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
-                            <span>Bachelor of Applied Science • UBC Okanagan (Class of 2030)</span>
+                            <span>Bachelor of Applied Science • UBC Okanagan (Sept. 2026 – Present)</span>
                         </div>
 
                         <div>
+                            <div class="font-mono text-[11px] text-slate-400 uppercase tracking-widest mb-1">DWG NO. DO-2026-PORTFOLIO // REV 2.0</div>
                             <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                                 Declan Joseph O'Donnell
                             </h1>
                             <p class="mt-2 text-lg sm:text-xl font-display font-semibold bg-gradient-to-r from-blue-600 to-teal-600 dark:from-blue-400 dark:to-teal-400 bg-clip-text text-transparent">
-                                First-Year Engineering Student • Manufacturing & Sustainable Design
+                                First-Year Engineering Student • CAD/CAM Manufacturing & Sustainable Design
                             </p>
                         </div>
 
@@ -206,7 +377,7 @@
                                 Before starting at UBC Okanagan, I graduated from Port Credit Secondary School with a <strong class="text-slate-900 dark:text-white font-semibold">Specialist High Skills Major (SHSM) in Manufacturing</strong> and completed a manufacturing co-op at Westway Machinery Ltd. There, I gained practical experience in Onshape CAD, Mastercam CNC programming, manual milling and lathe operations, and industrial metal-forming machinery—culminating in designing and machining a functional aluminum roller coaster wheel assembly.
                             </p>
                             <p>
-                                Alongside manufacturing, I have spent over three years working for the <strong class="text-slate-900 dark:text-white font-semibold">City of Mississauga</strong> as a Lifeguard, Aquatics Instructor, and Deck Coordinator. Leading emergency readiness, deck logistics, and instruction has shaped how I approach engineering teams: prioritizing safety, clear communication, structured planning, and calm troubleshooting under pressure. My career goal is to apply mechanical and sustainable systems design to real-world infrastructure and clean-energy challenges.
+                                Alongside manufacturing, I have spent over three years working for the <strong class="text-slate-900 dark:text-white font-semibold">City of Mississauga</strong> as a Lifeguard, Aquatics Instructor, and Deck Coordinator. Leading emergency readiness, deck logistics, and instruction shapes how I approach engineering teams: prioritizing safety, clear communication, structured planning, and calm troubleshooting under pressure.
                             </p>
                         </div>
 
@@ -228,11 +399,11 @@
 
                         <!-- Primary Call-to-Action Buttons -->
                         <div class="flex flex-wrap items-center gap-3 pt-2 no-print">
-                            <button onclick="switchTab('design-project')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm transition-all shadow-sm shadow-blue-600/20">
-                                <span>View APSC 169 Design Project</span>
+                            <button onclick="switchTab('design-project')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm transition-all shadow-sm shadow-blue-600/20 hover:-translate-y-0.5">
+                                <span>Explore APSC 169 Design Project</span>
                                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </button>
-                            <button onclick="switchTab('reflection')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100/80 dark:bg-teal-950/60 dark:hover:bg-teal-900/60 text-teal-800 dark:text-teal-200 border border-teal-200/80 dark:border-teal-800 font-medium text-sm transition-colors">
+                            <button onclick="switchTab('reflection')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100/80 dark:bg-teal-950/60 dark:hover:bg-teal-900/60 text-teal-800 dark:text-teal-200 border border-teal-200/80 dark:border-teal-800 font-medium text-sm transition-all hover:-translate-y-0.5">
                                 <i data-lucide="video" class="w-4 h-4 text-teal-600 dark:text-teal-400"></i>
                                 <span>Personal Reflection</span>
                             </button>
@@ -243,81 +414,192 @@
                         </div>
                     </div>
 
-                    <!-- Portrait / Identity Card with Optional Local Photo Upload -->
-                    <div class="w-full lg:w-72 shrink-0">
-                        <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-gradient-to-b from-sky-50/70 to-white dark:from-slate-950 dark:to-slate-900 p-4 space-y-4 shadow-2xs">
-                            <div class="aspect-square w-full rounded-xl bg-gradient-to-br from-blue-50 via-sky-50 to-teal-50 dark:from-slate-800 dark:to-slate-900 overflow-hidden relative flex flex-col items-center justify-center border border-blue-100/90 dark:border-slate-700 group">
-                                <img id="headshot-preview" src="" alt="Declan O'Donnell Portrait" class="hidden w-full h-full object-cover">
-                                <div id="headshot-fallback" class="flex flex-col items-center justify-center text-center p-4">
-                                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-600 to-teal-500 text-white flex items-center justify-center font-display font-extrabold text-3xl shadow-md shadow-blue-600/20">
-                                        DO
-                                    </div>
-                                    <span class="mt-3 font-display font-bold text-sm text-slate-900 dark:text-white">Declan O'Donnell</span>
-                                    <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">BASc Engineering • UBCO</span>
+                    <!-- Right Interactive Engineering CAD Viewport & Portrait Card (5 Cols) -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <!-- Interactive Live Engineering CAD Schematic Widget -->
+                        <div id="hero-cad-viewport" class="tilt-card rounded-2xl border border-blue-200/80 dark:border-slate-800 bg-gradient-to-br from-sky-50/90 via-white to-teal-50/70 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 p-4 shadow-soft no-print">
+                            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200/70 dark:border-slate-800">
+                                <div class="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-blue-700 dark:text-blue-400">
+                                    <span class="w-2 h-2 rounded-full bg-blue-600 animate-ping"></span>
+                                    <span id="cad-mode-label">CAD VIEW // WHEEL BOGIE CNC</span>
                                 </div>
-
-                                <!-- Subtle Upload Button Overlay (No-Print) -->
-                                <label for="headshot-input" class="no-print absolute bottom-2.5 right-2.5 cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/95 dark:bg-slate-800/95 backdrop-blur border border-slate-200 dark:border-slate-700 text-[11px] font-mono text-slate-700 dark:text-slate-200 hover:text-blue-600 shadow-xs transition-colors">
-                                    <i data-lucide="camera" class="w-3 h-3"></i>
-                                    <span>Add Photo</span>
-                                </label>
-                                <input type="file" id="headshot-input" accept="image/*" class="hidden" onchange="previewHeadshot(event)">
+                                <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg font-mono text-[10px]">
+                                    <button onclick="setHeroCadMode('cnc')" id="btn-cad-cnc" class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-700 text-blue-600 dark:text-white font-semibold shadow-2xs">CNC</button>
+                                    <button onclick="setHeroCadMode('solar')" id="btn-cad-solar" class="px-2 py-0.5 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900">SOLAR AC</button>
+                                </div>
                             </div>
 
-                            <div class="space-y-2 font-mono text-xs">
-                                <div class="flex justify-between py-1 border-b border-slate-200/70 dark:border-slate-800">
-                                    <span class="text-slate-500">CAMPUS</span>
-                                    <span class="font-semibold text-slate-900 dark:text-white">UBC Okanagan</span>
+                            <!-- Mode A: Animated Roller Coaster Wheel & Involute Gear CNC Assembly -->
+                            <div id="hero-svg-cnc" class="py-2">
+                                <svg viewBox="0 0 360 205" class="w-full h-auto" role="img" aria-label="Interactive CNC Roller Coaster Wheel Assembly Schematic">
+                                    <!-- Precision Coordinate Grid -->
+                                    <line x1="15" y1="102" x2="345" y2="102" stroke="#94a3b8" stroke-width="0.8" stroke-dasharray="6 3 2 3"/>
+                                    <line x1="180" y1="12" x2="180" y2="192" stroke="#94a3b8" stroke-width="0.8" stroke-dasharray="6 3 2 3"/>
+                                    
+                                    <!-- Rotating Left Precision Wheel Bearing -->
+                                    <g class="anim-spin-cw">
+                                        <circle cx="105" cy="102" r="44" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                                        <circle cx="105" cy="102" r="34" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="6 4"/>
+                                        <circle cx="105" cy="102" r="16" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+                                        <circle cx="105" cy="68" r="3" fill="#2563eb"/>
+                                        <circle cx="105" cy="136" r="3" fill="#2563eb"/>
+                                        <circle cx="71" cy="102" r="3" fill="#2563eb"/>
+                                        <circle cx="139" cy="102" r="3" fill="#2563eb"/>
+                                    </g>
+
+                                    <!-- Counter-Rotating Right Precision Wheel Bearing -->
+                                    <g class="anim-spin-ccw">
+                                        <circle cx="255" cy="102" r="44" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+                                        <circle cx="255" cy="102" r="34" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+                                        <circle cx="255" cy="102" r="16" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+                                        <circle cx="255" cy="68" r="3" fill="#0d9488"/>
+                                        <circle cx="255" cy="136" r="3" fill="#0d9488"/>
+                                        <circle cx="221" cy="102" r="3" fill="#0d9488"/>
+                                        <circle cx="289" cy="102" r="3" fill="#0d9488"/>
+                                    </g>
+
+                                    <!-- 6061 Aluminum Machined Bogie Chassis -->
+                                    <rect x="92" y="88" width="176" height="28" rx="6" fill="#ffffff" fill-opacity="0.9" stroke="#1e293b" stroke-width="1.8"/>
+                                    <!-- Animated Mastercam CNC Toolpath Trace -->
+                                    <rect x="98" y="93" width="164" height="18" rx="3" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="8 4" class="anim-dash-flow"/>
+                                    <text x="180" y="105" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">AL-6061 • MASTERCAM G-CODE</text>
+
+                                    <!-- Dimension Callouts -->
+                                    <text x="180" y="24" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#475569" text-anchor="middle">TOLERANCE: ±0.005 in // ONSHAPE ASSEMBLY</text>
+                                    <text x="180" y="186" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#0d9488" text-anchor="middle">SPINDLE: 2,400 RPM • FEED: 18 IPM</text>
+                                </svg>
+                            </div>
+
+                            <!-- Mode B: Animated Solar-Powered Window AC Thermodynamic Schematic -->
+                            <div id="hero-svg-solar" class="hidden py-2">
+                                <svg viewBox="0 0 360 205" class="w-full h-auto" role="img" aria-label="Interactive Solar Window AC Thermodynamic Flow Schematic">
+                                    <!-- Animated Solar Rays -->
+                                    <g class="anim-photon">
+                                        <line x1="105" y1="14" x2="132" y2="38" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+                                        <line x1="145" y1="10" x2="172" y2="34" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+                                        <line x1="185" y1="14" x2="212" y2="38" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+                                    </g>
+                                    <!-- 30 Deg Sloped Solar Roof Housing -->
+                                    <polygon points="85,36 250,82 250,152 85,152" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                                    <line x1="83" y1="34" x2="252" y2="81" stroke="#0d9488" stroke-width="5" stroke-linecap="round"/>
+                                    <text x="182" y="47" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#0f766e" transform="rotate(15.5 182 47)">30° PV ROOF (~112W PEAK)</text>
+
+                                    <!-- Animated Cool Airflow Out -->
+                                    <path d="M 85,112 L 26,112" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="6 4" class="anim-dash-flow"/>
+                                    <path d="M 85,130 L 26,130" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="6 4" class="anim-dash-flow"/>
+                                    <text x="54" y="102" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#0284c7" text-anchor="middle">22,200 BTU/h</text>
+
+                                    <!-- Animated Warm Air Intake -->
+                                    <path d="M 326,112 L 256,112" stroke="#0d9488" stroke-width="2" stroke-dasharray="6 4" class="anim-dash-flow"/>
+                                    <path d="M 326,130 L 256,130" stroke="#0d9488" stroke-width="2" stroke-dasharray="6 4" class="anim-dash-flow"/>
+                                    <text x="294" y="102" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600" fill="#0d9488" text-anchor="middle">INTAKE</text>
+
+                                    <text x="180" y="186" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#2563eb" text-anchor="middle">WDM SCORE: 83.7/100 • HYBRID PV + GRID</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Compact Identity & Photo Upload Card -->
+                        <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex items-center gap-4 shadow-soft">
+                            <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-blue-600 to-teal-500 text-white overflow-hidden relative flex items-center justify-center shrink-0 shadow-sm">
+                                <img id="headshot-preview" src="" alt="Declan O'Donnell Portrait" class="hidden w-full h-full object-cover">
+                                <span id="headshot-fallback" class="font-display font-extrabold text-xl">DO</span>
+                            </div>
+                            <div class="flex-grow min-w-0 font-mono text-xs space-y-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold text-slate-900 dark:text-white truncate">UBC Okanagan</span>
+                                    <label for="headshot-input" class="no-print cursor-pointer inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-50 dark:bg-slate-800 text-blue-600 dark:text-blue-400 border border-blue-200/70 dark:border-slate-700 text-[10px] hover:bg-blue-100 transition-colors">
+                                        <i data-lucide="camera" class="w-3 h-3"></i>
+                                        <span>Photo</span>
+                                    </label>
+                                    <input type="file" id="headshot-input" accept="image/*" class="hidden" onchange="previewHeadshot(event)">
                                 </div>
-                                <div class="flex justify-between py-1 border-b border-slate-200/70 dark:border-slate-800">
-                                    <span class="text-slate-500">DESIGN LAB</span>
-                                    <span class="font-semibold text-blue-600 dark:text-blue-400">APSC 169 • L2E-4</span>
-                                </div>
-                                <div class="flex justify-between py-1">
-                                    <span class="text-slate-500">FOCUS</span>
-                                    <span class="font-semibold text-slate-900 dark:text-white">CAD / Mfg / Design</span>
-                                </div>
+                                <div class="text-slate-500 dark:text-slate-400 text-[11px]">BASc Engineering • Design Lab L2E-4</div>
+                                <div class="text-teal-700 dark:text-teal-400 text-[11px] font-medium">SHSM Manufacturing • 8 Safety Certs</div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Highlights & Quick Portfolio Links Grid -->
+            <!-- Kinetic Dual-Track Engineering Stack Marquee -->
+            <div class="marquee-wrapper overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 py-3 shadow-soft no-print">
+                <div class="marquee-track font-mono text-xs font-semibold tracking-wider text-slate-600 dark:text-slate-300">
+                    <div class="flex items-center gap-6 px-3">
+                        <span class="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>ONSHAPE 3D CAD</span>
+                        <span>•</span>
+                        <span class="inline-flex items-center gap-2 text-teal-600 dark:text-teal-400"><span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>MASTERCAM CNC TOOLPATHS</span>
+                        <span>•</span>
+                        <span>MANUAL MILLING & LATHE OPERATIONS</span>
+                        <span>•</span>
+                        <span class="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>WEIGHTED DECISION MATRICES</span>
+                        <span>•</span>
+                        <span>SENSITIVITY ANALYSIS</span>
+                        <span>•</span>
+                        <span class="inline-flex items-center gap-2 text-teal-600 dark:text-teal-400"><span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>SUSTAINABLE ENGINEERING DESIGN</span>
+                        <span>•</span>
+                        <span>5×5 RISK ASSESSMENT</span>
+                        <span>•</span>
+                        <span>SIMPLIFIED LIFE CYCLE ANALYSIS</span>
+                        <span>•</span>
+                    </div>
+                    <!-- Duplicate track for seamless infinite loop -->
+                    <div class="flex items-center gap-6 px-3" aria-hidden="true">
+                        <span class="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>ONSHAPE 3D CAD</span>
+                        <span>•</span>
+                        <span class="inline-flex items-center gap-2 text-teal-600 dark:text-teal-400"><span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>MASTERCAM CNC TOOLPATHS</span>
+                        <span>•</span>
+                        <span>MANUAL MILLING & LATHE OPERATIONS</span>
+                        <span>•</span>
+                        <span class="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>WEIGHTED DECISION MATRICES</span>
+                        <span>•</span>
+                        <span>SENSITIVITY ANALYSIS</span>
+                        <span>•</span>
+                        <span class="inline-flex items-center gap-2 text-teal-600 dark:text-teal-400"><span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>SUSTAINABLE ENGINEERING DESIGN</span>
+                        <span>•</span>
+                        <span>5×5 RISK ASSESSMENT</span>
+                        <span>•</span>
+                        <span>SIMPLIFIED LIFE CYCLE ANALYSIS</span>
+                        <span>•</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Highlights & Quick Portfolio Links Grid (With Scroll-Reveal & 3D Tilt) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <button onclick="switchTab('design-project')" class="text-left bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 shadow-soft hover:border-blue-400 hover:shadow-card-hover transition-all group">
+                <button onclick="switchTab('design-project')" class="reveal-item tilt-card cad-card text-left bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 shadow-soft hover:border-blue-400 hover:shadow-card-hover transition-all group">
                     <div class="flex items-center justify-between">
                         <span class="font-mono text-xs text-blue-600 dark:text-blue-400 font-semibold uppercase tracking-wider">APSC 169 Project</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 transition-colors"></i>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
                     </div>
-                    <div class="mt-2 font-display text-base font-bold text-slate-900 dark:text-white">Solar Window AC</div>
-                    <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Sustainable European heatwave cooling system (3 prototypes & PV testing).</p>
+                    <div class="mt-2 font-display text-lg font-bold text-slate-900 dark:text-white">Solar Window AC</div>
+                    <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">22,200 BTU/h sustainable cooling retrofit (3 prototypes & PV bench tests).</p>
                 </button>
 
-                <button onclick="switchTab('experience')" class="text-left bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 shadow-soft hover:border-teal-400 hover:shadow-card-hover transition-all group">
+                <button onclick="switchTab('experience')" style="transition-delay: 80ms;" class="reveal-item tilt-card cad-card text-left bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 shadow-soft hover:border-teal-400 hover:shadow-card-hover transition-all group">
                     <div class="flex items-center justify-between">
                         <span class="font-mono text-xs text-teal-600 dark:text-teal-400 font-semibold uppercase tracking-wider">Fabrication</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-teal-600 transition-colors"></i>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-teal-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
                     </div>
-                    <div class="mt-2 font-display text-base font-bold text-slate-900 dark:text-white">CNC Wheel Assembly</div>
+                    <div class="mt-2 font-display text-lg font-bold text-slate-900 dark:text-white">CNC Wheel Assembly</div>
                     <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Onshape CAD, Mastercam CNC engraving, manual mill & lathe machining.</p>
                 </button>
 
-                <button onclick="switchTab('experience')" class="text-left bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 shadow-soft hover:border-blue-400 hover:shadow-card-hover transition-all group">
+                <button onclick="switchTab('experience')" style="transition-delay: 160ms;" class="reveal-item tilt-card cad-card text-left bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 shadow-soft hover:border-blue-400 hover:shadow-card-hover transition-all group">
                     <div class="flex items-center justify-between">
                         <span class="font-mono text-xs text-blue-600 dark:text-blue-400 font-semibold uppercase tracking-wider">Leadership</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 transition-colors"></i>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
                     </div>
-                    <div class="mt-2 font-display text-base font-bold text-slate-900 dark:text-white">3+ Yrs Aquatics Ops</div>
+                    <div class="mt-2 font-display text-lg font-bold text-slate-900 dark:text-white"><span class="count-up" data-target="3" data-suffix="+ Yrs">3+ Yrs</span> Aquatics Ops</div>
                     <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Deck Coordinator, Lifeguard & Instructor with City of Mississauga.</p>
                 </button>
 
-                <button onclick="switchTab('skills')" class="text-left bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 shadow-soft hover:border-teal-400 hover:shadow-card-hover transition-all group">
+                <button onclick="switchTab('skills')" style="transition-delay: 240ms;" class="reveal-item tilt-card cad-card text-left bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 shadow-soft hover:border-teal-400 hover:shadow-card-hover transition-all group">
                     <div class="flex items-center justify-between">
                         <span class="font-mono text-xs text-teal-600 dark:text-teal-400 font-semibold uppercase tracking-wider">Credentials</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-teal-600 transition-colors"></i>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-teal-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
                     </div>
-                    <div class="mt-2 font-display text-base font-bold text-slate-900 dark:text-white">8 Active Certifications</div>
+                    <div class="mt-2 font-display text-lg font-bold text-slate-900 dark:text-white"><span class="count-up" data-target="8" data-suffix=" Active">8 Active</span> Certs</div>
                     <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Lockout/Tagout, Confined Space Entry, National Lifeguard & First Aid.</p>
                 </button>
             </div>
@@ -325,7 +607,7 @@
             <!-- Personal Interests & Engineering Strengths -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <!-- Personal Interests & Character -->
-                <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-soft space-y-5">
+                <div class="reveal-item reveal-left lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-soft space-y-5">
                     <div class="flex items-center justify-between">
                         <div>
                             <h2 class="font-display text-lg font-bold text-slate-900 dark:text-white">Beyond the Lab: Personal Interests & Motivations</h2>
@@ -339,7 +621,7 @@
                     </p>
 
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                        <div class="p-3.5 rounded-xl bg-sky-50/70 dark:bg-slate-950 border border-blue-100/80 dark:border-slate-800 flex items-center gap-3">
+                        <div class="p-3.5 rounded-xl bg-sky-50/70 dark:bg-slate-950 border border-blue-100/80 dark:border-slate-800 flex items-center gap-3 hover:-translate-y-0.5 transition-transform">
                             <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0">
                                 <i data-lucide="camera" class="w-4 h-4"></i>
                             </div>
@@ -349,7 +631,7 @@
                             </div>
                         </div>
 
-                        <div class="p-3.5 rounded-xl bg-teal-50/70 dark:bg-slate-950 border border-teal-100/80 dark:border-slate-800 flex items-center gap-3">
+                        <div class="p-3.5 rounded-xl bg-teal-50/70 dark:bg-slate-950 border border-teal-100/80 dark:border-slate-800 flex items-center gap-3 hover:-translate-y-0.5 transition-transform">
                             <div class="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center shrink-0">
                                 <i data-lucide="mountain" class="w-4 h-4"></i>
                             </div>
@@ -359,7 +641,7 @@
                             </div>
                         </div>
 
-                        <div class="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-slate-950 border border-indigo-100/80 dark:border-slate-800 flex items-center gap-3">
+                        <div class="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-slate-950 border border-indigo-100/80 dark:border-slate-800 flex items-center gap-3 hover:-translate-y-0.5 transition-transform">
                             <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0">
                                 <i data-lucide="film" class="w-4 h-4"></i>
                             </div>
@@ -369,7 +651,7 @@
                             </div>
                         </div>
 
-                        <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-slate-950 border border-amber-100/80 dark:border-slate-800 flex items-center gap-3">
+                        <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-slate-950 border border-amber-100/80 dark:border-slate-800 flex items-center gap-3 hover:-translate-y-0.5 transition-transform">
                             <div class="w-8 h-8 rounded-lg bg-amber-600 text-white flex items-center justify-center shrink-0">
                                 <i data-lucide="music" class="w-4 h-4"></i>
                             </div>
@@ -379,7 +661,7 @@
                             </div>
                         </div>
 
-                        <div class="p-3.5 rounded-xl bg-sky-50/70 dark:bg-slate-950 border border-blue-100/80 dark:border-slate-800 flex items-center gap-3 sm:col-span-2">
+                        <div class="p-3.5 rounded-xl bg-sky-50/70 dark:bg-slate-950 border border-blue-100/80 dark:border-slate-800 flex items-center gap-3 sm:col-span-2 hover:-translate-y-0.5 transition-transform">
                             <div class="w-8 h-8 rounded-lg bg-slate-800 text-white flex items-center justify-center shrink-0">
                                 <i data-lucide="atom" class="w-4 h-4"></i>
                             </div>
@@ -392,7 +674,7 @@
                 </div>
 
                 <!-- Direct Contact & Engagement Card -->
-                <div class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft flex flex-col justify-between space-y-5 no-print">
+                <div class="reveal-item reveal-right bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft flex flex-col justify-between space-y-5 no-print">
                     <div class="space-y-3">
                         <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-800 flex items-center justify-center">
                             <i data-lucide="send" class="w-5 h-5"></i>
@@ -423,7 +705,7 @@
         <section id="section-design-project" class="tab-section hidden space-y-8">
             
             <!-- Project Hero Banner -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 sm:p-9 shadow-soft relative overflow-hidden">
+            <div class="cad-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 sm:p-9 shadow-soft relative overflow-hidden">
                 <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-teal-500 via-blue-600 to-sky-400"></div>
                 
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -459,10 +741,10 @@
             <!-- Embedded Project Summary Video + Dual Perspective Overview -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 <!-- Embedded YouTube Video Card (7 Cols) -->
-                <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
+                <div class="reveal-item lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
                             <h2 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">Project Summary Video</h2>
                         </div>
                         <a href="https://youtu.be/QNwazUX_4TI" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-sky-50 dark:bg-slate-800 text-blue-600 dark:text-blue-400 font-mono text-xs font-medium hover:bg-blue-100 transition-colors">
@@ -490,7 +772,7 @@
                 </div>
 
                 <!-- Dual Audience Cards: Non-Engineering & Engineering Perspectives (5 Cols) -->
-                <div class="lg:col-span-5 space-y-4">
+                <div class="reveal-item reveal-right lg:col-span-5 space-y-4">
                     <!-- Non-Engineering Perspective -->
                     <div class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-soft space-y-2.5">
                         <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 font-mono text-[11px] font-semibold">
@@ -516,11 +798,11 @@
                         <div class="grid grid-cols-2 gap-2 pt-1 font-mono text-xs">
                             <div class="p-2.5 rounded-xl bg-sky-50/70 dark:bg-slate-950 border border-blue-100 dark:border-slate-800">
                                 <span class="text-slate-500 block text-[10px]">COOLING OUTPUT</span>
-                                <span class="font-bold text-slate-900 dark:text-white">22,200 BTU/h</span>
+                                <span class="font-bold text-slate-900 dark:text-white"><span class="count-up" data-target="22200" data-comma="true">22,200</span> BTU/h</span>
                             </div>
                             <div class="p-2.5 rounded-xl bg-sky-50/70 dark:bg-slate-950 border border-blue-100 dark:border-slate-800">
                                 <span class="text-slate-500 block text-[10px]">PEAK PV OFFSET</span>
-                                <span class="font-bold text-teal-600 dark:text-teal-400">~112 W (0.56 m²)</span>
+                                <span class="font-bold text-teal-600 dark:text-teal-400">~<span class="count-up" data-target="112">112</span> W (0.56 m²)</span>
                             </div>
                             <div class="p-2.5 rounded-xl bg-sky-50/70 dark:bg-slate-950 border border-blue-100 dark:border-slate-800">
                                 <span class="text-slate-500 block text-[10px]">INSTALL COST</span>
@@ -535,14 +817,14 @@
                 </div>
             </div>
 
-            <!-- STEP 1: CONCEPT SELECTION & WEIGHTED DECISION MATRIX (WDM) -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-soft space-y-6">
+            <!-- STEP 1: CONCEPT SELECTION & INTERACTIVE WEIGHTED DECISION MATRIX (WDM) -->
+            <div class="reveal-item bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-soft space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
                     <div>
                         <span class="font-mono text-xs text-blue-600 dark:text-blue-400 font-semibold uppercase tracking-wider">Phase 01 • Ideation & Quantitative Selection</span>
                         <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">From 20 C-Sketch Concepts to Weighted Decision Matrix</h2>
                     </div>
-                    <span class="font-mono text-xs px-3 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800 self-start sm:self-center">
+                    <span id="wdm-winner-badge" class="font-mono text-xs px-3 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800 self-start sm:self-center">
                         Winner: Solution 4 (83.7 / 100)
                     </span>
                 </div>
@@ -556,64 +838,59 @@
                             We evaluated the top three finalists—<strong>Solution 2</strong> (Interior Wall-Mounted AC), <strong>Solution 4</strong> (Solar-Powered Window-Mounted AC), and <strong>Solution 5</strong> (Portable AC with Ice Maker)—across five stakeholder-weighted criteria: <em>Cooling Effectiveness (30%)</em>, <em>Environmental Impact (20%)</em>, <em>Cost to Install (20%)</em>, <em>Maintenance & Running Cost (20%)</em>, and <em>Space Impediment (10%)</em>.
                         </p>
                         <p>
-                            <strong>Sensitivity Analysis Verification:</strong> Even when shifting weights heavily toward low floor-space impediment (30%) or upfront installation cost (50%), Solution 4 maintained a decisive lead (<strong>86.1</strong> and <strong>80.4</strong> points respectively), confirming its robustness across stakeholder priorities.
+                            <strong>Sensitivity Analysis Verification:</strong> Use the interactive scenario buttons on the right to test weight adjustments—even when shifting weights heavily toward low floor-space impediment (30%) or upfront installation cost (50%), Solution 4 maintains a decisive lead.
                         </p>
                     </div>
 
-                    <!-- Custom SVG Engineering Chart: WDM & Sensitivity Comparison -->
-                    <div class="lg:col-span-6 bg-sky-50/50 dark:bg-slate-950 border border-blue-100/90 dark:border-slate-800 rounded-xl p-4 sm:p-5">
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="font-mono text-xs font-semibold text-slate-800 dark:text-slate-200">Figure 2 — Weighted Decision Matrix & Sensitivity Scores</span>
-                            <span class="font-mono text-[11px] text-blue-600 dark:text-blue-400">Max = 100</span>
+                    <!-- Interactive WDM & Sensitivity Bar Visualizer (6 Cols) -->
+                    <div class="lg:col-span-6 bg-sky-50/55 dark:bg-slate-950 border border-blue-100/90 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-mono text-xs font-semibold text-slate-800 dark:text-slate-200">Figure 2 — Interactive WDM Scenario Explorer</span>
+                            <div class="flex items-center gap-1 bg-white dark:bg-slate-900 p-1 rounded-lg border border-slate-200/80 dark:border-slate-800 font-mono text-[10px]">
+                                <button onclick="updateWdmChart('baseline')" id="wdm-btn-baseline" class="wdm-btn px-2 py-1 rounded-md bg-blue-600 text-white font-semibold">Baseline</button>
+                                <button onclick="updateWdmChart('space')" id="wdm-btn-space" class="wdm-btn px-2 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900">Space +20%</button>
+                                <button onclick="updateWdmChart('cost')" id="wdm-btn-cost" class="wdm-btn px-2 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900">Cost 50%</button>
+                            </div>
                         </div>
-                        <svg viewBox="0 0 520 235" class="w-full h-auto" role="img" aria-label="Weighted Decision Matrix Bar Chart comparing Solution 4, Solution 2, and Solution 5">
-                            <!-- Gridlines -->
-                            <line x1="130" y1="20" x2="130" y2="195" stroke="#cbd5e1" stroke-width="1"/>
-                            <line x1="204" y1="20" x2="204" y2="195" stroke="#e2e8f0" stroke-dasharray="3,3" stroke-width="1"/>
-                            <line x1="278" y1="20" x2="278" y2="195" stroke="#e2e8f0" stroke-dasharray="3,3" stroke-width="1"/>
-                            <line x1="352" y1="20" x2="352" y2="195" stroke="#e2e8f0" stroke-dasharray="3,3" stroke-width="1"/>
-                            <line x1="426" y1="20" x2="426" y2="195" stroke="#e2e8f0" stroke-dasharray="3,3" stroke-width="1"/>
-                            <line x1="500" y1="20" x2="500" y2="195" stroke="#cbd5e1" stroke-width="1"/>
 
-                            <!-- X-Axis Labels -->
-                            <text x="130" y="212" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b" text-anchor="middle">0</text>
-                            <text x="204" y="212" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b" text-anchor="middle">20</text>
-                            <text x="278" y="212" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b" text-anchor="middle">40</text>
-                            <text x="352" y="212" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b" text-anchor="middle">60</text>
-                            <text x="426" y="212" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b" text-anchor="middle">80</text>
-                            <text x="500" y="212" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b" text-anchor="middle">100</text>
+                        <!-- Animated HTML/CSS Progress Bars for Crisp Transitions -->
+                        <div class="space-y-3.5 pt-1">
+                            <!-- Solution 4 -->
+                            <div class="space-y-1">
+                                <div class="flex justify-between font-mono text-xs">
+                                    <span class="font-bold text-blue-700 dark:text-blue-400">Solution 4: Solar Window-Mounted AC</span>
+                                    <span id="wdm-score-s4" class="font-bold text-blue-700 dark:text-blue-400">83.7 / 100</span>
+                                </div>
+                                <div class="w-full h-3.5 bg-slate-200/80 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div id="wdm-bar-s4" class="h-full bg-gradient-to-r from-blue-600 to-teal-500 rounded-full transition-all duration-500 ease-out" style="width: 83.7%;"></div>
+                                </div>
+                            </div>
 
-                            <!-- Group 1: Baseline WDM -->
-                            <text x="122" y="42" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1e293b" text-anchor="end">Baseline WDM</text>
-                            <rect x="130" y="26" width="309.7" height="12" rx="4" fill="#2563eb"/>
-                            <text x="445" y="36" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#2563eb">83.7 (S4)</text>
-                            <rect x="130" y="41" width="223.1" height="10" rx="3" fill="#94a3b8"/>
-                            <text x="358" y="50" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#64748b">60.3 (S2)</text>
-                            <rect x="130" y="54" width="182.4" height="10" rx="3" fill="#cbd5e1"/>
-                            <text x="317" y="63" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#64748b">49.3 (S5)</text>
+                            <!-- Solution 2 -->
+                            <div class="space-y-1">
+                                <div class="flex justify-between font-mono text-xs">
+                                    <span class="font-medium text-slate-700 dark:text-slate-300">Solution 2: Interior Wall-Mounted AC</span>
+                                    <span id="wdm-score-s2" class="font-semibold text-slate-600 dark:text-slate-400">60.3 / 100</span>
+                                </div>
+                                <div class="w-full h-3 bg-slate-200/80 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div id="wdm-bar-s2" class="h-full bg-slate-400 dark:bg-slate-600 rounded-full transition-all duration-500 ease-out" style="width: 60.3%;"></div>
+                                </div>
+                            </div>
 
-                            <!-- Group 2: Sensitivity 1 (Space 30%) -->
-                            <text x="122" y="104" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1e293b" text-anchor="end">Sensitivity #1</text>
-                            <text x="122" y="116" font-family="JetBrains Mono, monospace" font-size="9" fill="#64748b" text-anchor="end">(Space 30%)</text>
-                            <rect x="130" y="88" width="318.6" height="12" rx="4" fill="#0d9488"/>
-                            <text x="454" y="98" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0d9488">86.1 (S4)</text>
-                            <rect x="130" y="103" width="271.2" height="10" rx="3" fill="#94a3b8"/>
-                            <text x="406" y="112" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#64748b">73.3 (S2)</text>
-                            <rect x="130" y="116" width="198.7" height="10" rx="3" fill="#cbd5e1"/>
-                            <text x="334" y="125" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#64748b">53.7 (S5)</text>
+                            <!-- Solution 5 -->
+                            <div class="space-y-1">
+                                <div class="flex justify-between font-mono text-xs">
+                                    <span class="font-medium text-slate-700 dark:text-slate-300">Solution 5: Portable Ice-Maker AC</span>
+                                    <span id="wdm-score-s5" class="font-semibold text-slate-600 dark:text-slate-400">49.3 / 100</span>
+                                </div>
+                                <div class="w-full h-3 bg-slate-200/80 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div id="wdm-bar-s5" class="h-full bg-slate-300 dark:bg-slate-700 rounded-full transition-all duration-500 ease-out" style="width: 49.3%;"></div>
+                                </div>
+                            </div>
+                        </div>
 
-                            <!-- Group 3: Sensitivity 2 (Cost 50%) -->
-                            <text x="122" y="166" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1e293b" text-anchor="end">Sensitivity #2</text>
-                            <text x="122" y="178" font-family="JetBrains Mono, monospace" font-size="9" fill="#64748b" text-anchor="end">(Install Cost 50%)</text>
-                            <rect x="130" y="150" width="297.5" height="12" rx="4" fill="#2563eb"/>
-                            <text x="433" y="160" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#2563eb">80.4 (S4)</text>
-                            <rect x="130" y="165" width="170.2" height="10" rx="3" fill="#94a3b8"/>
-                            <text x="305" y="174" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#64748b">46.0 (S2)</text>
-                            <rect x="130" y="178" width="229.4" height="10" rx="3" fill="#cbd5e1"/>
-                            <text x="364" y="187" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#64748b">62.0 (S5)</text>
-                        </svg>
-                        <p class="text-[11px] text-slate-500 mt-1">
-                            S4 = Solar Window-Mounted AC • S2 = Interior Wall-Mounted AC • S5 = Portable Ice-Maker AC
+                        <p id="wdm-caption" class="text-[11px] font-mono text-slate-500 pt-1 border-t border-blue-100/80 dark:border-slate-800">
+                            Weights: Cooling 30% • Env. Impact 20% • Install Cost 20% • Maint/Run 20% • Space 10%
                         </p>
                     </div>
                 </div>
@@ -621,7 +898,7 @@
 
             <!-- STEP 2: THREE-STAGE ITERATIVE PROTOTYPING PROGRESSION -->
             <div class="space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div class="reveal-item flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                     <div>
                         <span class="font-mono text-xs text-teal-600 dark:text-teal-400 font-semibold uppercase tracking-wider">Phase 02 • Design Evolution & Validation</span>
                         <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">Three-Stage Iterative Prototyping</h2>
@@ -632,18 +909,22 @@
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     
                     <!-- PROTOTYPE 1 CARD -->
-                    <article class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft flex flex-col justify-between space-y-5">
+                    <article class="reveal-item tilt-card cad-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft flex flex-col justify-between space-y-5">
                         <div class="space-y-4">
                             <div class="flex items-center justify-between">
                                 <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-mono text-xs font-semibold">PROTOTYPE 01</span>
                                 <span class="font-mono text-xs text-slate-500">Low-Fidelity 6-View Sketch</span>
                             </div>
 
-                            <!-- SVG Orthographic Dimensioned Blueprint -->
+                            <!-- Animated SVG Orthographic Dimensioned Blueprint -->
                             <div class="rounded-xl bg-[#F8FAFC] dark:bg-slate-950 border border-slate-200/90 dark:border-slate-800 p-3">
                                 <svg viewBox="0 0 320 185" class="w-full h-auto" role="img" aria-label="Prototype 1 Dimensioned Side Elevation Diagram">
-                                    <!-- Blueprint Grid -->
-                                    <rect x="0" y="0" width="320" height="185" fill="none"/>
+                                    <!-- Animated Solar Rays -->
+                                    <g class="anim-photon">
+                                        <line x1="125" y1="14" x2="145" y2="34" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+                                        <line x1="160" y1="22" x2="180" y2="42" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+                                        <line x1="195" y1="32" x2="215" y2="52" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+                                    </g>
                                     <!-- Wall Line -->
                                     <line x1="75" y1="15" x2="75" y2="170" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3"/>
                                     <text x="68" y="28" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#64748b" text-anchor="end">EXT. WALL</text>
@@ -691,7 +972,7 @@
                     </article>
 
                     <!-- PROTOTYPE 2 CARD -->
-                    <article class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft flex flex-col justify-between space-y-5">
+                    <article style="transition-delay: 100ms;" class="reveal-item tilt-card cad-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft flex flex-col justify-between space-y-5">
                         <div class="space-y-4">
                             <div class="flex items-center justify-between">
                                 <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-mono text-xs font-semibold">PROTOTYPE 02</span>
@@ -743,14 +1024,14 @@
                     </article>
 
                     <!-- PROTOTYPE 3 CARD -->
-                    <article class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft flex flex-col justify-between space-y-5">
+                    <article style="transition-delay: 200ms;" class="reveal-item tilt-card cad-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft flex flex-col justify-between space-y-5">
                         <div class="space-y-4">
                             <div class="flex items-center justify-between">
                                 <span class="px-2.5 py-1 rounded-lg bg-teal-600 text-white font-mono text-xs font-semibold">PROTOTYPE 03</span>
                                 <span class="font-mono text-xs text-slate-500">Physical Solar & Airflow Rig</span>
                             </div>
 
-                            <!-- SVG Schematic: Physical Solar-Powered Fan & Airflow Bench Test -->
+                            <!-- Animated SVG Schematic: Physical Solar-Powered Fan & Airflow Bench Test -->
                             <div class="rounded-xl bg-[#F8FAFC] dark:bg-slate-950 border border-slate-200/90 dark:border-slate-800 p-3">
                                 <svg viewBox="0 0 320 185" class="w-full h-auto" role="img" aria-label="Prototype 3 Physical Solar Powered Fan and Airflow Test Diagram">
                                     <!-- Enclosure Box -->
@@ -759,13 +1040,13 @@
                                     <rect x="72" y="34" width="176" height="18" rx="4" fill="#1e3a8a" stroke="#2563eb" stroke-width="1.5"/>
                                     <text x="160" y="46" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#ffffff" text-anchor="middle">FlexSolar 20W PV Panel (5V USB)</text>
                                     
-                                    <!-- USB Power Cable -->
-                                    <path d="M 248,43 L 268,43 L 268,95 L 225,95" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+                                    <!-- Animated USB Power Cable -->
+                                    <path d="M 248,43 L 268,43 L 268,95 L 225,95" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4" class="anim-dash-flow"/>
                                     <text x="273" y="72" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#d97706">5V DC</text>
 
-                                    <!-- Intake Airflow Left -->
-                                    <path d="M 22,88 L 60,88" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)"/>
-                                    <path d="M 22,114 L 60,114" stroke="#0284c7" stroke-width="2"/>
+                                    <!-- Animated Intake Airflow Left -->
+                                    <path d="M 18,88 L 62,88" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 3" class="anim-dash-flow"/>
+                                    <path d="M 18,114 L 62,114" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 3" class="anim-dash-flow"/>
                                     <text x="14" y="78" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#0284c7">Intake Vents</text>
                                     <text x="14" y="130" font-family="JetBrains Mono, monospace" font-size="8" fill="#64748b">(Inward Flow)</text>
 
@@ -774,9 +1055,9 @@
                                     <text x="205" y="98" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#1d4ed8" text-anchor="middle">2×40mm</text>
                                     <text x="205" y="109" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#1d4ed8" text-anchor="middle">Fans</text>
 
-                                    <!-- Exhaust Airflow Right -->
-                                    <path d="M 258,92 L 302,92" stroke="#0d9488" stroke-width="2.5"/>
-                                    <path d="M 258,112 L 302,112" stroke="#0d9488" stroke-width="2.5"/>
+                                    <!-- Animated Exhaust Airflow Right -->
+                                    <path d="M 258,92 L 306,92" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="6 3" class="anim-dash-flow"/>
+                                    <path d="M 258,112 L 306,112" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="6 3" class="anim-dash-flow"/>
                                     <text x="260" y="130" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#0d9488">Exhaust Vent</text>
                                     <text x="260" y="141" font-family="JetBrains Mono, monospace" font-size="8" fill="#64748b">(3/3 Trials Pass)</text>
 
@@ -813,7 +1094,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 
                 <!-- 5x5 Risk Assessment Matrix (7 Cols) -->
-                <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-soft space-y-5">
+                <div class="reveal-item reveal-left lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-soft space-y-5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
                             <span class="font-mono text-xs text-blue-600 dark:text-blue-400 font-semibold uppercase tracking-wider">Phase 03 • Failure Modes & Mitigation</span>
@@ -847,8 +1128,8 @@
                                     <td class="p-2 text-left font-semibold border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">4 (Likely)</td>
                                     <td class="p-2 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">4</td>
                                     <td class="p-2 border border-slate-200 dark:border-slate-800 bg-amber-50 text-amber-800">8</td>
-                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-amber-100/80 text-amber-950 font-bold">12 (R3, R6)</td>
-                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-rose-100 text-rose-900 font-bold">16 (R1)</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-amber-100/90 text-amber-950 font-bold">12 (R3, R6)</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-rose-100 text-rose-900 font-bold ring-1 ring-inset ring-rose-400">16 (R1)</td>
                                     <td class="p-2 border border-slate-200 dark:border-slate-800 bg-rose-50 text-rose-800">20</td>
                                 </tr>
                                 <tr>
@@ -856,16 +1137,16 @@
                                     <td class="p-2 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">3</td>
                                     <td class="p-2 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">6</td>
                                     <td class="p-2 border border-slate-200 dark:border-slate-800 bg-amber-50 text-amber-800">9</td>
-                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-amber-100/80 text-amber-950 font-bold">12 (R5)</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-amber-100/90 text-amber-950 font-bold">12 (R5)</td>
                                     <td class="p-2 border border-slate-200 dark:border-slate-800 bg-rose-50 text-rose-800">15</td>
                                 </tr>
                                 <tr>
                                     <td class="p-2 text-left font-semibold border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">2 (Unlikely)</td>
                                     <td class="p-2 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">2</td>
                                     <td class="p-2 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">4</td>
-                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-emerald-100/80 text-emerald-950 font-bold">6 (R2)</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-emerald-100/90 text-emerald-950 font-bold">6 (R2)</td>
                                     <td class="p-2 border border-slate-200 dark:border-slate-800 bg-amber-50 text-amber-800">8</td>
-                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-amber-100/80 text-amber-950 font-bold">10 (R4)</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-amber-100/90 text-amber-950 font-bold">10 (R4)</td>
                                 </tr>
                                 <tr>
                                     <td class="p-2 text-left font-semibold border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">1 (Rare)</td>
@@ -896,7 +1177,7 @@
                 </div>
 
                 <!-- Declan's Specific Contributions & Project Management Card (5 Cols) -->
-                <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-soft flex flex-col justify-between space-y-5">
+                <div class="reveal-item reveal-right lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-soft flex flex-col justify-between space-y-5">
                     <div class="space-y-4">
                         <div>
                             <span class="font-mono text-xs text-teal-600 dark:text-teal-400 font-semibold uppercase tracking-wider">Individual Ownership</span>
@@ -952,7 +1233,7 @@
             </div>
 
             <!-- Video Reflection Submission Card -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-soft space-y-5">
+            <div class="reveal-item cad-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-soft space-y-5">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                         <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-mono text-xs font-semibold">
@@ -963,7 +1244,7 @@
                             APSC 169 Learning & Growth Reflection Video
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
-                            Paste your unlisted YouTube or Vimeo link below (or select a local MP4/WebM file) to embed your video reflection directly on this page.
+                            Paste your unlisted YouTube or Vimeo link below (or select a local MP4/MOV file) to embed your video reflection directly on this page.
                         </p>
                     </div>
 
@@ -997,7 +1278,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 
                 <!-- 3.1 WHAT? -->
-                <article class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft space-y-3">
+                <article class="reveal-item tilt-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-mono text-xs font-semibold">3.1 WHAT?</span>
                         <span class="font-mono text-xs text-slate-500">What I Learned</span>
@@ -1014,7 +1295,7 @@
                 </article>
 
                 <!-- 3.2 SO WHAT? -->
-                <article class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft space-y-3">
+                <article style="transition-delay: 80ms;" class="reveal-item tilt-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="px-2.5 py-1 rounded-lg bg-teal-600 text-white font-mono text-xs font-semibold">3.2 SO WHAT?</span>
                         <span class="font-mono text-xs text-slate-500">Why It Matters</span>
@@ -1031,7 +1312,7 @@
                 </article>
 
                 <!-- 3.3 NOW WHAT? -->
-                <article class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft space-y-3">
+                <article style="transition-delay: 160ms;" class="reveal-item tilt-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-mono text-xs font-semibold">3.3 NOW WHAT?</span>
                         <span class="font-mono text-xs text-slate-500">Future Application</span>
@@ -1050,7 +1331,7 @@
                 </article>
 
                 <!-- 3.4 INFORMATION GAPS -->
-                <article class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft space-y-3">
+                <article style="transition-delay: 240ms;" class="reveal-item tilt-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-mono text-xs font-semibold">3.4 INFORMATION GAPS</span>
                         <span class="font-mono text-xs text-slate-500">Knowledge Strategy</span>
@@ -1093,7 +1374,7 @@
                 <div class="relative pl-6 sm:pl-8 border-l-2 border-blue-200 dark:border-slate-800 space-y-6 ml-2">
 
                     <!-- Role 1: City of Mississauga -->
-                    <article class="relative bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft">
+                    <article class="reveal-item relative bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft">
                         <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-blue-600 ring-4 ring-[#FAFBFD] dark:ring-slate-950"></span>
                         
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
@@ -1126,7 +1407,7 @@
                     </article>
 
                     <!-- Role 2: Westway Machinery Ltd. -->
-                    <article class="relative bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft">
+                    <article style="transition-delay: 100ms;" class="reveal-item relative bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft">
                         <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-teal-500 ring-4 ring-[#FAFBFD] dark:ring-slate-950"></span>
                         
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
@@ -1169,24 +1450,32 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     
                     <!-- Project 1: Roller Coaster Wheel Assembly -->
-                    <article class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl overflow-hidden shadow-soft flex flex-col justify-between">
+                    <article class="reveal-item tilt-card cad-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl overflow-hidden shadow-soft flex flex-col justify-between">
                         <div>
-                            <!-- Custom SVG Technical Drawing Illustration -->
-                            <div class="h-44 bg-gradient-to-br from-sky-50 via-blue-50/70 to-slate-50 dark:from-slate-950 dark:to-slate-900 border-b border-slate-200/80 dark:border-slate-800 p-4 flex items-center justify-center relative">
+                            <!-- Animated Technical Drawing Illustration -->
+                            <div class="h-48 bg-gradient-to-br from-sky-50 via-blue-50/70 to-slate-50 dark:from-slate-950 dark:to-slate-900 border-b border-slate-200/80 dark:border-slate-800 p-4 flex items-center justify-center relative">
                                 <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-blue-600 text-white font-mono text-[11px] font-medium">CAD / CAM / CNC</span>
                                 <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-white/95 dark:bg-slate-800 border border-slate-200/70 font-mono text-[11px] text-slate-700 dark:text-slate-300">June 2025</span>
                                 
-                                <svg viewBox="0 0 260 110" class="w-64 h-auto" role="img" aria-label="Roller Coaster Wheel Assembly Technical Schematic">
+                                <svg viewBox="0 0 260 115" class="w-64 h-auto" role="img" aria-label="Roller Coaster Wheel Assembly Technical Schematic">
                                     <!-- Centerline -->
                                     <line x1="20" y1="55" x2="240" y2="55" stroke="#94a3b8" stroke-width="1" stroke-dasharray="6,3,2,3"/>
-                                    <!-- Side Guide Wheels -->
-                                    <circle cx="80" cy="55" r="28" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-                                    <circle cx="80" cy="55" r="11" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-                                    <circle cx="180" cy="55" r="28" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-                                    <circle cx="180" cy="55" r="11" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+                                    <!-- Rotating Left Guide Wheel -->
+                                    <g class="anim-spin-cw">
+                                        <circle cx="80" cy="55" r="28" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                                        <circle cx="80" cy="55" r="21" fill="none" stroke="#1d4ed8" stroke-width="1" stroke-dasharray="4 3"/>
+                                        <circle cx="80" cy="55" r="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+                                    </g>
+                                    <!-- Counter-Rotating Right Guide Wheel -->
+                                    <g class="anim-spin-ccw">
+                                        <circle cx="180" cy="55" r="28" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                                        <circle cx="180" cy="55" r="21" fill="none" stroke="#1d4ed8" stroke-width="1" stroke-dasharray="4 3"/>
+                                        <circle cx="180" cy="55" r="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+                                    </g>
                                     <!-- Machined Aluminum Bogie Frame -->
-                                    <rect x="65" y="46" width="130" height="18" rx="4" fill="#0d9488" fill-opacity="0.2" stroke="#0d9488" stroke-width="2"/>
-                                    <text x="130" y="98" font-family="JetBrains Mono, monospace" font-size="9" fill="#334155" text-anchor="middle">6061 Aluminum Bogie • Onshape + Mastercam</text>
+                                    <rect x="65" y="45" width="130" height="20" rx="4" fill="#ffffff" fill-opacity="0.9" stroke="#0d9488" stroke-width="2"/>
+                                    <rect x="70" y="49" width="120" height="12" rx="2" fill="none" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="6 3" class="anim-dash-flow"/>
+                                    <text x="130" y="102" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#334155" text-anchor="middle">6061 Aluminum Bogie • Onshape + Mastercam</text>
                                 </svg>
                             </div>
 
@@ -1212,15 +1501,15 @@
                     </article>
 
                     <!-- Project 2: APSC 169 Design Project Cross-Link Card -->
-                    <article class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl overflow-hidden shadow-soft flex flex-col justify-between">
+                    <article style="transition-delay: 120ms;" class="reveal-item tilt-card cad-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl overflow-hidden shadow-soft flex flex-col justify-between">
                         <div>
-                            <div class="h-44 bg-gradient-to-br from-teal-50 via-sky-50 to-blue-50 dark:from-slate-950 dark:to-slate-900 border-b border-slate-200/80 dark:border-slate-800 p-4 flex items-center justify-center relative">
+                            <div class="h-48 bg-gradient-to-br from-teal-50 via-sky-50 to-blue-50 dark:from-slate-950 dark:to-slate-900 border-b border-slate-200/80 dark:border-slate-800 p-4 flex items-center justify-center relative">
                                 <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-teal-600 text-white font-mono text-[11px] font-medium">Sustainable Design</span>
                                 <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-white/95 dark:bg-slate-800 border border-slate-200/70 font-mono text-[11px] text-slate-700 dark:text-slate-300">Fall 2026</span>
                                 
-                                <div class="text-center space-y-1.5">
+                                <div class="text-center space-y-2">
                                     <div class="w-12 h-12 rounded-2xl bg-teal-600 text-white mx-auto flex items-center justify-center shadow-sm">
-                                        <i data-lucide="sun" class="w-6 h-6"></i>
+                                        <i data-lucide="sun" class="w-6 h-6 anim-spin-cw"></i>
                                     </div>
                                     <div class="font-mono text-xs font-semibold text-slate-800 dark:text-slate-200">UBC Okanagan • APSC 169</div>
                                     <div class="font-mono text-[11px] text-teal-700 dark:text-teal-400">30° PV Roof • 3 Prototypes • WDM Score 83.7</div>
@@ -1267,7 +1556,7 @@
             <!-- Education Row -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- UBC Okanagan -->
-                <div class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft space-y-3 relative overflow-hidden">
+                <div class="reveal-item tilt-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft space-y-3 relative overflow-hidden">
                     <div class="absolute inset-x-0 top-0 h-1 bg-blue-600"></div>
                     <div class="flex items-start justify-between gap-2">
                         <div>
@@ -1283,7 +1572,7 @@
                 </div>
 
                 <!-- Port Credit Secondary School -->
-                <div class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft space-y-3 relative overflow-hidden">
+                <div style="transition-delay: 100ms;" class="reveal-item tilt-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft space-y-3 relative overflow-hidden">
                     <div class="absolute inset-x-0 top-0 h-1 bg-teal-500"></div>
                     <div class="flex items-start justify-between gap-2">
                         <div>
@@ -1302,7 +1591,7 @@
             <!-- Technical & Engineering Skills Grid -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <!-- CAD / CAM / Machining -->
-                <div class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft space-y-4">
+                <div class="reveal-item tilt-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft space-y-4">
                     <div class="flex items-center gap-3">
                         <div class="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-600/10 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-800">
                             <i data-lucide="settings" class="w-5 h-5"></i>
@@ -1320,7 +1609,7 @@
                 </div>
 
                 <!-- Engineering Design & Analysis -->
-                <div class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft space-y-4">
+                <div style="transition-delay: 90ms;" class="reveal-item tilt-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft space-y-4">
                     <div class="flex items-center gap-3">
                         <div class="p-2.5 rounded-xl bg-teal-50 dark:bg-teal-600/10 text-teal-600 dark:text-teal-400 border border-teal-100 dark:border-teal-800">
                             <i data-lucide="compass" class="w-5 h-5"></i>
@@ -1338,7 +1627,7 @@
                 </div>
 
                 <!-- Visuals, Software & Teamwork -->
-                <div class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft space-y-4">
+                <div style="transition-delay: 180ms;" class="reveal-item tilt-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-soft space-y-4">
                     <div class="flex items-center gap-3">
                         <div class="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-600/10 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-800">
                             <i data-lucide="pen-tool" class="w-5 h-5"></i>
@@ -1356,7 +1645,7 @@
             </div>
 
             <!-- Certifications Grid (All 8 Resume Certifications) -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-soft space-y-5">
+            <div class="reveal-item bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-soft space-y-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                         <h2 class="font-display text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -1371,42 +1660,42 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-                    <div class="p-4 rounded-xl bg-sky-50/60 dark:bg-slate-950 border border-blue-100/80 dark:border-slate-800">
+                    <div class="p-4 rounded-xl bg-sky-50/60 dark:bg-slate-950 border border-blue-100/80 dark:border-slate-800 hover:-translate-y-0.5 transition-transform">
                         <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Standard First Aid & CPR-C</div>
                         <div class="font-mono text-xs text-blue-600 dark:text-blue-400 mt-1">Nov. 2025 (Recertified)</div>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-teal-50/60 dark:bg-slate-950 border border-teal-100/80 dark:border-slate-800">
+                    <div class="p-4 rounded-xl bg-teal-50/60 dark:bg-slate-950 border border-teal-100/80 dark:border-slate-800 hover:-translate-y-0.5 transition-transform">
                         <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Confined Space Entry</div>
                         <div class="font-mono text-xs text-teal-700 dark:text-teal-400 mt-1">April 2025 • Industrial Safety</div>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-teal-50/60 dark:bg-slate-950 border border-teal-100/80 dark:border-slate-800">
+                    <div class="p-4 rounded-xl bg-teal-50/60 dark:bg-slate-950 border border-teal-100/80 dark:border-slate-800 hover:-translate-y-0.5 transition-transform">
                         <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Lockout / Tagout (LOTO)</div>
                         <div class="font-mono text-xs text-teal-700 dark:text-teal-400 mt-1">Dec. 2024 • Machine Safety</div>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-sky-50/60 dark:bg-slate-950 border border-blue-100/80 dark:border-slate-800">
+                    <div class="p-4 rounded-xl bg-sky-50/60 dark:bg-slate-950 border border-blue-100/80 dark:border-slate-800 hover:-translate-y-0.5 transition-transform">
                         <div class="font-display font-bold text-sm text-slate-900 dark:text-white">LSS National Lifeguard</div>
                         <div class="font-mono text-xs text-blue-600 dark:text-blue-400 mt-1">Feb. 2025 (Recertified)</div>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 hover:-translate-y-0.5 transition-transform">
                         <div class="font-display font-bold text-sm text-slate-900 dark:text-white">LSS Swim Instructor</div>
                         <div class="font-mono text-xs text-slate-600 dark:text-slate-400 mt-1">April 2025 (Recertified)</div>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 hover:-translate-y-0.5 transition-transform">
                         <div class="font-display font-bold text-sm text-slate-900 dark:text-white">LSS Emergency First Aid Instructor</div>
                         <div class="font-mono text-xs text-slate-600 dark:text-slate-400 mt-1">April 2025 (Recertified)</div>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 hover:-translate-y-0.5 transition-transform">
                         <div class="font-display font-bold text-sm text-slate-900 dark:text-white">LSS Lifesaving Instructor</div>
                         <div class="font-mono text-xs text-slate-600 dark:text-slate-400 mt-1">April 2025 (Recertified)</div>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 hover:-translate-y-0.5 transition-transform">
                         <div class="font-display font-bold text-sm text-slate-900 dark:text-white">HIGH FIVE PHCD</div>
                         <div class="font-mono text-xs text-slate-600 dark:text-slate-400 mt-1">March 2023 • Healthy Child Dev.</div>
                     </div>
@@ -1432,9 +1721,17 @@
         </div>
     </footer>
 
-    <!-- Interactive Logic -->
+    <!-- Interactive Logic, Scroll Kinematics & Engineering Visualizers -->
     <script>
-        // Initialize Icons, Year, Theme & Hash Routing
+        const SECTION_CODES = {
+            'about': '01 // ABOUT ME',
+            'design-project': '02 // APSC 169 SOLAR AC',
+            'reflection': '03 // REFLECTION',
+            'experience': '04 // EXPERIENCE & BUILDS',
+            'skills': '05 // SKILLS & CERTS'
+        };
+
+        // Initialize Icons, Theme, Scroll Kinematics & Routing
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
             document.getElementById('current-year').textContent = new Date().getFullYear();
@@ -1447,11 +1744,204 @@
                 document.documentElement.classList.remove('dark');
             }
 
-            // Support URL hash navigation (#about, #design-project, #reflection, #experience, #skills)
+            // Initialize Scroll Reveals, Count-Up Metrics, 3D Card Tilt & Scroll Telemetry
+            initScrollRevealObserver();
+            initCardTiltPhysics();
+            initScrollTelemetry();
+
+            // Support URL hash navigation
             const initialTab = window.location.hash.replace('#', '') || 'about';
             const validTabs = ['about', 'design-project', 'reflection', 'experience', 'skills'];
             switchTab(validTabs.includes(initialTab) ? initialTab : 'about', false);
         });
+
+        // IntersectionObserver for Staggered Scroll Reveals & Animated Counters
+        let revealObserver = null;
+        function initScrollRevealObserver() {
+            revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        // Trigger any count-up numbers inside this element
+                        entry.target.querySelectorAll('.count-up').forEach(animateCountUp);
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -30px 0px'
+            });
+
+            observeVisibleSectionItems();
+        }
+
+        function observeVisibleSectionItems() {
+            if (!revealObserver) return;
+            document.querySelectorAll('.tab-section:not(.hidden) .reveal-item').forEach(el => {
+                if (!el.classList.contains('is-visible')) {
+                    revealObserver.observe(el);
+                }
+            });
+            // Also animate any count-up numbers already in view above the fold
+            document.querySelectorAll('.tab-section:not(.hidden) .count-up').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight && !el.dataset.counted) {
+                    animateCountUp(el);
+                }
+            });
+        }
+
+        // Smooth Count-Up Animation for Engineering Metrics
+        function animateCountUp(el) {
+            if (el.dataset.counted) return;
+            el.dataset.counted = 'true';
+            const target = parseFloat(el.dataset.target);
+            const suffix = el.dataset.suffix || '';
+            const useComma = el.dataset.comma === 'true';
+            const duration = 1100;
+            const startTime = performance.now();
+
+            function update(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                // Ease-out cubic
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = Math.round(target * eased);
+                const formatted = useComma ? current.toLocaleString() : current.toString();
+                el.textContent = formatted + suffix;
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    el.textContent = (useComma ? target.toLocaleString() : target.toString()) + suffix;
+                }
+            }
+            requestAnimationFrame(update);
+        }
+
+        // Scroll-Linked Telemetry Bar, Parallax CAD Watermarks & Margin Trace
+        function initScrollTelemetry() {
+            const progressBar = document.getElementById('scroll-progress-bar');
+            const hudScrollPct = document.getElementById('hud-scroll-pct');
+            const gearTR = document.getElementById('parallax-gear-tr');
+            const gearBL = document.getElementById('parallax-gear-bl');
+            const marginTrace = document.getElementById('margin-trace-line');
+
+            let ticking = false;
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    requestAnimationFrame(() => {
+                        const scrollTop = window.scrollY;
+                        const docHeight = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+                        const ratio = Math.min(Math.max(scrollTop / docHeight, 0), 1);
+                        const pct = Math.round(ratio * 100);
+
+                        if (progressBar) progressBar.style.width = `${pct}%`;
+                        if (hudScrollPct) hudScrollPct.textContent = `${pct}%`;
+                        if (marginTrace) marginTrace.setAttribute('y2', (ratio * 600).toFixed(1));
+
+                        // Subtle scroll-linked parallax rotation & translation on blueprint watermarks
+                        if (gearTR) {
+                            gearTR.style.transform = `translate3d(0, ${scrollTop * 0.12}px, 0) rotate(${scrollTop * 0.04}deg)`;
+                        }
+                        if (gearBL) {
+                            gearBL.style.transform = `translate3d(0, ${-scrollTop * 0.09}px, 0) rotate(${-scrollTop * 0.03}deg)`;
+                        }
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }, { passive: true });
+        }
+
+        // Interactive 3D Cursor-Tracking Tilt on Engineering Cards
+        function initCardTiltPhysics() {
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    if (window.innerWidth < 768) return;
+                    const rect = card.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    card.style.transform = `perspective(900px) rotateX(${(-y * 4.5).toFixed(2)}deg) rotateY(${(x * 4.5).toFixed(2)}deg) translateY(-2px)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+            });
+        }
+
+        // Hero Interactive CAD Viewport Toggle (CNC Wheel vs. Solar AC)
+        function setHeroCadMode(mode) {
+            const cncSvg = document.getElementById('hero-svg-cnc');
+            const solarSvg = document.getElementById('hero-svg-solar');
+            const btnCnc = document.getElementById('btn-cad-cnc');
+            const btnSolar = document.getElementById('btn-cad-solar');
+            const label = document.getElementById('cad-mode-label');
+
+            if (mode === 'solar') {
+                cncSvg.classList.add('hidden');
+                solarSvg.classList.remove('hidden');
+                label.textContent = 'CAD VIEW // SOLAR WINDOW AC';
+                btnSolar.classList.add('bg-white', 'dark:bg-slate-700', 'text-teal-600', 'dark:text-white', 'font-semibold', 'shadow-2xs');
+                btnSolar.classList.remove('text-slate-600', 'dark:text-slate-400');
+                btnCnc.classList.remove('bg-white', 'dark:bg-slate-700', 'text-blue-600', 'dark:text-white', 'font-semibold', 'shadow-2xs');
+                btnCnc.classList.add('text-slate-600', 'dark:text-slate-400');
+            } else {
+                solarSvg.classList.add('hidden');
+                cncSvg.classList.remove('hidden');
+                label.textContent = 'CAD VIEW // WHEEL BOGIE CNC';
+                btnCnc.classList.add('bg-white', 'dark:bg-slate-700', 'text-blue-600', 'dark:text-white', 'font-semibold', 'shadow-2xs');
+                btnCnc.classList.remove('text-slate-600', 'dark:text-slate-400');
+                btnSolar.classList.remove('bg-white', 'dark:bg-slate-700', 'text-teal-600', 'dark:text-white', 'font-semibold', 'shadow-2xs');
+                btnSolar.classList.add('text-slate-600', 'dark:text-slate-400');
+            }
+        }
+
+        // Interactive WDM & Sensitivity Analysis Scenario Switcher
+        const WDM_SCENARIOS = {
+            baseline: {
+                s4: 83.7,
+                s2: 60.3,
+                s5: 49.3,
+                caption: 'Weights: Cooling 30% • Env. Impact 20% • Install Cost 20% • Maint/Run 20% • Space 10%'
+            },
+            space: {
+                s4: 86.1,
+                s2: 73.3,
+                s5: 53.7,
+                caption: 'Sensitivity #1 (Low Space Impediment): Space 30% • Cooling 20% • Env 20% • Maint 20% • Cost 10%'
+            },
+            cost: {
+                s4: 80.4,
+                s2: 46.0,
+                s5: 62.0,
+                caption: 'Sensitivity #2 (Upfront Affordability): Install Cost 50% • Cooling 20% • Space 10% • Maint 10% • Env 10%'
+            }
+        };
+
+        function updateWdmChart(scenarioKey) {
+            const data = WDM_SCENARIOS[scenarioKey];
+            if (!data) return;
+
+            document.getElementById('wdm-bar-s4').style.width = `${data.s4}%`;
+            document.getElementById('wdm-bar-s2').style.width = `${data.s2}%`;
+            document.getElementById('wdm-bar-s5').style.width = `${data.s5}%`;
+
+            document.getElementById('wdm-score-s4').textContent = `${data.s4.toFixed(1)} / 100`;
+            document.getElementById('wdm-score-s2').textContent = `${data.s2.toFixed(1)} / 100`;
+            document.getElementById('wdm-score-s5').textContent = `${data.s5.toFixed(1)} / 100`;
+            document.getElementById('wdm-winner-badge').textContent = `Winner: Solution 4 (${data.s4.toFixed(1)} / 100)`;
+            document.getElementById('wdm-caption').textContent = data.caption;
+
+            document.querySelectorAll('.wdm-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white', 'font-semibold');
+                btn.classList.add('text-slate-600', 'dark:text-slate-400');
+            });
+            const activeBtn = document.getElementById(`wdm-btn-${scenarioKey}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-blue-600', 'text-white', 'font-semibold');
+                activeBtn.classList.remove('text-slate-600', 'dark:text-slate-400');
+            }
+        }
 
         // Top-Level Section Tab Switcher
         function switchTab(tabId, shouldScroll = true) {
@@ -1462,6 +1952,12 @@
             const targetSection = document.getElementById(`section-${tabId}`);
             if (targetSection) {
                 targetSection.classList.remove('hidden');
+            }
+
+            // Update Telemetry HUD Section Label
+            const hudLabel = document.getElementById('hud-section-code');
+            if (hudLabel && SECTION_CODES[tabId]) {
+                hudLabel.textContent = SECTION_CODES[tabId];
             }
 
             // Desktop Nav Active State
@@ -1487,6 +1983,8 @@
             });
 
             history.replaceState(null, '', `#${tabId}`);
+            observeVisibleSectionItems();
+
             if (shouldScroll) {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
@@ -1529,9 +2027,7 @@
             }
 
             let embedSrc = '';
-            // Match YouTube URLs (youtu.be/ID or youtube.com/watch?v=ID or /embed/ID)
             const ytMatch = rawUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
-            // Match Vimeo URLs
             const vimeoMatch = rawUrl.match(/vimeo\.com\/(?:video\/)?(\d+)/);
 
             if (ytMatch && ytMatch[1]) {
@@ -1580,7 +2076,7 @@
             }, 350);
         }
 
-        // Safe Clipboard Copy (execCommand fallback for iframe environments)
+        // Safe Clipboard Copy
         function copyToClipboard(text, successMsg) {
             const tempInput = document.createElement('textarea');
             tempInput.value = text;
@@ -1597,7 +2093,7 @@
             document.body.removeChild(tempInput);
         }
 
-        // Custom Toast Message Box (Replaces alert())
+        // Custom Toast Message Box
         function showToast(message) {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
