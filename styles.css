@@ -1,35 +1,33 @@
 /* ==========================================================================
    Declan O'Donnell — Engineering Portfolio & APSC 169 ePortfolio
-   Modern precision engineering aesthetic: crisp surfaces, technical hairlines,
-   domain-coded accents & machined scroll-driven gears (no bubbles)
+   Spacious layout, punchy daylight engineering palette, bold scroll gears,
+   directional slide-ins, live tickers & ticking numbers
    ========================================================================== */
 
 :root {
-  --bg-page: #f7f9fc;
+  --bg-page: #f5f8fc;
   --bg-surface: #ffffff;
-  --bg-surface-muted: #f1f5f9;
-  --border-hairline: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --ink-primary: #0f172a;
-  --ink-secondary: #334155;
-  --ink-muted: #64748b;
+  --bg-surface-muted: #eef3f9;
+  --border-hairline: #dce4ef;
+  --border-strong: #b8c7db;
+  --ink-primary: #0b1324;
+  --ink-secondary: #2c3b52;
+  --ink-muted: #5c6f8a;
 
-  /* Domain accents */
-  --accent-cad: #0284c7;      /* CAD / CAM / Machining */
-  --accent-solar: #d97706;    /* Solar / Thermal / Energy */
-  --accent-eco: #059669;      /* Sustainable / LCA / Safety */
+  --accent-cad: #0284c7;
+  --accent-solar: #d97706;
+  --accent-eco: #059669;
 
-  /* Gear transform state */
   --gear-y: 0px;
   --gear-rot: 0deg;
 }
 
 .dark {
-  --bg-page: #0b0f17;
-  --bg-surface: #111827;
-  --bg-surface-muted: #1e293b;
-  --border-hairline: #1e293b;
-  --border-strong: #334155;
+  --bg-page: #080d16;
+  --bg-surface: #0f1726;
+  --bg-surface-muted: #172236;
+  --border-hairline: #1e2d47;
+  --border-strong: #32486e;
   --ink-primary: #f8fafc;
   --ink-secondary: #cbd5e1;
   --ink-muted: #94a3b8;
@@ -37,8 +35,8 @@
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -47,7 +45,7 @@
 
 ::-webkit-scrollbar-thumb {
   background: #94a3b8;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
@@ -58,57 +56,69 @@
   background: var(--accent-cad);
 }
 
-/* Precision Drafting Grid Backdrop (Daylight-First) */
+/* Precision Drafting Grid with Subtle Radial Accent Wash */
 .eng-grid-bg {
   background-color: var(--bg-page);
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.032) 1px, transparent 1px);
-  background-size: 32px 32px;
+    radial-gradient(circle at 85% 8%, rgba(2, 132, 199, 0.08), transparent 42%),
+    radial-gradient(circle at 12% 45%, rgba(217, 119, 6, 0.06), transparent 40%),
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
 }
 
 .dark .eng-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+    radial-gradient(circle at 85% 8%, rgba(56, 189, 248, 0.1), transparent 42%),
+    radial-gradient(circle at 12% 45%, rgba(245, 158, 11, 0.07), transparent 40%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
 }
 
-/* Architectural Engineering Panel */
+/* Architectural Engineering Card / Panel */
 .eng-panel {
   position: relative;
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: 12px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
-  transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  border-radius: 14px;
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.04),
+    0 14px 34px -16px rgba(15, 23, 42, 0.11);
+  transition: border-color 0.22s ease, box-shadow 0.28s ease, transform 0.28s ease;
 }
 
 .dark .eng-panel {
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -12px rgba(0, 0, 0, 0.55);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.4),
+    0 16px 36px -14px rgba(0, 0, 0, 0.65);
 }
 
 .eng-panel-hover:hover {
   border-color: var(--border-strong);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), 0 16px 32px -14px rgba(2, 132, 199, 0.14);
+  box-shadow:
+    0 8px 20px rgba(15, 23, 42, 0.07),
+    0 20px 42px -16px rgba(2, 132, 199, 0.18);
 }
 
 /* Crisp Technical Buttons */
 .eng-btn-primary {
-  background-color: #0f172a;
+  background-color: #0b1324;
   color: #ffffff;
-  border: 1px solid #0f172a;
-  border-radius: 8px;
-  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  border: 1px solid #0b1324;
+  border-radius: 9px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .eng-btn-primary:hover {
   background-color: #0284c7;
   border-color: #0284c7;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.45);
 }
 
 .dark .eng-btn-primary {
   background-color: #38bdf8;
-  color: #090d16;
+  color: #080d16;
   border-color: #38bdf8;
 }
 
@@ -121,20 +131,21 @@
   background-color: var(--bg-surface);
   color: var(--ink-primary);
   border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  transition: background-color 0.18s ease, border-color 0.18s ease;
+  border-radius: 9px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 
 .eng-btn-secondary:hover {
   background-color: var(--bg-surface-muted);
-  border-color: #64748b;
+  border-color: #0284c7;
+  transform: translateY(-1px);
 }
 
 /* Imagery & Diagram Frames */
 .eng-media-frame {
   position: relative;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--border-hairline);
   background-color: var(--bg-surface-muted);
 }
@@ -145,46 +156,94 @@
 
 .group:hover .eng-img-zoom,
 .tilt-card:hover .eng-img-zoom {
-  transform: scale(1.03);
+  transform: scale(1.04);
 }
 
 .eng-diagram-frame {
-  border-radius: 8px;
+  border-radius: 10px;
   background-color: #f8fafc;
   border: 1px solid var(--border-hairline);
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .dark .eng-diagram-frame {
-  background-color: #0c121d;
+  background-color: #0c1320;
 }
 
 .tilt-card:hover .eng-diagram-frame {
-  border-color: var(--border-strong);
+  border-color: var(--accent-cad);
 }
 
-/* Machined Precision Gears (No Bubbles, Scroll-Driven) */
+/* Scroll-Driven Machined Gears — Clear & Distinct */
 .machined-gear {
   transform: translate3d(0, var(--gear-y), 0) rotate(var(--gear-rot));
   will-change: transform;
-  color: rgba(15, 23, 42, 0.085);
+  filter: drop-shadow(0 6px 16px rgba(15, 23, 42, 0.05));
 }
 
-.dark .machined-gear {
-  color: rgba(148, 163, 184, 0.075);
+.gear-cad {
+  color: rgba(2, 132, 199, 0.18);
 }
 
-/* Scroll-Triggered Reveals */
+.gear-solar {
+  color: rgba(217, 119, 6, 0.17);
+}
+
+.gear-eco {
+  color: rgba(5, 150, 105, 0.16);
+}
+
+.gear-slate {
+  color: rgba(15, 23, 42, 0.15);
+}
+
+.dark .gear-cad {
+  color: rgba(56, 189, 248, 0.16);
+}
+
+.dark .gear-solar {
+  color: rgba(251, 191, 36, 0.14);
+}
+
+.dark .gear-eco {
+  color: rgba(52, 211, 153, 0.14);
+}
+
+.dark .gear-slate {
+  color: rgba(148, 163, 184, 0.14);
+}
+
+/* Directional Scroll-Triggered Slide Animations */
 .reveal-item {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translate3d(0, 26px, 0);
   transition:
-    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
-.reveal-item.is-visible {
+.reveal-left {
+  opacity: 0;
+  transform: translate3d(-34px, 0, 0);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translate3d(34px, 0, 0);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible,
+.reveal-left.is-visible,
+.reveal-right.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
 }
@@ -214,6 +273,15 @@
   }
 }
 
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
 .anim-dash-flow {
   animation: dash-flow 1.4s linear infinite;
 }
@@ -225,17 +293,24 @@
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 34s linear infinite;
+  animation: marquee-scroll 30s linear infinite;
 }
 
-.marquee-wrapper:hover .marquee-track {
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-reverse 36s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:hover .marquee-track-reverse {
   animation-play-state: paused;
 }
 
 /* Subtle 3D Perspective Card */
 .tilt-card {
   transform-style: preserve-3d;
-  transition: transform 0.16s ease-out, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.16s ease-out, border-color 0.22s ease, box-shadow 0.25s ease;
 }
 
 /* Print Media Styles */
@@ -252,7 +327,9 @@
     display: none !important;
   }
 
-  .reveal-item {
+  .reveal-item,
+  .reveal-left,
+  .reveal-right {
     opacity: 1 !important;
     transform: none !important;
   }
@@ -279,16 +356,21 @@
 
 @media (prefers-reduced-motion: reduce) {
   .reveal-item,
+  .reveal-left,
+  .reveal-right,
   .anim-dash-flow,
   .anim-photon,
   .marquee-track,
+  .marquee-track-reverse,
   .eng-img-zoom,
   .tilt-card {
     animation: none !important;
     transition: none !important;
   }
 
-  .reveal-item {
+  .reveal-item,
+  .reveal-left,
+  .reveal-right {
     opacity: 1 !important;
     transform: none !important;
   }
