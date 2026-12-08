@@ -1,528 +1,740 @@
-/* ==========================================================================
-   FRUTIGER AERO × PRECISION CAD ENGINEERING PORTFOLIO — INTERACTION ENGINE
-   File: script.js
-   Features:
-     1. Mathematically accurate involute-profile SVG Spur Gear Generator
-        (replaces crooked hand-coded gear paths with crisp CAD geometry:
-         pitch circle, root fillet, spokes, keyway bore, and degree ticks).
-     2. Daylight Frutiger Aero <-> Midnight CAD Blueprint Dark Mode toggle
-        with persistent theme memory.
-     3. 60fps coupled CSS/JS kinematics: streams scroll progress, velocity,
-        CAD cursor coordinates (X/Y mm), and 3D glass card tilt glare to styles.css.
-     4. Interactive CAD Cross-Section & Exploded Assembly toggles + WDM Explorer.
-   ========================================================================== */
-
 (() => {
   "use strict";
 
   const root = document.documentElement;
   const body = document.body;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  const TAB_PALETTES = {
-    about: { accent: "#0284c7", secondary: "#059669", code: "01 // ABOUT ME" },
-    "design-project": { accent: "#0369a1", secondary: "#0d9488", code: "02 // APSC 169 SOLAR AC" },
-    reflection: { accent: "#0d9488", secondary: "#16a34a", code: "03 // REFLECTION" },
-    experience: { accent: "#1d4ed8", secondary: "#0284c7", code: "04 // EXPERIENCE & CAD" },
-    skills: { accent: "#059669", secondary: "#0284c7", code: "05 // SKILLS & CERTS" },
-    contact: { accent: "#0284c7", secondary: "#059669", code: "06 // CONTACT" },
-  };
+  const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const damp = (a, b, rate, dt) => lerp(a, b, 1 - Math.exp(-rate * dt));
+  const rand = (a, b) => a + Math.random() * (b - a);
 
-  const state = {
-    scrollY: window.scrollY || 0,
-    targetScrollY: window.scrollY || 0,
-    velocity: 0,
-    progress: 0,
-    mouseX: 0.5,
-    mouseY: 0.35,
-    orbX: -100,
-    orbY: -100,
-    targetOrbX: -100,
-    targetOrbY: -100,
-    activeTab: "about",
-    scrollTimer: null,
-  };
-
-  // ------------------------------------------------------------------------
-  // 1. Mathematically True Precision Spur Gear SVG Generator
-  // ------------------------------------------------------------------------
-  function buildPrecisionGearSVG({
-    teeth = 18,
-    outerR = 150,
-    rootR = 128,
-    boreR = 34,
-    spokes = 5,
-    gradId = "aeroGearGrad",
-    showCadTicks = true,
-  }) {
-    const cx = 200;
-    const cy = 200;
-    const pitchR = (outerR + rootR) / 2;
-    const step = (Math.PI * 2) / teeth;
-
-    // Build exact symmetrical trapezoidal involute-style tooth profile
-    let d = "";
-    for (let i = 0; i < teeth; i++) {
-      const a0 = i * step;
-      const aRoot1 = a0 + step * 0.14;
-      const aTip1 = a0 + step * 0.26;
-      const aTip2 = a0 + step * 0.54;
-      const aRoot2 = a0 + step * 0.66;
-
-      const p0x = cx + rootR * Math.cos(a0);
-      const p0y = cy + rootR * Math.sin(a0);
-      const p1x = cx + rootR * Math.cos(aRoot1);
-      const p1y = cy + rootR * Math.sin(aRoot1);
-      const p2x = cx + outerR * Math.cos(aTip1);
-      const p2y = cy + outerR * Math.sin(aTip1);
-      const p3x = cx + outerR * Math.cos(aTip2);
-      const p3y = cy + outerR * Math.sin(aTip2);
-      const p4x = cx + rootR * Math.cos(aRoot2);
-      const p4y = cy + rootR * Math.sin(aRoot2);
-
-      d += i === 0 ? `M ${p0x.toFixed(2)} ${p0y.toFixed(2)} ` : `L ${p0x.toFixed(2)} ${p0y.toFixed(2)} `;
-      d += `L ${p1x.toFixed(2)} ${p1y.toFixed(2)} `;
-      d += `L ${p2x.toFixed(2)} ${p2y.toFixed(2)} `;
-      d += `L ${p3x.toFixed(2)} ${p3y.toFixed(2)} `;
-      d += `L ${p4x.toFixed(2)} ${p4y.toFixed(2)} `;
-    }
-    d += "Z";
-
-    // Cutout spokes using SVG mask so frosted glass stays truly hollow inside
-    const maskId = `${gradId}-mask-${teeth}-${spokes}`;
-    const innerRimR = rootR - 22;
-    const hubOuterR = boreR + 18;
-
-    let spokeCutouts = "";
-    if (spokes > 0 && innerRimR > hubOuterR + 10) {
-      const spokeStep = (Math.PI * 2) / spokes;
-      const halfWebAngle = 0.18; // radian half-width of solid spoke arm
-      for (let s = 0; s < spokes; s++) {
-        const startA = s * spokeStep + halfWebAngle;
-        const endA = (s + 1) * spokeStep - halfWebAngle;
-        if (endA <= startA) continue;
-
-        const x1 = cx + hubOuterR * Math.cos(startA);
-        const y1 = cy + hubOuterR * Math.sin(startA);
-        const x2 = cx + innerRimR * Math.cos(startA);
-        const y2 = cy + innerRimR * Math.sin(startA);
-        const x3 = cx + innerRimR * Math.cos(endA);
-        const y3 = cy + innerRimR * Math.sin(endA);
-        const x4 = cx + hubOuterR * Math.cos(endA);
-        const y4 = cy + hubOuterR * Math.sin(endA);
-
-        const largeArc = endA - startA > Math.PI ? 1 : 0;
-        spokeCutouts += `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)} A ${innerRimR} ${innerRimR} 0 ${largeArc} 1 ${x3.toFixed(1)} ${y3.toFixed(1)} L ${x4.toFixed(1)} ${y4.toFixed(1)} A ${hubOuterR} ${hubOuterR} 0 ${largeArc} 0 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="black" />`;
-      }
-    }
-
-    const cadOverlay = showCadTicks
-      ? `
-        <circle cx="${cx}" cy="${cy}" r="${pitchR.toFixed(1)}" fill="none" stroke="var(--gear-stroke)" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.85" />
-        <line x1="${cx - outerR - 14}" y1="${cy}" x2="${cx + outerR + 14}" y2="${cy}" stroke="var(--gear-stroke)" stroke-width="0.9" stroke-dasharray="10 4 2 4" opacity="0.65" />
-        <line x1="${cx}" y1="${cy - outerR - 14}" x2="${cx}" y2="${cy + outerR + 14}" stroke="var(--gear-stroke)" stroke-width="0.9" stroke-dasharray="10 4 2 4" opacity="0.65" />
-      `
-      : "";
-
-    return `
-      <svg viewBox="0 0 400 400" class="w-full h-full">
-        <defs>
-          <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="var(--gear-fill-start)" />
-            <stop offset="52%" stop-color="var(--gear-fill-mid)" />
-            <stop offset="100%" stop-color="var(--gear-fill-end)" />
-          </linearGradient>
-          <mask id="${maskId}">
-            <rect x="0" y="0" width="400" height="400" fill="white" />
-            ${spokeCutouts}
-            <circle cx="${cx}" cy="${cy}" r="${boreR}" fill="black" />
-            <rect x="${cx - 6}" y="${cy - boreR - 7}" width="12" height="9" rx="1.5" fill="black" />
-          </mask>
-        </defs>
-        <g mask="url(#${maskId})">
-          <path d="${d}" fill="url(#${gradId})" stroke="var(--gear-stroke)" stroke-width="2.2" stroke-linejoin="round" />
-          <circle cx="${cx}" cy="${cy}" r="${innerRimR}" fill="none" stroke="var(--gear-stroke)" stroke-width="1.8" />
-          <circle cx="${cx}" cy="${cy}" r="${hubOuterR}" fill="none" stroke="var(--gear-stroke)" stroke-width="1.8" />
-        </g>
-        <circle cx="${cx}" cy="${cy}" r="${boreR}" fill="none" stroke="var(--gear-stroke)" stroke-width="2" />
-        ${cadOverlay}
-      </svg>
-    `;
-  }
-
-  function populatePrecisionGears() {
-    const layer = document.getElementById("aero-gear-layer");
-    if (!layer) return;
-
-    // Safeguard: scrub any stray gears in headshot frame
-    const headshot = document.getElementById("headshot-frame");
-    if (headshot) {
-      headshot.querySelectorAll(".aero-precision-gear").forEach((el) => el.remove());
-    }
-
-    const gearSpecs = [
-      {
-        id: "gear-nw",
-        className: "aero-precision-gear -top-24 -left-24 w-[390px] h-[390px] opacity-80",
-        teeth: 20,
-        outerR: 162,
-        rootR: 138,
-        boreR: 34,
-        spokes: 6,
-        gradId: "gradNW",
-        speed: 0.14,
-        driftY: 0.14,
-        dir: 1,
-      },
-      {
-        id: "gear-ne",
-        className: "aero-precision-gear top-[18%] -right-28 w-[450px] h-[450px] opacity-75",
-        teeth: 24,
-        outerR: 168,
-        rootR: 144,
-        boreR: 38,
-        spokes: 6,
-        gradId: "gradNE",
-        speed: 0.116, // 20/24 exact gear ratio
-        driftY: -0.10,
-        dir: -1,
-      },
-      {
-        id: "gear-sw",
-        className: "aero-precision-gear top-[56%] -left-20 w-[330px] h-[330px] opacity-70",
-        teeth: 16,
-        outerR: 156,
-        rootR: 132,
-        boreR: 30,
-        spokes: 5,
-        gradId: "gradSW",
-        speed: 0.175,
-        driftY: 0.16,
-        dir: 1,
-      },
-      {
-        id: "gear-se",
-        className: "aero-precision-gear -bottom-24 right-[6%] w-[370px] h-[370px] opacity-70",
-        teeth: 18,
-        outerR: 160,
-        rootR: 136,
-        boreR: 32,
-        spokes: 5,
-        gradId: "gradSE",
-        speed: 0.155,
-        driftY: -0.12,
-        dir: -1,
-      },
-    ];
-
-    layer.innerHTML = gearSpecs
-      .map(
-        (spec) => `
-        <div class="${spec.className}" data-speed="${spec.speed}" data-drifty="${spec.driftY}" data-dir="${spec.dir}">
-          ${buildPrecisionGearSVG(spec)}
-        </div>
-      `
-      )
-      .join("");
-  }
-
-  // ------------------------------------------------------------------------
-  // 2. Dark Mode / Midnight CAD Blueprint Toggle
-  // ------------------------------------------------------------------------
-  function initThemeToggle() {
-    const toggleBtn = document.getElementById("theme-toggle-btn");
-    const themeLabel = document.getElementById("theme-toggle-label");
-    const themeIcon = document.getElementById("theme-toggle-icon");
-
-    function applyTheme(isDark) {
-      root.classList.toggle("dark", isDark);
-      if (themeLabel) {
-        themeLabel.textContent = isDark ? "Daylight Aero" : "Midnight CAD";
-      }
-      if (themeIcon) {
-        themeIcon.textContent = isDark ? "☀️" : "🌙";
-      }
-      try {
-        localStorage.setItem("declan-portfolio-theme", isDark ? "dark" : "light");
-      } catch (_) {}
-    }
-
-    // Default to bright Frutiger Aero Daylight unless user explicitly saved dark
-    let savedDark = false;
+  const safe = (name, fn) => {
     try {
-      savedDark = localStorage.getItem("declan-portfolio-theme") === "dark";
-    } catch (_) {}
-    applyTheme(savedDark);
+      return fn();
+    } catch (err) {
+      console.error("[portfolio:" + name + "]", err);
+      return null;
+    }
+  };
 
+  // Shared per-frame state
+  const S = {
+    t: 0,
+    y: window.scrollY,
+    dy: 0,
+    vy: 0,
+    vw: window.innerWidth,
+    vh: window.innerHeight,
+    docH: root.scrollHeight,
+    mx: -999,
+    my: -999,
+    mOn: false
+  };
+
+  const reads = [];
+  const writes = [];
+  const layouts = [];
+  const onFrame = (read, write) => {
+    if (read) reads.push(read);
+    if (write) writes.push(write);
+  };
+  const onLayout = (fn) => layouts.push(fn);
+
+  const relayout = () => {
+    S.vw = window.innerWidth;
+    S.vh = window.innerHeight;
+    layouts.forEach((fn) => safe("layout", fn));
+    S.docH = root.scrollHeight;
+  };
+
+  // 1. Split hero display text into characters without altering text content
+  safe("split", () => {
+    document.querySelectorAll(".hero [data-split]").forEach((el) => {
+      const host = el.closest("h1, h2, h3") || el;
+      if (!host.hasAttribute("aria-label")) {
+        host.setAttribute("aria-label", host.textContent.replace(/\s+/g, " ").trim());
+      }
+      const raw = el.textContent;
+      el.textContent = "";
+      let idx = 0;
+      raw.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          el.appendChild(document.createTextNode(part));
+          return;
+        }
+        const word = document.createElement("span");
+        word.className = "word";
+        word.setAttribute("aria-hidden", "true");
+        Array.from(part).forEach((ch) => {
+          const span = document.createElement("span");
+          span.className = "ch";
+          span.textContent = ch;
+          span.style.setProperty("--i", idx++);
+          word.appendChild(span);
+        });
+        el.appendChild(word);
+      });
+      el.style.setProperty("--stagger", Math.round(clamp(540 / Math.max(idx, 1), 20, 52)) + "ms");
+    });
+  });
+
+  // 2. Scroll progress bar & ambient aura
+  safe("progress-aura", () => {
+    const bar = document.createElement("div");
+    bar.className = "progress";
+    bar.setAttribute("aria-hidden", "true");
+    bar.appendChild(document.createElement("i"));
+    body.appendChild(bar);
+
+    const aura = document.querySelector(".aura");
+    let flare = 0;
+
+    onFrame(null, (dt) => {
+      const maxY = Math.max(1, S.docH - S.vh);
+      const p = clamp(S.y / maxY);
+      bar.style.setProperty("--p", p.toFixed(4));
+
+      if (aura) {
+        flare = reduceMotion ? 0 : damp(flare, clamp(Math.abs(S.vy) / 2800), 4, dt);
+        aura.style.setProperty("--ap", p.toFixed(4));
+        aura.style.setProperty("--av", flare.toFixed(3));
+      }
+    });
+  });
+
+  // 3. Floating motes reacting to scroll and pointer
+  safe("motes", () => {
+    if (reduceMotion) return;
+    const canvas = document.createElement("canvas");
+    canvas.className = "motes";
+    canvas.setAttribute("aria-hidden", "true");
+    body.appendChild(canvas);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      canvas.remove();
+      return;
+    }
+
+    let W = 1;
+    let H = 1;
+    let count = 0;
+    const particles = [];
+
+    const size = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      count = Math.round(clamp((W * H) / 52000, 10, 26));
+    };
+
+    const makeMote = (fresh) => {
+      const z = Math.random();
+      return {
+        x: rand(0, W),
+        y: rand(0, H),
+        z,
+        vx: rand(-6, 6),
+        vy: -rand(5, 14) * (0.5 + z),
+        r: 2 + z * 5,
+        a: rand(0.12, 0.28) * (1.1 - z * 0.35),
+        life: fresh ? rand(0, 8) : 0,
+        max: rand(10, 18),
+        ph: rand(0, Math.PI * 2)
+      };
+    };
+
+    size();
+    onLayout(size);
+
+    onFrame(null, (dt) => {
+      ctx.clearRect(0, 0, W, H);
+      while (particles.length < count) particles.push(makeMote(true));
+      if (particles.length > count) particles.length = count;
+
+      for (let i = 0; i < particles.length; i++) {
+        let p = particles[i];
+        p.life += dt;
+        if (p.life >= p.max) {
+          p = particles[i] = makeMote(false);
+        }
+        p.x += (p.vx + Math.sin(S.t * 0.6 + p.ph) * 5) * dt;
+        p.y += p.vy * dt - S.dy * (0.12 + p.z * 0.55);
+
+        if (S.mOn) {
+          const dx = p.x - S.mx;
+          const dy = p.y - S.my;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < 26000 && d2 > 1) {
+            const d = Math.sqrt(d2);
+            const force = ((1 - d / 161) * 65 * dt) / d;
+            p.x += dx * force;
+            p.y += dy * force;
+          }
+        }
+
+        if (p.y < -24) p.y += H + 48;
+        else if (p.y > H + 24) p.y -= H + 48;
+        if (p.x < -24) p.x += W + 48;
+        else if (p.x > W + 24) p.x -= W + 48;
+
+        const env = Math.min(1, p.life / 2) * Math.min(1, (p.max - p.life) / 3);
+        ctx.globalAlpha = clamp(p.a * env);
+        ctx.fillStyle = "#d94e14";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    });
+  });
+
+  // 4. Cursor spotlight & card spotlight
+  safe("pointer", () => {
+    if (!finePointer || reduceMotion) return;
+
+    const glow = document.createElement("div");
+    glow.className = "cursor-glow";
+    glow.setAttribute("aria-hidden", "true");
+    body.appendChild(glow);
+
+    let tx = 0;
+    let ty = 0;
+    let cx = 0;
+    let cy = 0;
+    let seen = false;
+
+    window.addEventListener("pointermove", (e) => {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      tx = S.mx = e.clientX;
+      ty = S.my = e.clientY;
+      S.mOn = true;
+      if (!seen) {
+        seen = true;
+        cx = tx;
+        cy = ty;
+      }
+      glow.classList.add("on");
+    }, { passive: true });
+
+    window.addEventListener("pointerout", (e) => {
+      if (!e.relatedTarget) {
+        S.mOn = false;
+        glow.classList.remove("on");
+      }
+    }, { passive: true });
+
+    onFrame(null, (dt) => {
+      if (!seen) return;
+      cx = damp(cx, tx, 8, dt);
+      cy = damp(cy, ty, 8, dt);
+      glow.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+    });
+
+    document.querySelectorAll(".spot").forEach((el) => {
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", Math.round(e.clientX - r.left) + "px");
+        el.style.setProperty("--my", Math.round(e.clientY - r.top) + "px");
+      });
+      el.addEventListener("pointerleave", () => {
+        el.style.setProperty("--mx", "-999px");
+        el.style.setProperty("--my", "-999px");
+      });
+    });
+
+    document.querySelectorAll(".magnetic").forEach((el) => {
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+        el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      });
+      el.addEventListener("pointerleave", () => {
+        el.style.transform = "";
+      });
+    });
+
+    const frame = document.getElementById("tiltFrame");
+    if (frame) {
+      const glare = frame.querySelector(".tilt-glare");
+      frame.addEventListener("pointermove", (e) => {
+        const r = frame.getBoundingClientRect();
+        const px = clamp((e.clientX - r.left) / r.width);
+        const py = clamp((e.clientY - r.top) / r.height);
+        frame.style.transform = `rotateY(${((px - 0.5) * 12).toFixed(2)}deg) rotateX(${((0.5 - py) * 12).toFixed(2)}deg)`;
+        if (glare) {
+          glare.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+          glare.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+        }
+      });
+      frame.addEventListener("pointerleave", () => {
+        frame.style.transform = "";
+      });
+    }
+  });
+
+  // 5. Nav sliding pill, scroll state & solar mode toggle
+  safe("nav", () => {
+    const nav = document.querySelector(".nav");
+    const list = nav && nav.querySelector(".nav-list");
+    if (!list) return;
+
+    const links = [...list.querySelectorAll("a")];
+    const active = list.querySelector("a.active") || links[0];
+    const pill = document.createElement("span");
+    pill.className = "nav-pill";
+    pill.setAttribute("aria-hidden", "true");
+    list.prepend(pill);
+
+    let current = null;
+    const place = (link, instant) => {
+      if (current) current.classList.remove("pill-on");
+      current = link;
+      if (!link) return;
+      if (instant) pill.style.transition = "none";
+      pill.style.opacity = "1";
+      pill.style.width = link.offsetWidth + "px";
+      pill.style.transform = `translateX(${link.offsetLeft}px)`;
+      link.classList.add("pill-on");
+      if (instant) {
+        void pill.offsetWidth;
+        pill.style.transition = "";
+      }
+    };
+
+    place(active, true);
+    links.forEach((a) => {
+      a.addEventListener("pointerenter", () => place(a, false));
+      a.addEventListener("focus", () => place(a, false));
+    });
+    list.addEventListener("pointerleave", () => place(active, false));
+    onLayout(() => place(current || active, true));
+
+    let scrolled = false;
+    onFrame(null, () => {
+      const s = S.y > 28;
+      if (s !== scrolled) {
+        scrolled = s;
+        nav.classList.toggle("scrolled", s);
+      }
+    });
+
+    const toggleBtn = document.getElementById("themeToggle");
     if (toggleBtn) {
       toggleBtn.addEventListener("click", () => {
-        applyTheme(!root.classList.contains("dark"));
+        const next = !body.classList.contains("solar-mode");
+        body.classList.toggle("solar-mode", next);
+        toggleBtn.setAttribute("aria-pressed", String(next));
+        toggleBtn.querySelector(".tt-label").textContent = next ? "Solar Active" : "Solar Mode";
       });
     }
-  }
+  });
 
-  // ------------------------------------------------------------------------
-  // 3. 60fps Kinematics Loop (Gears, Scroll Progress, CAD Cursor Coordinates)
-  // ------------------------------------------------------------------------
-  function initKinematicsLoop() {
-    const gearLayer = document.getElementById("aero-gear-layer");
-    const progressBar = document.getElementById("scroll-progress-bar");
-    const hudPct = document.getElementById("hud-scroll-pct");
-    const hudCoords = document.getElementById("hud-cad-coords");
-    const hudPill = document.getElementById("aero-telemetry-hud");
-
-    let cursorOrb = document.querySelector(".aero-cursor-orb");
-    if (!cursorOrb) {
-      cursorOrb = document.createElement("div");
-      cursorOrb.className = "aero-cursor-orb";
-      cursorOrb.setAttribute("aria-hidden", "true");
-      body.appendChild(cursorOrb);
-    }
-
-    window.addEventListener(
-      "scroll",
-      () => {
-        state.targetScrollY = window.scrollY || 0;
-        if (hudPill) hudPill.dataset.scrolling = "true";
-        if (gearLayer) gearLayer.classList.add("is-warping");
-
-        clearTimeout(state.scrollTimer);
-        state.scrollTimer = setTimeout(() => {
-          if (hudPill) hudPill.dataset.scrolling = "false";
-          if (gearLayer) gearLayer.classList.remove("is-warping");
-        }, 160);
-      },
-      { passive: true }
-    );
-
-    window.addEventListener(
-      "pointermove",
-      (e) => {
-        state.mouseX = Math.min(1, Math.max(0, e.clientX / window.innerWidth));
-        state.mouseY = Math.min(1, Math.max(0, e.clientY / window.innerHeight));
-        state.targetOrbX = e.clientX;
-        state.targetOrbY = e.clientY;
-
-        root.style.setProperty("--mouse-x", state.mouseX.toFixed(4));
-        root.style.setProperty("--mouse-y", state.mouseY.toFixed(4));
-
-        if (hudCoords) {
-          const mmX = Math.round(e.clientX * 0.264583);
-          const mmY = Math.round((e.clientY + state.scrollY) * 0.264583);
-          hudCoords.textContent = `X:${mmX} Y:${mmY}mm`;
-        }
-      },
-      { passive: true }
-    );
-
-    function tick() {
-      const prevScroll = state.scrollY;
-      state.scrollY += (state.targetScrollY - state.scrollY) * 0.14;
-      state.velocity = state.scrollY - prevScroll;
-
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      state.progress = Math.min(1, Math.max(0, state.scrollY / maxScroll));
-
-      root.style.setProperty("--scroll-progress", state.progress.toFixed(4));
-      root.style.setProperty("--scroll-velocity", state.velocity.toFixed(2));
-      root.style.setProperty("--aero-hue-shift", `${(state.progress * 12).toFixed(2)}deg`);
-
-      if (progressBar) {
-        progressBar.style.width = `${(state.progress * 100).toFixed(1)}%`;
+  // 6. Scroll reveals, counters, pinned horizontal rail & timeline fuse
+  safe("scroll-choreography", () => {
+    const hero = document.querySelector(".hero");
+    let heroH = 1;
+    onLayout(() => {
+      heroH = hero ? hero.offsetHeight || 1 : 1;
+    });
+    onFrame(null, () => {
+      if (hero && !reduceMotion) {
+        hero.style.setProperty("--hp", clamp(S.y / heroH).toFixed(4));
       }
-      if (hudPct) {
-        hudPct.textContent = `${Math.round(state.progress * 100)}%`;
-      }
-
-      const gears = gearLayer ? gearLayer.querySelectorAll(".aero-precision-gear") : [];
-      gears.forEach((gear) => {
-        const speed = parseFloat(gear.dataset.speed || "0.14");
-        const driftY = parseFloat(gear.dataset.drifty || "0.12");
-        const dir = parseFloat(gear.dataset.dir || "1");
-
-        const angle = state.scrollY * speed * dir;
-        const ty = state.scrollY * driftY;
-        const pulse = 1 + Math.min(0.04, Math.abs(state.velocity) * 0.0012);
-        gear.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) rotate(${angle.toFixed(2)}deg) scale(${pulse.toFixed(4)})`;
-      });
-
-      if (cursorOrb) {
-        state.orbX += (state.targetOrbX - state.orbX) * 0.22;
-        state.orbY += (state.targetOrbY - state.orbY) * 0.22;
-        cursorOrb.style.transform = `translate3d(${(state.orbX - 18).toFixed(1)}px, ${(state.orbY - 18).toFixed(1)}px, 0)`;
-      }
-
-      requestAnimationFrame(tick);
-    }
-
-    requestAnimationFrame(tick);
-  }
-
-  // ------------------------------------------------------------------------
-  // 4. Interactive 3D Glass Card Tilt + Specular Glare
-  // ------------------------------------------------------------------------
-  function initGlassCardTilt() {
-    const cards = document.querySelectorAll(".aero-glass");
-    const cursorOrb = document.querySelector(".aero-cursor-orb");
-
-    cards.forEach((card) => {
-      if (card.offsetHeight > 950) return;
-
-      card.addEventListener("pointerenter", () => {
-        card.dataset.aeroTilt = "active";
-        if (cursorOrb) cursorOrb.classList.add("is-hovering");
-      });
-
-      card.addEventListener("pointermove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const relX = (e.clientX - rect.left) / Math.max(1, rect.width);
-        const relY = (e.clientY - rect.top) / Math.max(1, rect.height);
-
-        const tiltY = (relX - 0.5) * 5.5;
-        const tiltX = (0.5 - relY) * 5.5;
-
-        card.style.setProperty("--tilt-x", `${tiltX.toFixed(2)}deg`);
-        card.style.setProperty("--tilt-y", `${tiltY.toFixed(2)}deg`);
-        card.style.setProperty("--glare-x", `${(relX * 100).toFixed(1)}%`);
-        card.style.setProperty("--glare-y", `${(relY * 100).toFixed(1)}%`);
-      });
-
-      card.addEventListener("pointerleave", () => {
-        card.dataset.aeroTilt = "idle";
-        card.style.setProperty("--tilt-x", "0deg");
-        card.style.setProperty("--tilt-y", "0deg");
-        if (cursorOrb) cursorOrb.classList.remove("is-hovering");
-      });
-    });
-  }
-
-  // ------------------------------------------------------------------------
-  // 5. Water-Droplet Button Ripples & Scroll Reveals + Counters
-  // ------------------------------------------------------------------------
-  function initInteractionsAndReveals() {
-    const cursorOrb = document.querySelector(".aero-cursor-orb");
-
-    document.addEventListener("pointerdown", (e) => {
-      const btn = e.target.closest(".aero-btn, .aero-btn-mint, button");
-      if (!btn) return;
-      const rect = btn.getBoundingClientRect();
-      const ripple = document.createElement("span");
-      const size = Math.max(rect.width, rect.height);
-      ripple.className = "aero-ripple";
-      ripple.style.width = `${size}px`;
-      ripple.style.height = `${size}px`;
-      ripple.style.left = `${e.clientX - rect.left}px`;
-      ripple.style.top = `${e.clientY - rect.top}px`;
-      btn.appendChild(ripple);
-      ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
     });
 
-    document.addEventListener("pointerover", (e) => {
-      if (!cursorOrb) return;
-      const interactive = e.target.closest("a, button, label, input, select");
-      cursorOrb.classList.toggle("is-hovering", Boolean(interactive));
+    const revealEls = [...document.querySelectorAll(".dcard, .section-head, .lab-grid, .rail-card, .tl-item")];
+    revealEls.forEach((el, idx) => {
+      el.classList.add("reveal");
+      el.style.setProperty("--d", ((idx % 4) * 0.08).toFixed(2) + "s");
     });
 
-    const revealItems = document.querySelectorAll(".aero-glass, .aero-subcard");
-    revealItems.forEach((el, idx) => {
-      el.setAttribute("data-aero-reveal", "up");
-      el.style.setProperty("--reveal-delay", `${(idx % 4) * 55}ms`);
-    });
+    const show = (el) => {
+      el.classList.add("in");
+      el.dispatchEvent(new CustomEvent("revealed"));
+    };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
+    const sections = [...document.querySelectorAll("section")];
+
+    if (!("IntersectionObserver" in window) || reduceMotion) {
+      revealEls.forEach(show);
+      sections.forEach((s) => s.classList.add("lit"));
+    } else {
+      const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          const el = entry.target;
-          el.classList.add("is-visible");
-          el.querySelectorAll("[data-count-target]").forEach(animateCounter);
-          observer.unobserve(el);
+          show(entry.target);
+          io.unobserve(entry.target);
         });
-      },
-      { threshold: 0.1 }
-    );
+      }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+      revealEls.forEach((el) => io.observe(el));
 
-    revealItems.forEach((el) => observer.observe(el));
-  }
-
-  function animateCounter(el) {
-    if (el.dataset.counted === "true") return;
-    el.dataset.counted = "true";
-    const endVal = parseFloat(el.dataset.countTarget);
-    if (Number.isNaN(endVal)) return;
-
-    const decimals = (el.dataset.countTarget.split(".")[1] || "").length;
-    const suffix = el.dataset.countSuffix || "";
-    const duration = 1000;
-    const start = performance.now();
-
-    function step(now) {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      const val = (endVal * eased).toLocaleString(undefined, {
-        minimumFractionDigits: decimals,
-        maximumFractionDigits: decimals,
-      });
-      el.textContent = `${val}${suffix}`;
-      if (t < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
-  // ------------------------------------------------------------------------
-  // 6. Tab Navigation Sync & Interactive CAD Viewport Toggle
-  // ------------------------------------------------------------------------
-  function initTabAndCadControls() {
-    const hudSection = document.getElementById("hud-section-label");
-
-    function syncTab(tabId) {
-      const palette = TAB_PALETTES[tabId] || TAB_PALETTES.about;
-      state.activeTab = tabId;
-      root.style.setProperty("--active-accent", palette.accent);
-      root.style.setProperty("--active-secondary", palette.secondary);
-      if (hudSection) hudSection.textContent = palette.code;
-
-      const panel = document.getElementById(`panel-${tabId}`);
-      if (panel) {
-        panel.classList.remove("aero-entering");
-        void panel.offsetWidth;
-        panel.classList.add("aero-entering");
-      }
+      const ioSec = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("lit");
+        });
+      }, { rootMargin: "0px 0px -15% 0px" });
+      sections.forEach((s) => ioSec.observe(s));
     }
 
-    document.addEventListener("click", (e) => {
-      const trigger = e.target.closest("[data-tab]");
-      if (trigger) {
-        setTimeout(() => syncTab(trigger.dataset.tab), 10);
+    // Count-up numbers
+    document.querySelectorAll("[data-count]").forEach((el) => {
+      const target = parseFloat(el.dataset.count);
+      const suffix = el.dataset.suffix || "";
+      if (Number.isNaN(target) || reduceMotion) return;
+
+      const run = () => {
+        const start = performance.now();
+        const dur = 1200;
+        const step = (now) => {
+          const k = clamp((now - start) / dur);
+          const eased = 1 - Math.pow(1 - k, 3);
+          el.textContent = Math.round(target * eased) + suffix;
+          if (k < 1) requestAnimationFrame(step);
+          else el.textContent = target + suffix;
+        };
+        requestAnimationFrame(step);
+      };
+
+      const host = el.closest(".reveal");
+      if (host && !host.classList.contains("in")) {
+        host.addEventListener("revealed", run, { once: true });
+      } else {
+        setTimeout(run, 350);
       }
     });
 
-    // Interactive CAD Schematic Layer Switcher in APSC 169 Prototype 1
-    const cadToggleBtns = document.querySelectorAll("[data-cad-layer]");
-    cadToggleBtns.forEach((btn) => {
+    // Pinned horizontal scroll rail
+    const track = document.querySelector(".pin-track");
+    if (track) {
+      const sticky = track.querySelector(".pin-sticky");
+      const row = track.querySelector(".hscroll");
+      const meter = track.querySelector(".pin-meter");
+      const cards = [...row.children];
+      let enabled = false;
+      let dist = 0;
+      let top = 0;
+      let centers = [];
+
+      onLayout(() => {
+        enabled = !reduceMotion && window.innerWidth > 960;
+        if (!enabled) {
+          track.style.height = "";
+          row.style.transform = "";
+          return;
+        }
+        const pad = parseFloat(getComputedStyle(row).paddingLeft) || 28;
+        const last = cards[cards.length - 1];
+        dist = Math.max(0, last.offsetLeft + last.offsetWidth - (window.innerWidth - pad));
+        track.style.height = Math.round(sticky.offsetHeight + dist) + "px";
+        top = track.getBoundingClientRect().top + window.scrollY;
+        centers = cards.map((c) => c.offsetLeft + c.offsetWidth / 2);
+      });
+
+      onFrame(null, () => {
+        if (!enabled) return;
+        const k = dist > 0 ? clamp((S.y - top) / dist) : 0;
+        const x = -k * dist;
+        row.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+        if (meter) meter.style.setProperty("--sp", k.toFixed(4));
+        const mid = S.vw / 2;
+        cards.forEach((c, i) => {
+          const focus = 1 - clamp(Math.abs(centers[i] + x - mid) / (S.vw * 0.65));
+          c.style.setProperty("--focus", focus.toFixed(3));
+        });
+      });
+    }
+
+    // Timeline fuse fill
+    const tl = document.querySelector(".timeline");
+    if (tl) {
+      const items = [...tl.querySelectorAll(".tl-item")];
+      let offs = [];
+      onLayout(() => {
+        offs = items.map((it) => it.offsetTop + 10);
+      });
+      onFrame(null, () => {
+        const rect = tl.getBoundingClientRect();
+        const mark = S.vh * 0.65;
+        const k = reduceMotion ? 1 : clamp((mark - rect.top) / Math.max(1, rect.height));
+        tl.style.setProperty("--fp", k.toFixed(4));
+        tl.style.setProperty("--fo", k > 0.01 && k < 0.99 ? "1" : "0");
+        items.forEach((it, i) => {
+          it.classList.toggle("lit", reduceMotion || rect.top + offs[i] < mark);
+        });
+      });
+    }
+  });
+
+  // 7. Interactive Portfolio Tabs & Expandable Drawers
+  safe("workspace-deck", () => {
+    const tabs = [...document.querySelectorAll(".vtab")];
+    const cards = [...document.querySelectorAll("#dossierGrid .dcard")];
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const view = tab.dataset.view;
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle("active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        cards.forEach((card) => {
+          const match = view === "all" || card.dataset.category === view;
+          card.classList.toggle("hidden-card", !match);
+        });
+        relayout();
+      });
+    });
+
+    document.querySelectorAll(".detail-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        cadToggleBtns.forEach((b) => b.classList.remove("aero-btn"));
-        btn.classList.add("aero-btn");
-        const mode = btn.dataset.cadLayer;
-        const dimsGroup = document.getElementById("cad-layer-dims");
-        const flowGroup = document.getElementById("cad-layer-flow");
-        if (dimsGroup) dimsGroup.style.opacity = mode === "flow" ? "0.22" : "1";
-        if (flowGroup) flowGroup.style.opacity = mode === "dims" ? "0.2" : "1";
+        const id = btn.dataset.expand;
+        const drawer = id && document.getElementById(id);
+        if (!drawer) return;
+        const open = drawer.hasAttribute("hidden");
+        if (open) drawer.removeAttribute("hidden");
+        else drawer.setAttribute("hidden", "");
+        btn.textContent = open ? "Hide details" : "Inspect details";
+        relayout();
       });
     });
-  }
+  });
 
-  function boot() {
-    populatePrecisionGears();
-    initThemeToggle();
-    initKinematicsLoop();
-    initGlassCardTilt();
-    initInteractionsAndReveals();
-    initTabAndCadControls();
-  }
+  // 8. Live Hero Scope Canvas + Interactive Lab Simulator
+  safe("simulators", () => {
+    const scope = document.getElementById("heroScope");
+    const sctx = scope && scope.getContext("2d");
+    const roPhase = document.getElementById("roPhase");
+    const roEff = document.getElementById("roEff");
+    const roLat = document.getElementById("roLat");
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else {
-    boot();
+    if (sctx) {
+      onFrame(null, () => {
+        const w = scope.width;
+        const h = scope.height;
+        sctx.clearRect(0, 0, w, h);
+        sctx.fillStyle = "#121720";
+        sctx.fillRect(0, 0, w, h);
+
+        // Grid lines
+        sctx.strokeStyle = "rgba(255,255,255,0.07)";
+        sctx.lineWidth = 1;
+        for (let x = 0; x <= w; x += 44) {
+          sctx.beginPath();
+          sctx.moveTo(x, 0);
+          sctx.lineTo(x, h);
+          sctx.stroke();
+        }
+        for (let y = 0; y <= h; y += 40) {
+          sctx.beginPath();
+          sctx.moveTo(0, y);
+          sctx.lineTo(w, y);
+          sctx.stroke();
+        }
+
+        // Primary harmonic wave
+        sctx.strokeStyle = "#f59e0b";
+        sctx.lineWidth = 2.5;
+        sctx.beginPath();
+        for (let x = 0; x <= w; x += 4) {
+          const nx = x / w;
+          const y = h * 0.5 + Math.sin(nx * Math.PI * 4 - S.t * 2.4) * (h * 0.24);
+          if (x === 0) sctx.moveTo(x, y);
+          else sctx.lineTo(x, y);
+        }
+        sctx.stroke();
+
+        // Secondary phase envelope
+        sctx.strokeStyle = "rgba(240, 125, 26, 0.55)";
+        sctx.lineWidth = 1.5;
+        sctx.beginPath();
+        for (let x = 0; x <= w; x += 6) {
+          const nx = x / w;
+          const y = h * 0.5 + Math.cos(nx * Math.PI * 2 + S.t * 1.4) * (h * 0.34);
+          if (x === 0) sctx.moveTo(x, y);
+          else sctx.lineTo(x, y);
+        }
+        sctx.stroke();
+
+        const phaseMod = ((S.t * 1.2) % (Math.PI * 2)).toFixed(2);
+        const effVal = (93.5 + Math.sin(S.t * 0.8) * 1.4).toFixed(1);
+        if (roPhase) roPhase.textContent = phaseMod + " rad";
+        if (roEff) roEff.textContent = effVal + "%";
+        if (roLat) roLat.textContent = "0.9 ms";
+      });
+    }
+
+    const labLoad = document.getElementById("labLoad");
+    const labRec = document.getElementById("labRec");
+    const labRes = document.getElementById("labRes");
+    const labChart = document.getElementById("labChart");
+    const lctx = labChart && labChart.getContext("2d");
+
+    if (labLoad && labRec && labRes && lctx) {
+      const updateLab = () => {
+        const load = +labLoad.value;
+        const rec = +labRec.value;
+        const res = +labRes.value;
+
+        document.getElementById("labLoadOut").textContent = load + "%";
+        document.getElementById("labRecOut").textContent = rec + "%";
+        document.getElementById("labResOut").textContent = res + "%";
+
+        const effectiveDemand = load * (1 - rec / 150);
+        const margin = +(100 - effectiveDemand - res).toFixed(1);
+        const stint = +(clamp((100 + rec * 1.2) / Math.max(25, load), 0.5, 3.5)).toFixed(2);
+
+        const marginEl = document.getElementById("labMargin");
+        const stintEl = document.getElementById("labStint");
+        const statusEl = document.getElementById("labStatus");
+
+        marginEl.textContent = (margin >= 0 ? "+" : "") + margin + "%";
+        stintEl.textContent = stint + "x";
+
+        statusEl.classList.remove("status-ok", "status-warn", "status-bad");
+        if (margin >= 6) {
+          statusEl.textContent = "WITHIN ENVELOPE";
+          statusEl.classList.add("status-ok");
+        } else if (margin >= -2) {
+          statusEl.textContent = "NEAR BOUNDARY";
+          statusEl.classList.add("status-warn");
+        } else {
+          statusEl.textContent = "DEFICIT RISK";
+          statusEl.classList.add("status-bad");
+        }
+
+        const w = labChart.width;
+        const h = labChart.height;
+        lctx.clearRect(0, 0, w, h);
+
+        // Reserve floor line
+        const floorY = h - (res / 100) * (h - 32) - 16;
+        lctx.strokeStyle = "rgba(180, 83, 9, 0.55)";
+        lctx.setLineDash([5, 5]);
+        lctx.beginPath();
+        lctx.moveTo(16, floorY);
+        lctx.lineTo(w - 16, floorY);
+        lctx.stroke();
+        lctx.setLineDash([]);
+
+        // Available headroom curve across load sweep
+        lctx.strokeStyle = "#d94e14";
+        lctx.lineWidth = 3;
+        lctx.beginPath();
+        for (let i = 0; i <= 40; i++) {
+          const xFrac = i / 40;
+          const x = 16 + xFrac * (w - 32);
+          const sweepLoad = 20 + xFrac * 80;
+          const avail = clamp(100 - sweepLoad * (1 - rec / 150), 0, 100);
+          const y = h - (avail / 100) * (h - 32) - 16;
+          if (i === 0) lctx.moveTo(x, y);
+          else lctx.lineTo(x, y);
+        }
+        lctx.stroke();
+
+        // Active operating point marker
+        const curFrac = clamp((load - 20) / 80);
+        const curX = 16 + curFrac * (w - 32);
+        const curAvail = clamp(100 - effectiveDemand, 0, 100);
+        const curY = h - (curAvail / 100) * (h - 32) - 16;
+
+        lctx.fillStyle = "#14181f";
+        lctx.beginPath();
+        lctx.arc(curX, curY, 6, 0, Math.PI * 2);
+        lctx.fill();
+      };
+
+      [labLoad, labRec, labRes].forEach((inp) => inp.addEventListener("input", updateLab));
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const p = btn.dataset.preset;
+          if (p === "sprint") {
+            labLoad.value = 84;
+            labRec.value = 32;
+            labRes.value = 14;
+          } else if (p === "endurance") {
+            labLoad.value = 52;
+            labRec.value = 36;
+            labRes.value = 28;
+          } else {
+            labLoad.value = 68;
+            labRec.value = 24;
+            labRes.value = 20;
+          }
+          updateLab();
+        });
+      });
+
+      updateLab();
+    }
+  });
+
+  // 9. Keyboard-accessible Lightbox
+  safe("lightbox", () => {
+    const box = document.getElementById("lightbox");
+    const inner = document.getElementById("lbInner");
+    const closeBtn = document.getElementById("lbClose");
+    if (!box || !inner || !closeBtn) return;
+
+    let opener = null;
+    const close = () => {
+      if (box.hasAttribute("hidden")) return;
+      box.setAttribute("hidden", "");
+      if (opener) opener.focus({ preventScroll: true });
+    };
+
+    closeBtn.addEventListener("click", close);
+    box.addEventListener("click", (e) => {
+      if (e.target === box) close();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") close();
+    });
+  });
+
+  // Layout & animation loop
+  let resizeTimer = 0;
+  const scheduleLayout = () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(relayout, 100);
+  };
+
+  window.addEventListener("resize", scheduleLayout, { passive: true });
+  window.addEventListener("load", relayout);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(relayout);
   }
+  relayout();
+
+  let lastNow = performance.now();
+  const tick = (now) => {
+    const dt = clamp((now - lastNow) / 1000, 0.001, 0.05);
+    lastNow = now;
+    S.t += dt;
+
+    const y = window.scrollY;
+    S.dy = y - S.y;
+    S.y = y;
+    S.vy = damp(S.vy, S.dy / dt, 10, dt);
+
+    for (let i = 0; i < reads.length; i++) reads[i](dt);
+    for (let i = 0; i < writes.length; i++) writes[i](dt);
+
+    requestAnimationFrame(tick);
+  };
+
+  requestAnimationFrame(tick);
+  requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add("loaded")));
+  root.classList.add("fx-ready");
 })();
