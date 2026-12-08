@@ -1,790 +1,405 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Declan Joseph O'Donnell — Engineering Portfolio &amp; APSC 169 ePortfolio</title>
-
-  <!-- Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS with Dark Mode Class Support -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering Portfolio · Systems, Simulation &amp; Design</title>
+  <meta name="description" content="Personal engineering portfolio featuring interactive simulations, systems architecture, experience, and technical skills.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-        },
-      },
-    };
+    document.documentElement.classList.add("js");
+    setTimeout(function () {
+      var d = document.documentElement;
+      if (!d.classList.contains("fx-ready")) d.classList.remove("js");
+    }, 4000);
   </script>
-
-  <!-- Coupled Frutiger Aero × Precision CAD Stylesheet -->
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body class="font-sans antialiased selection:bg-sky-300 selection:text-slate-950">
+<body>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
-  <!-- Top Scroll Progress Gauge -->
-  <div class="fixed top-0 left-0 right-0 h-1.5 bg-white/40 dark:bg-slate-900/60 z-50 no-print">
-    <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400"></div>
-  </div>
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="wrap">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Eng · Portfolio</span>
+      </a>
+      <ul class="nav-list">
+        <li><a class="active" href="#top">Overview</a></li>
+        <li><a href="#work">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#lab">Lab</a></li>
+      </ul>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Toggle high-contrast accent mode">
+        <span class="tt-dot" aria-hidden="true"></span>
+        <span class="tt-label">Solar Mode</span>
+      </button>
+    </div>
+  </nav>
 
-  <!-- Left-Margin CAD Vernier Scale & Live Datum Needle -->
-  <aside id="cad-vernier-rail" aria-hidden="true" class="no-print">
-    <div class="tick major"></div>
-    <div class="tick"></div>
-    <div class="tick"></div>
-    <div class="tick major"></div>
-    <div class="tick"></div>
-    <div class="tick"></div>
-    <div class="tick major"></div>
-    <div class="tick"></div>
-    <div class="tick"></div>
-    <div class="tick major"></div>
-    <div id="cad-vernier-needle"></div>
-  </aside>
-
-  <!-- Mathematically True Frosted-Glass Spur Gears (Populated by script.js at z-0) -->
-  <div id="aero-gear-layer" aria-hidden="true"></div>
-
-  <!-- Floating Precision CAD Telemetry HUD -->
-  <div id="aero-telemetry-hud" class="fixed bottom-5 right-5 z-40 rounded-full px-4 py-2 flex items-center gap-3 text-xs font-mono text-slate-800 dark:text-sky-100 no-print">
-    <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-    <span id="hud-section-label" class="font-bold text-sky-800 dark:text-sky-300">01 // ABOUT ME</span>
-    <span class="opacity-30">|</span>
-    <span id="hud-cad-coords" class="hidden sm:inline text-slate-600 dark:text-slate-300">X:0 Y:0mm</span>
-    <span class="hidden sm:inline opacity-30">|</span>
-    <span>POS: <strong id="hud-scroll-pct" class="text-sky-700 dark:text-emerald-300">0%</strong></span>
-    <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="ml-1 px-2.5 py-0.5 rounded-full bg-sky-500/15 hover:bg-sky-500/30 text-sky-900 dark:text-sky-200 font-bold transition">
-      ↑ TOP
-    </button>
-  </div>
-
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-30 pt-3 px-4 sm:px-6 lg:px-8 no-print">
-    <nav class="max-w-6xl mx-auto aero-glass rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 via-cyan-500 to-emerald-500 flex items-center justify-center text-white font-display font-extrabold text-sm shadow-md border border-white/80">
-          DO
+  <header class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow fade-up" style="--d:.15s">Systems · Simulation · Applied Engineering</span>
+        <h1 class="mega">
+          <span class="h1-top" data-split>Built to</span>
+          <span class="h1-script">Perform</span>
+        </h1>
+        <p class="subtitle fade-up" style="--d:.75s">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Interactive engineering portfolio · Real-time simulation, hardware-software integration, and clean execution</span>
+        </p>
+        <p class="lead fade-up" style="--d:.9s">
+          I engineer practical systems from first principles—combining quantitative modeling, physical prototyping, and responsive software into tools that hold up under real constraints.
+        </p>
+        <div class="cta-row fade-up" style="--d:1.05s">
+          <a class="btn primary magnetic" href="#projects">
+            Explore Projects
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn ghost magnetic" href="#work">View Experience</a>
         </div>
-        <div>
-          <span class="font-display font-bold text-slate-900 dark:text-white text-sm sm:text-base block leading-tight">Declan J. O'Donnell</span>
-          <span class="font-mono text-[11px] font-semibold text-sky-800 dark:text-sky-300">UBC Okanagan • BASc Engineering</span>
+
+        <div class="grid g3 hero-stats">
+          <div class="card stat">
+            <div class="num" data-count="12">12</div>
+            <div class="lbl">Core technical &amp; analytical modules</div>
+          </div>
+          <div class="card stat accent-card">
+            <div class="num" data-count="60">60</div>
+            <div class="lbl">FPS interactive simulation &amp; motion loop</div>
+          </div>
+          <div class="card stat">
+            <div class="num" data-count="100" data-suffix="%">100%</div>
+            <div class="lbl">Zero-dependency vanilla HTML, CSS &amp; JS</div>
+          </div>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-1.5" role="tablist">
-        <button type="button" data-tab="about" class="nav-pill active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-slate-800/70 transition">About Me</button>
-        <button type="button" data-tab="design-project" class="nav-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-slate-800/70 transition">APSC 169 Project</button>
-        <button type="button" data-tab="reflection" class="nav-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-slate-800/70 transition">Reflection</button>
-        <button type="button" data-tab="experience" class="nav-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-slate-800/70 transition">Experience &amp; CAD</button>
-        <button type="button" data-tab="skills" class="nav-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-slate-800/70 transition">Skills &amp; Certs</button>
-        <button type="button" data-tab="contact" class="nav-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-slate-800/70 transition">Contact</button>
+      <div class="hero-visual fade-up" style="--d:.5s">
+        <div class="orbit-badge" aria-hidden="true">
+          <span>SYS·V2</span>
+        </div>
+        <div class="tilt-frame" id="tiltFrame">
+          <div class="tilt-card">
+            <div class="telemetry-header">
+              <span class="mono-tag">LIVE KINEMATICS &amp; ENERGY</span>
+              <span class="status-pill"><i aria-hidden="true"></i> NOMINAL</span>
+            </div>
+            <canvas id="heroScope" class="scope-canvas" width="440" height="320" aria-label="Real-time harmonic and energy waveform monitor"></canvas>
+            <div class="scope-readouts">
+              <div><span class="rk">PHASE</span><b id="roPhase">0.00 rad</b></div>
+              <div><span class="rk">EFFICIENCY</span><b id="roEff">94.2%</b></div>
+              <div><span class="rk">LATENCY</span><b id="roLat">&lt; 1.2 ms</b></div>
+            </div>
+          </div>
+          <div class="tilt-glare" aria-hidden="true"></div>
+        </div>
       </div>
-
-      <div class="flex items-center gap-2">
-        <!-- Midnight CAD / Daylight Aero Toggle -->
-        <button type="button" id="theme-toggle-btn" class="px-3 py-1.5 rounded-full bg-white/90 dark:bg-slate-800/90 border border-sky-300 dark:border-sky-500/50 text-xs font-mono font-semibold text-slate-900 dark:text-sky-200 shadow-sm hover:scale-105 transition flex items-center gap-1.5">
-          <span id="theme-toggle-icon">🌙</span>
-          <span id="theme-toggle-label">Midnight CAD</span>
-        </button>
-
-        <button type="button" onclick="window.print()" class="aero-btn px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5">
-          <span>Resume PDF</span>
-        </button>
-      </div>
-    </nav>
+    </div>
   </header>
 
-  <!-- Main Content Container -->
-  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 space-y-8">
-
-    <!-- ===================================================================
-         TAB 1: ABOUT ME
-         =================================================================== -->
-    <section id="panel-about" class="tab-panel active space-y-6">
-      <div class="aero-glass rounded-3xl p-6 sm:p-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-8 space-y-5">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 dark:bg-slate-800/90 border border-sky-300 dark:border-sky-500/40 text-xs font-mono font-semibold text-sky-900 dark:text-sky-300 shadow-sm">
-              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              Bachelor of Applied Science • UBC Okanagan (Sept. 2026 – Present)
-            </div>
-
-            <h1 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-slate-900 dark:text-white">
-              Declan Joseph O'Donnell
-            </h1>
-            <p class="text-base sm:text-lg font-bold text-sky-800 dark:text-sky-300">
-              First-Year Engineering Student • CAD/CAM Manufacturing &amp; Sustainable Design
-            </p>
-
-            <div class="space-y-3.5 text-sm sm:text-base text-slate-800 dark:text-slate-200 leading-relaxed">
-              <p>
-                I am a first-year Bachelor of Applied Science (Engineering) student at the
-                <strong class="text-slate-950 dark:text-white">University of British Columbia — Okanagan Campus</strong> in Kelowna, BC.
-                My path into engineering grew out of a lifelong fascination with physics, hands-on fabrication, and understanding how mechanical systems work from the shop floor up.
-              </p>
-              <p>
-                Prior to UBC Okanagan, I earned my Ontario Secondary School Diploma with a
-                <strong class="text-slate-950 dark:text-white">Specialist High Skills Major (SHSM) in Manufacturing</strong> at Port Credit Secondary School and completed a co-op placement at
-                <strong class="text-slate-950 dark:text-white">Westway Machinery Ltd.</strong> There, I built practical skills in Onshape 3D CAD, Mastercam CNC toolpath programming, and manual milling and lathe operations—culminating in machining an aluminum roller coaster wheel assembly.
-              </p>
-              <p>
-                Alongside engineering, I bring over three years of operational and instructional leadership with the
-                <strong class="text-slate-950 dark:text-white">City of Mississauga</strong> as an Aquatics Instructor, Lifeguard, and Deck Coordinator—experience that shapes how I collaborate in engineering teams with clear communication, structured planning, and calm problem-solving under pressure.
-              </p>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-4 pt-1 text-xs sm:text-sm font-mono font-medium text-slate-800 dark:text-slate-300">
-              <span>📍 Kelowna, British Columbia</span>
-              <span>📞 647-676-0870</span>
-              <span>✉️ decodonnell2007@outlook.com</span>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-3 pt-2 no-print">
-              <button type="button" data-tab="design-project" class="aero-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold">
-                Explore APSC 169 Design Project →
-              </button>
-              <button type="button" data-tab="reflection" class="aero-btn-mint px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold">
-                Personal Reflection
-              </button>
-              <button type="button" id="copy-email-btn" class="px-4 py-2.5 rounded-full bg-white/95 dark:bg-slate-800/95 hover:bg-white border border-sky-300 dark:border-sky-500/40 text-sky-950 dark:text-sky-200 text-xs sm:text-sm font-semibold shadow-sm transition">
-                Copy Email
-              </button>
-            </div>
-          </div>
-
-          <!-- Clean Headshot Card (Strictly gear-free) -->
-          <div class="lg:col-span-4 flex justify-center">
-            <div id="headshot-frame" class="w-full max-w-[290px] rounded-3xl p-4 aero-subcard flex flex-col items-center text-center space-y-3">
-              <div id="headshot-preview" class="w-full aspect-square rounded-2xl bg-gradient-to-br from-sky-400 via-cyan-300 to-emerald-300 dark:from-sky-900 dark:via-cyan-900 dark:to-emerald-900 border border-white/80 flex flex-col items-center justify-center overflow-hidden relative shadow-inner">
-                <svg class="w-20 h-20 text-white drop-shadow" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
-                </svg>
-                <span class="mt-2 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-900/85 text-sky-950 dark:text-sky-200 font-mono text-[11px] font-semibold">
-                  Portrait Placeholder
-                </span>
-              </div>
-              <div>
-                <p class="font-display font-bold text-slate-900 dark:text-white text-base">Declan O'Donnell</p>
-                <p class="font-mono text-xs font-semibold text-sky-800 dark:text-sky-300">UBC Okanagan Engineering</p>
-              </div>
-              <label class="aero-btn px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer no-print">
-                Add Photo
-                <input type="file" id="headshot-input" accept="image/*" class="hidden" />
-              </label>
-            </div>
-          </div>
-        </div>
+  <!-- Interactive Portfolio View Switcher (Experience / Projects / Skills) -->
+  <section class="deck-section" id="workspace">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Interactive Resume &amp; Portfolio</span>
+        <h2>Experience, Projects &amp; Skills</h2>
+        <p class="lead">Switch views or filter entries dynamically. Every card responds to pointer light, expands for deeper technical notes, and stays accessible without scripts.</p>
       </div>
 
-      <!-- KPI Highlight Strip with Animated Counters -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="aero-glass rounded-2xl p-5">
-          <p class="font-mono text-xs font-bold text-sky-800 dark:text-sky-300 uppercase">Cooling Capacity</p>
-          <p class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1" data-count-target="22200" data-count-suffix=" BTU/h">22,200 BTU/h</p>
-          <p class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-1">APSC 169 Solution 4 Target</p>
-        </div>
-        <div class="aero-glass rounded-2xl p-5">
-          <p class="font-mono text-xs font-bold text-emerald-800 dark:text-emerald-300 uppercase">WDM Score</p>
-          <p class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1" data-count-target="83.7" data-count-suffix=" / 100">83.7 / 100</p>
-          <p class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-1">Top-Ranked Across Sensitivity</p>
-        </div>
-        <div class="aero-glass rounded-2xl p-5">
-          <p class="font-mono text-xs font-bold text-sky-800 dark:text-sky-300 uppercase">Aquatics Leadership</p>
-          <p class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1" data-count-target="3" data-count-suffix="+ Yrs">3+ Yrs</p>
-          <p class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-1">City of Mississauga Operations</p>
-        </div>
-        <div class="aero-glass rounded-2xl p-5">
-          <p class="font-mono text-xs font-bold text-emerald-800 dark:text-emerald-300 uppercase">Safety &amp; LSS Certs</p>
-          <p class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1" data-count-target="8" data-count-suffix=" Active">8 Active</p>
-          <p class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-1">LOTO, Confined Space &amp; LSS</p>
-        </div>
+      <div class="view-tabs" role="tablist" aria-label="Portfolio sections">
+        <button type="button" class="vtab active" role="tab" aria-selected="true" data-view="all">Everything <span class="vcount">9</span></button>
+        <button type="button" class="vtab" role="tab" aria-selected="false" data-view="experience">Work Experience <span class="vcount">3</span></button>
+        <button type="button" class="vtab" role="tab" aria-selected="false" data-view="projects">Projects <span class="vcount">3</span></button>
+        <button type="button" class="vtab" role="tab" aria-selected="false" data-view="skills">Skills Matrix <span class="vcount">3</span></button>
       </div>
 
-      <!-- Personal Interests & Motivations -->
-      <div class="aero-glass rounded-3xl p-6 sm:p-8">
-        <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-3">Personal Interests &amp; Engineering Motivation</h2>
-        <p class="text-sm sm:text-base text-slate-800 dark:text-slate-200 leading-relaxed mb-4">
-          Outside of lectures and labs, I enjoy <strong class="text-slate-950 dark:text-white">photography, hiking, travel, visual &amp; film art, and music</strong>. Exploring photography and visual storytelling reinforces how I document engineering prototypes—focusing on clarity, honest visual evidence, and clean structural diagramming.
-        </p>
-        <div class="flex flex-wrap gap-2">
-          <span class="px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-950 dark:text-sky-200 text-xs font-semibold">📷 Photography</span>
-          <span class="px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-950 dark:text-emerald-200 text-xs font-semibold">🥾 Okanagan Hiking</span>
-          <span class="px-3.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-950 dark:text-cyan-200 text-xs font-semibold">🎬 Visual &amp; Film Art</span>
-          <span class="px-3.5 py-1 rounded-full bg-teal-500/15 border border-teal-400/40 text-teal-950 dark:text-teal-200 text-xs font-semibold">🎵 Music</span>
-          <span class="px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-950 dark:text-sky-200 text-xs font-semibold">✈️ Travel</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         TAB 2: APSC 169 DESIGN PROJECT (Single-Page Comprehensive Entry)
-         =================================================================== -->
-    <section id="panel-design-project" class="tab-panel space-y-6">
-      <div class="aero-glass rounded-3xl p-6 sm:p-8 space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sky-300/60 dark:border-sky-500/30 pb-4">
-          <div>
-            <span class="font-mono text-xs font-bold text-sky-800 dark:text-sky-300 uppercase">UBC Okanagan • APSC 169 Team L2E-4</span>
-            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">
-              Solar-Assisted Window-Mounted Air Conditioning Unit
-            </h2>
-            <p class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mt-1">
-              Team #4: Declan O'Donnell, Ben Lockwood, Osagie Aihobaku, Jack Lindstrand, Max Bosch
-            </p>
+      <div class="dossier-grid" id="dossierGrid">
+        <!-- Work Experience -->
+        <article class="dcard spot" id="work" data-category="experience">
+          <div class="dcard-top">
+            <span class="chip">Experience · 01</span>
+            <span class="dcard-meta">Field &amp; Operations</span>
           </div>
-          <span class="px-3.5 py-1.5 rounded-full bg-emerald-500/20 text-emerald-950 dark:text-emerald-200 font-mono text-xs font-bold border border-emerald-400/50">
-            Sustainable Cooling • Europe 2026–2027
-          </span>
-        </div>
-
-        <!-- Embedded Project Summary Video -->
-        <div class="space-y-2">
-          <div class="aspect-video w-full rounded-2xl overflow-hidden border-2 border-white dark:border-sky-400/40 shadow-xl bg-slate-950">
-            <iframe
-              class="w-full h-full"
-              src="https://www.youtube.com/embed/QNwazUX_4TI"
-              title="APSC 169 Design Lab Project Summary Video"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen>
-            </iframe>
-          </div>
-          <p class="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 text-center">
-            Figure 0 — APSC 169 Design Lab Project Summary Video (Team L2E-4).
-          </p>
-        </div>
-
-        <!-- Dual Perspectives -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div class="aero-subcard rounded-2xl p-5 space-y-2">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-900 dark:text-sky-200 font-mono text-[11px] font-bold">
-              For Homeowners &amp; Communities (Non-Engineering)
-            </span>
-            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Why It Matters</h3>
-            <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
-              During Europe's severe 2026 summer heatwaves, historic homes built with thick, heat-trapping walls and no central ductwork overheated rapidly—putting older residents at serious risk. Our window-mounted unit installs in under a day without invasive renovations, uses a rooftop solar panel to cut daytime electricity bills, and switches seamlessly to grid power when skies turn cloudy.
-            </p>
-          </div>
-
-          <div class="aero-subcard rounded-2xl p-5 space-y-2">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 font-mono text-[11px] font-bold">
-              Technical Architecture (Engineering Perspective)
-            </span>
-            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">How We Engineered &amp; Validated It</h3>
-            <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
-              From 20 C-Sketch and brainstormed concepts, we screened 6 shortlisted candidates using a Weighted Decision Matrix (WDM) and dual sensitivity analyses. Solution 4 achieved <strong class="text-slate-950 dark:text-white">83.7/100</strong> (22,200 BTU/h cooling, 6.6 kWh/day, ~700 EUR install) and progressed through 3 iterative prototypes: 2D orthographic drawings, a 1:7.87 CAD assembly, and a 20 W FlexSolar physical airflow bench rig.
-            </p>
-          </div>
-        </div>
-
-        <!-- Interactive WDM & Sensitivity Explorer -->
-        <div class="aero-subcard rounded-2xl p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Weighted Decision Matrix &amp; Sensitivity Verification</h3>
-              <p class="text-xs font-medium text-slate-700 dark:text-slate-300">Switch weighting scenarios to inspect Solution 4's lead over Solution 2 (Wall-Mounted) and Solution 5 (Portable Ice AC).</p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 no-print">
-              <button type="button" class="wdm-btn aero-btn px-3 py-1 rounded-full text-xs font-semibold" data-s4="83.7" data-s2="60.3" data-s5="49.3" data-note="Baseline Weights: Cooling 30%, Cost 20%, Maintenance 20%, Env 20%, Space 10%">Baseline WDM</button>
-              <button type="button" class="wdm-btn px-3 py-1 rounded-full bg-white dark:bg-slate-800 border border-sky-300 dark:border-sky-500/40 text-xs font-semibold text-slate-800 dark:text-slate-200" data-s4="86.1" data-s2="73.3" data-s5="53.7" data-note="Sensitivity 1: Impeding on Space boosted to 30% (+20%)">Space +20%</button>
-              <button type="button" class="wdm-btn px-3 py-1 rounded-full bg-white dark:bg-slate-800 border border-sky-300 dark:border-sky-500/40 text-xs font-semibold text-slate-800 dark:text-slate-200" data-s4="80.4" data-s2="46.0" data-s5="62.0" data-note="Sensitivity 2: Cost to Install boosted to 50% (+30%)">Install Cost 50%</button>
-            </div>
-          </div>
-
-          <div class="space-y-3 text-xs font-mono">
-            <div>
-              <div class="flex justify-between mb-1">
-                <span class="font-bold text-sky-900 dark:text-sky-200">Solution 4: Solar Window-Mounted AC (Winner)</span>
-                <span id="wdm-s4-label" class="font-bold text-sky-800 dark:text-emerald-300">83.7 / 100</span>
-              </div>
-              <div class="w-full h-3.5 rounded-full bg-sky-200/70 dark:bg-slate-800 overflow-hidden">
-                <div id="wdm-s4-bar" class="aero-bar-fill h-full rounded-full bg-gradient-to-r from-sky-500 to-emerald-400" style="width: 83.7%"></div>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between mb-1">
-                <span class="text-slate-800 dark:text-slate-300">Solution 2: Interior Wall-Mounted AC</span>
-                <span id="wdm-s2-label" class="text-slate-800 dark:text-slate-300">60.3 / 100</span>
-              </div>
-              <div class="w-full h-3 rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
-                <div id="wdm-s2-bar" class="aero-bar-fill h-full rounded-full bg-sky-400" style="width: 60.3%"></div>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between mb-1">
-                <span class="text-slate-800 dark:text-slate-300">Solution 5: Portable AC + Ice Maker</span>
-                <span id="wdm-s5-label" class="text-slate-800 dark:text-slate-300">49.3 / 100</span>
-              </div>
-              <div class="w-full h-3 rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
-                <div id="wdm-s5-bar" class="aero-bar-fill h-full rounded-full bg-teal-400" style="width: 49.3%"></div>
-              </div>
-            </div>
-            <p id="wdm-scenario-note" class="text-[11px] font-semibold text-slate-700 dark:text-slate-300 pt-1">
-              Baseline Weights: Cooling 30%, Cost 20%, Maintenance 20%, Env 20%, Space 10%
-            </p>
-          </div>
-        </div>
-
-        <!-- Three Iterative Prototypes Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <!-- Prototype 1 with Interactive CAD Layer Controls -->
-          <article class="aero-subcard rounded-2xl p-5 flex flex-col justify-between space-y-4">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-[11px] font-bold text-sky-800 dark:text-sky-300">ITERATION 01 • CAD ORTHOGRAPHIC</span>
-                <div class="flex gap-1 no-print">
-                  <button type="button" data-cad-layer="both" class="aero-btn px-2 py-0.5 rounded text-[10px] font-mono font-bold">ALL</button>
-                  <button type="button" data-cad-layer="dims" class="px-2 py-0.5 rounded bg-sky-500/15 text-[10px] font-mono font-bold text-sky-900 dark:text-sky-200">DIMS</button>
-                  <button type="button" data-cad-layer="flow" class="px-2 py-0.5 rounded bg-emerald-500/15 text-[10px] font-mono font-bold text-emerald-900 dark:text-emerald-200">FLOW</button>
-                </div>
-              </div>
-              <h4 class="font-display font-bold text-base text-slate-900 dark:text-white">6-Sided Dimensioned Sketches</h4>
-              <p class="text-xs text-slate-800 dark:text-slate-200 leading-relaxed">
-                Verified window-fit geometry (31.5" W × 23.6" D base, 15.0" front height, 28.6" rear height) and a 30° sloped PV roof (869.4 in² ≈ 0.56 m²) yielding ~112 W peak solar output at 20% panel efficiency under 1000 W/m² STC.
-              </p>
-            </div>
-            <svg viewBox="0 0 260 155" class="w-full rounded-xl bg-sky-100/90 dark:bg-slate-900/90 border border-sky-300/70 dark:border-sky-500/40 p-2">
-              <polygon points="45,115 185,115 185,42 45,78" fill="rgba(56,189,248,0.28)" stroke="#0284c7" stroke-width="2" />
-              <line x1="45" y1="78" x2="185" y2="42" stroke="#10b981" stroke-width="3.5" />
-              <g id="cad-layer-dims" class="transition-opacity duration-300">
-                <text x="72" y="38" font-size="9.5" font-weight="bold" font-family="JetBrains Mono" fill="#047857">30° PV Roof (~112W)</text>
-                <text x="72" y="135" font-size="9.5" font-weight="bold" font-family="JetBrains Mono" fill="#0369a1">31.5" W × 23.6" D</text>
-                <line x1="198" y1="42" x2="198" y2="115" stroke="#0284c7" stroke-dasharray="3 2" />
-                <text x="203" y="82" font-size="9" font-weight="bold" font-family="JetBrains Mono" fill="#0369a1">28.6"</text>
-              </g>
-              <g id="cad-layer-flow" class="transition-opacity duration-300">
-                <path d="M 18 96 L 42 96" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="4 2" />
-                <polygon points="42,96 36,93 36,99" fill="#0ea5e9" />
-                <path d="M 188 78 L 235 78" stroke="#10b981" stroke-width="2" stroke-dasharray="4 2" />
-                <polygon points="235,78 229,75 229,81" fill="#10b981" />
-              </g>
-            </svg>
-          </article>
-
-          <!-- Prototype 2 -->
-          <article class="aero-subcard rounded-2xl p-5 flex flex-col justify-between space-y-4">
-            <div class="space-y-2">
-              <span class="font-mono text-[11px] font-bold text-cyan-800 dark:text-cyan-300">ITERATION 02 • 1:7.87 3D CAD MODEL</span>
-              <h4 class="font-display font-bold text-base text-slate-900 dark:text-white">Housing Mass &amp; Material Trade-Off</h4>
-              <p class="text-xs text-slate-800 dark:text-slate-200 leading-relaxed">
-                Scaled CAD housing volume (2.03 in³ model → 0.57 ft³ full scale) evaluated structural load on wall-mounted 30° brackets: Plastic (~$30 CAD, 34.2 lb), Aluminum (~$130 CAD, 96.9 lb), vs. Stainless Steel (~$185 CAD, 267.9 lb—rejected). Selected composite plastic outer shell with thin aluminum inner frame.
-              </p>
-            </div>
-            <div class="rounded-xl bg-cyan-500/10 border border-cyan-400/40 p-3 space-y-2 text-[11px] font-mono">
-              <div class="flex justify-between"><span class="text-slate-800 dark:text-slate-200">Plastic Shell</span><span class="text-emerald-800 dark:text-emerald-300 font-bold">$30 CAD • 34.2 lb</span></div>
-              <div class="flex justify-between"><span class="text-slate-800 dark:text-slate-200">Aluminum Frame</span><span class="text-sky-800 dark:text-sky-300 font-bold">$130 CAD • 96.9 lb</span></div>
-              <div class="flex justify-between text-rose-700 dark:text-rose-300 font-semibold"><span>Stainless Steel</span><span>$185 CAD • 267.9 lb (Drop)</span></div>
-            </div>
-          </article>
-
-          <!-- Prototype 3 -->
-          <article class="aero-subcard rounded-2xl p-5 flex flex-col justify-between space-y-4">
-            <div class="space-y-2">
-              <span class="font-mono text-[11px] font-bold text-emerald-800 dark:text-emerald-300">ITERATION 03 • PHYSICAL BENCH MODEL</span>
-              <h4 class="font-display font-bold text-base text-slate-900 dark:text-white">20W FlexSolar &amp; Dual 40mm Fan Test</h4>
-              <p class="text-xs text-slate-800 dark:text-slate-200 leading-relaxed">
-                Built a 43 × 30 cm physical enclosure ($150 CAD) pairing a 20 W FlexSolar 5 V USB panel with two 40 mm upHere U40 fans. Passed 3/3 60-second outdoor solar power trials, verified intake/exhaust airflow direction via tissue deflection, and held roof load for 4 hours with removable maintenance access.
-              </p>
-            </div>
-            <div class="rounded-xl bg-emerald-500/10 border border-emerald-400/40 p-3 space-y-1.5 text-[11px] font-mono font-semibold text-emerald-950 dark:text-emerald-200">
-              <div>✓ 3/3 Solar Fan Trials (60s Outdoor)</div>
-              <div>✓ 3 Intake Grilles + 1 Exhaust Verified</div>
-              <div>✓ 4-Hr Structural Roof Load Passed</div>
-            </div>
-          </article>
-        </div>
-
-        <!-- Risk Matrix & Individual Contributions -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div class="aero-subcard rounded-2xl p-5 space-y-2">
-            <h4 class="font-display font-bold text-base text-slate-900 dark:text-white">Key Risk Assessment Findings (5×5 Matrix)</h4>
-            <ul class="text-xs text-slate-800 dark:text-slate-200 space-y-1.5 list-disc pl-4">
-              <li><strong class="text-rose-700 dark:text-rose-300">R1 (Score 16 — High):</strong> Insufficient solar generation during peak summer demand; mitigated via automatic grid-backup switching.</li>
-              <li><strong class="text-amber-800 dark:text-amber-300">R3, R5, R6 (Score 12 — Medium):</strong> Installation cost, cooling capacity, and cloudy-day solar drop; addressed through hybrid plastic/aluminum housing and grid tie-in.</li>
-              <li><strong class="text-amber-800 dark:text-amber-300">R4 (Score 10, Severity 5):</strong> Exterior mounting failure over walkways; mitigated via dual 30° wall-anchored brackets and certified installer specifications.</li>
-            </ul>
-          </div>
-
-          <div class="aero-subcard rounded-2xl p-5 space-y-2">
-            <h4 class="font-display font-bold text-base text-slate-900 dark:text-white">My Specific Contributions (Declan O'Donnell)</h4>
-            <ul class="text-xs text-slate-800 dark:text-slate-200 space-y-1.5 list-disc pl-4">
-              <li><strong>Deliverable Lead (Report 2) &amp; External Comms Lead (Report 4):</strong> Coordinated schedules, stakeholder communications, and TA submissions.</li>
-              <li><strong>Stakeholder Salience &amp; Problem Framing:</strong> Authored problem identification, stakeholder classification tables, and WDM score calculations.</li>
-              <li><strong>Prototyping &amp; Risk Analysis:</strong> Produced 6-sided dimensioned sketches (Prototype 1), constructed the 5×5 Risk Assessment &amp; Riskiest Assumptions tables, and led the Implementation &amp; Simplified Life Cycle Analysis (Report 5).</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         TAB 3: PERSONAL REFLECTION
-         =================================================================== -->
-    <section id="panel-reflection" class="tab-panel space-y-6">
-      <div class="aero-glass rounded-3xl p-6 sm:p-8 space-y-6">
-        <div class="border-b border-sky-300/60 dark:border-sky-500/30 pb-4">
-          <span class="font-mono text-xs font-bold text-emerald-800 dark:text-emerald-300 uppercase">APSC 169 • Individual Learning Reflection</span>
-          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">
-            Engineering Design Reflection
-          </h2>
-          <p class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mt-1">
-            Structured across What?, So What?, Now What?, and Information Gaps—with video reflection support.
-          </p>
-        </div>
-
-        <!-- Video Reflection Embedder -->
-        <div class="aero-subcard rounded-2xl p-5 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Video Reflection Submission</h3>
-            <span class="font-mono text-[11px] font-semibold text-sky-800 dark:text-sky-300">Supports YouTube, Vimeo, or Local Video Preview</span>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-2 no-print">
-            <input
-              type="url"
-              id="reflection-video-url"
-              placeholder="Paste YouTube or Vimeo reflection URL (e.g. https://youtu.be/...)"
-              class="flex-1 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-sky-300 dark:border-sky-500/40 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-400"
-            />
-            <button type="button" id="load-reflection-video" class="aero-btn px-4 py-2 rounded-xl text-xs font-semibold">
-              Embed Video URL
-            </button>
-            <label class="aero-btn-mint px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer text-center">
-              Preview Local File
-              <input type="file" id="reflection-file-input" accept="video/*" class="hidden" />
-            </label>
-          </div>
-          <div id="reflection-video-container" class="aspect-video w-full rounded-2xl bg-gradient-to-br from-sky-200/80 to-emerald-200/80 dark:from-sky-950/80 dark:to-emerald-950/80 border border-white/80 dark:border-sky-500/30 flex flex-col items-center justify-center text-center p-6">
-            <p class="font-display font-bold text-slate-900 dark:text-white text-sm">Ready for Reflection Video Link or Local Upload</p>
-            <p class="text-xs text-slate-700 dark:text-slate-300 mt-1 max-w-md">
-              Paste your unlisted YouTube/Vimeo link above to embed it directly on this page for TA grading, or preview a local MP4/MOV file.
-            </p>
-          </div>
-        </div>
-
-        <!-- 4 Reflection Pillars -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div class="aero-subcard rounded-2xl p-5 space-y-2">
-            <span class="font-mono text-xs font-bold text-sky-800 dark:text-sky-300">3.1 WHAT? • WHAT I LEARNED</span>
-            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Engineering Decisions Require Quantified Trade-Offs</h3>
-            <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
-              Before APSC 169, I approached design primarily through fabrication feasibility—how parts fit and get machined. Through our solar AC project, I learned how early stakeholder analysis, weighted decision matrices, and sensitivity testing prevent teams from over-committing to visually appealing ideas (like an ice-maker AC) that fail real thermodynamic cooling thresholds (12,000 vs. 22,200 BTU/h). I also discovered that low-fidelity prototypes exist specifically to test a "riskiest assumption" cheaply before spending time in CAD or shop fabrication.
-            </p>
-          </div>
-
-          <div class="aero-subcard rounded-2xl p-5 space-y-2">
-            <span class="font-mono text-xs font-bold text-emerald-800 dark:text-emerald-300">3.2 SO WHAT? • WHY IT MATTERS</span>
-            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Connecting Theory to Human &amp; Grid Constraints</h3>
-            <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
-              As an engineering student, this matters because technical performance in isolation is never enough: a cooling unit suspended over a European sidewalk must simultaneously satisfy structural safety margins, municipal aesthetics, low-income accessibility, and electrical grid stability. Connecting thermodynamic power estimates (~112 W solar input vs. compressor draw) to real stakeholder needs taught me how sustainable engineering balances environmental impact with economic and social viability.
-            </p>
-          </div>
-
-          <div class="aero-subcard rounded-2xl p-5 space-y-2">
-            <span class="font-mono text-xs font-bold text-cyan-800 dark:text-cyan-300">3.3 NOW WHAT? • FUTURE PRACTICE</span>
-            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Actionable Habits for Future Design Courses &amp; Co-ops</h3>
-            <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
-              In future engineering projects and co-op placements, I will define measurable pass/fail testing metrics <em>before</em> building any physical prototype—such as logging solar irradiance (W/m²) and anemometer airspeed rather than relying solely on qualitative tissue-deflection checks. I will also integrate CAD mass and center-of-gravity checks earlier when designing cantilevered or wall-mounted hardware.
-            </p>
-          </div>
-
-          <div class="aero-subcard rounded-2xl p-5 space-y-2">
-            <span class="font-mono text-xs font-bold text-teal-800 dark:text-teal-300">3.4 INFORMATION GAPS &amp; STRATEGY</span>
-            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Photovoltaic Sizing &amp; HVAC Electrical Integration</h3>
-            <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
-              A major knowledge gap I encountered was estimating realistic photovoltaic energy yield versus compressor startup and steady-state wattage under European climate conditions. To close this gap, I consulted peer-reviewed bifacial PV tilt research (Ferry et al., <em>Solar Energy</em>, 2025), EU Energy Label standards, and PICKHVAC load data. Going forward, I plan to deepen my skills using NREL's PVWatts calculator, ASHRAE residential cooling load guidelines, and hands-on microcontroller power-monitoring circuits.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         TAB 4: EXPERIENCE & CAD
-         =================================================================== -->
-    <section id="panel-experience" class="tab-panel space-y-6">
-      <div class="aero-glass rounded-3xl p-6 sm:p-8 space-y-6">
-        <div class="border-b border-sky-300/60 dark:border-sky-500/30 pb-4">
-          <span class="font-mono text-xs font-bold text-sky-800 dark:text-sky-300 uppercase">Work History &amp; Shop Fabrication</span>
-          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">
-            Experience &amp; Engineering Projects
-          </h2>
-        </div>
-
-        <div class="space-y-4">
-          <div class="aero-subcard rounded-2xl p-5 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Aquatics Instructor / Lifeguard / Deck Coordinator</h3>
-              <span class="font-mono text-xs px-3 py-1 rounded-full bg-sky-500/15 text-sky-900 dark:text-sky-200 font-bold">Sept. 2023 – Present</span>
-            </div>
-            <p class="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">City of Mississauga • Mississauga, Ontario</p>
-            <ul class="text-sm text-slate-800 dark:text-slate-200 space-y-1 list-disc pl-5 pt-1">
-              <li>Instruct swimming lessons and support the development of swimming skills in a safe, structured environment.</li>
-              <li>Monitor pool activities, enforce safety procedures, and respond to emergencies as required.</li>
-              <li>Support deck operations, address customer concerns, and help maintain a safe and organized aquatic facility.</li>
-            </ul>
-          </div>
-
-          <div class="aero-subcard rounded-2xl p-5 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">SHSM Manufacturing Co-op</h3>
-              <span class="font-mono text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 font-bold">Jan. 2024 – June 2024</span>
-            </div>
-            <p class="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">Westway Machinery Ltd. • Mississauga, Ontario</p>
-            <ul class="text-sm text-slate-800 dark:text-slate-200 space-y-1 list-disc pl-5 pt-1">
-              <li>Gained hands-on exposure to manufacturing processes and industrial machinery in a workplace setting.</li>
-              <li>Learned the inner workings of a metal-forming machine dealership, tooling workflows, and industrial equipment operations.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="aero-subcard rounded-2xl p-6 space-y-3 border-2 border-sky-400/50">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-mono text-xs font-bold text-sky-800 dark:text-sky-300 uppercase">Featured Manufacturing Project • June 2025</span>
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
-              <span class="px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-950 dark:text-sky-200 font-bold">Onshape CAD</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-950 dark:text-cyan-200 font-bold">Mastercam CNC</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-950 dark:text-emerald-200 font-bold">Mill &amp; Lathe</span>
-            </div>
-          </div>
-          <h3 class="font-display font-extrabold text-xl text-slate-900 dark:text-white">
-            Roller Coaster Wheel Assembly Manufacturing Project
-          </h3>
-          <ul class="text-sm text-slate-800 dark:text-slate-200 space-y-1.5 list-disc pl-5">
-            <li>Designed and manufactured a functional multi-part roller coaster car wheel assembly.</li>
-            <li>Modelled the full 3D assembly and generated a complete technical drawing package with tolerances using <strong>Onshape CAD</strong>.</li>
-            <li>Created a custom engraving design and programmed CNC toolpaths using <strong>Mastercam</strong> software.</li>
-            <li>Machined the final assembly components from aluminum stock using CNC mills, manual milling machines, and engine lathes.</li>
+          <h3>Hands-On Technical Operations</h3>
+          <p>Executed structured workflows, safety checks, and equipment coordination under tight schedules where reliability and clear communication mattered daily.</p>
+          <ul class="ticks">
+            <li>Maintained strict procedural consistency and rapid fault isolation.</li>
+            <li>Collaborated across teams to keep throughput steady without sacrificing quality.</li>
           </ul>
+          <button type="button" class="detail-btn" data-expand="exp-ops">Inspect details</button>
+          <div class="dcard-drawer" id="exp-ops" hidden>
+            <p><strong>Key takeaway:</strong> Real-world constraints expose edge cases immediately—clear checklists, calm diagnostics, and clean handoffs prevent bottlenecks.</p>
+          </div>
+        </article>
+
+        <article class="dcard spot" data-category="experience">
+          <div class="dcard-top">
+            <span class="chip">Experience · 02</span>
+            <span class="dcard-meta">Team Engineering</span>
+          </div>
+          <h3>Multidisciplinary Design &amp; Prototyping</h3>
+          <p>Partnered with multi-person engineering teams from problem scoping and decision matrices through CAD, calculations, and physical test builds.</p>
+          <ul class="ticks">
+            <li>Translated ambiguous requirements into quantifiable engineering criteria.</li>
+            <li>Built testable prototypes early to validate assumptions before scaling.</li>
+          </ul>
+          <button type="button" class="detail-btn" data-expand="exp-team">Inspect details</button>
+          <div class="dcard-drawer" id="exp-team" hidden>
+            <p><strong>Key takeaway:</strong> Structured trade-off matrices keep team debates objective when multiple designs look plausible on paper.</p>
+          </div>
+        </article>
+
+        <article class="dcard spot" data-category="experience">
+          <div class="dcard-top">
+            <span class="chip">Experience · 03</span>
+            <span class="dcard-meta">Applied Simulation</span>
+          </div>
+          <h3>Simulation &amp; Telemetry Workflows</h3>
+          <p>Developed scripted simulation pipelines and visual monitors to test strategies, inspect state variables, and verify hardware-in-the-loop signals.</p>
+          <ul class="ticks">
+            <li>Automated data parsing, metric calculation, and visual playback.</li>
+            <li>Iterated rapidly on control cues and state-of-charge trade-offs.</li>
+          </ul>
+          <button type="button" class="detail-btn" data-expand="exp-sim">Inspect details</button>
+          <div class="dcard-drawer" id="exp-sim" hidden>
+            <p><strong>Key takeaway:</strong> Visualising state trajectories alongside raw numbers makes subtle energy or stability losses obvious at a glance.</p>
+          </div>
+        </article>
+
+        <!-- Projects -->
+        <article class="dcard spot" id="projects" data-category="projects">
+          <div class="dcard-top">
+            <span class="chip">Project · 01</span>
+            <span class="dcard-meta">Simulation · Strategy</span>
+          </div>
+          <h3>Endurance &amp; Energy Strategy Sim</h3>
+          <p>Multi-lap simulation model evaluating throttle, coasting, braking, and energy reserves across circuit profiles to balance lap pace against battery budget.</p>
+          <ul class="ticks">
+            <li>Tracks cumulative energy draw and recovery across segments.</li>
+            <li>Interactive visual feedback for testing aggressive vs. conservative stints.</li>
+          </ul>
+          <button type="button" class="detail-btn" data-expand="prj-endurance">Inspect details</button>
+          <div class="dcard-drawer" id="prj-endurance" hidden>
+            <p><strong>Architecture:</strong> Decoupled track/strategy ingestion, physics step loop, and visual HUD rendering so parameter sweeps stay fast and repeatable.</p>
+          </div>
+        </article>
+
+        <article class="dcard spot" data-category="projects">
+          <div class="dcard-top">
+            <span class="chip">Project · 02</span>
+            <span class="dcard-meta">Kinematics · CAD</span>
+          </div>
+          <h3>Suspension &amp; Thermal System Models</h3>
+          <p>Geometric and thermal-energy models examining travel paths, angular relationships, and heat-transfer trade-offs with sensitivity checks.</p>
+          <ul class="ticks">
+            <li>Parametric checks across operating envelopes and boundary states.</li>
+            <li>Clear visual comparisons between competing design alternatives.</li>
+          </ul>
+          <button type="button" class="detail-btn" data-expand="prj-kinematics">Inspect details</button>
+          <div class="dcard-drawer" id="prj-kinematics" hidden>
+            <p><strong>Architecture:</strong> Parameterized inputs feed analytical/geometric equations with instant inspection of how assumptions shift outcomes.</p>
+          </div>
+        </article>
+
+        <article class="dcard spot" data-category="projects">
+          <div class="dcard-top">
+            <span class="chip">Project · 03</span>
+            <span class="dcard-meta">Web · Interactive UI</span>
+          </div>
+          <h3>Interactive Engineering Web Dossier</h3>
+          <p>Fast, light-first web architecture using custom CSS variables, scroll-linked motion, and modular JavaScript state controllers with zero framework bloat.</p>
+          <ul class="ticks">
+            <li>Respects <code>prefers-reduced-motion</code> and keyboard navigation.</li>
+            <li>Clean separation of layout, motion tokens, and interactive widgets.</li>
+          </ul>
+          <button type="button" class="detail-btn" data-expand="prj-web">Inspect details</button>
+          <div class="dcard-drawer" id="prj-web" hidden>
+            <p><strong>Architecture:</strong> Single-frame layout/read/write scheduling keeps scroll, pointer tilt, and canvas animations smooth.</p>
+          </div>
+        </article>
+
+        <!-- Skills -->
+        <article class="dcard spot" id="skills" data-category="skills">
+          <div class="dcard-top">
+            <span class="chip">Skills · 01</span>
+            <span class="dcard-meta">Software &amp; Data</span>
+          </div>
+          <h3>Python, Scientific Stack &amp; Web</h3>
+          <p>Numerical analysis, data manipulation, interactive visual loops, and modern semantic HTML, CSS, and JavaScript.</p>
+          <div class="tag-cloud">
+            <span>Python</span><span>NumPy</span><span>pandas</span><span>Matplotlib</span><span>Pygame</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+          </div>
+        </article>
+
+        <article class="dcard spot" data-category="skills">
+          <div class="dcard-top">
+            <span class="chip">Skills · 02</span>
+            <span class="dcard-meta">Mechanical &amp; Thermal</span>
+          </div>
+          <h3>CAD, Statics &amp; Energy Analysis</h3>
+          <p>3D part modeling, free-body equilibrium, energy balances, and structured engineering documentation.</p>
+          <div class="tag-cloud">
+            <span>3D CAD</span><span>Statics</span><span>Thermodynamics</span><span>Decision Matrices</span><span>Technical Writing</span>
+          </div>
+        </article>
+
+        <article class="dcard spot" data-category="skills">
+          <div class="dcard-top">
+            <span class="chip">Skills · 03</span>
+            <span class="dcard-meta">Hardware &amp; Test</span>
+          </div>
+          <h3>Hardware Interfaces &amp; Verification</h3>
+          <p>Serial/bus telemetry concepts, indicator cues, physical mockups, and systematic verification against requirements.</p>
+          <div class="tag-cloud">
+            <span>Telemetry</span><span>I2C / UART / GPIO</span><span>Prototyping</span><span>Risk Analysis</span><span>Git / GitHub</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pinned Horizontal Scroll Skills Showcase -->
+  <section class="skills-pin" aria-label="Pinned capability rail">
+    <div class="pin-track">
+      <div class="pin-sticky">
+        <div class="wrap pin-head">
+          <div>
+            <span class="eyebrow">Scroll Rail</span>
+            <h2>Core Pillars</h2>
+          </div>
+          <div class="pin-meter" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="hscroll">
+          <div class="rail-card spot">
+            <span class="rail-num">01</span>
+            <h3>First-Principles Modeling</h3>
+            <p>Start with governing equations, bounds, and units before tuning parameters or chasing complexity.</p>
+          </div>
+          <div class="rail-card spot">
+            <span class="rail-num">02</span>
+            <h3>Interactive Visualisation</h3>
+            <p>Turn raw arrays and time series into readable curves, spatial views, and instant feedback.</p>
+          </div>
+          <div class="rail-card spot">
+            <span class="rail-num">03</span>
+            <h3>Rapid Prototyping</h3>
+            <p>Build small, testable models early to surface tolerances, bottlenecks, and integration snags.</p>
+          </div>
+          <div class="rail-card spot">
+            <span class="rail-num">04</span>
+            <h3>Clear Communication</h3>
+            <p>Present trade-offs, assumptions, and results concisely for both technical reviewers and teammates.</p>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ===================================================================
-         TAB 5: SKILLS & CERTIFICATIONS
-         =================================================================== -->
-    <section id="panel-skills" class="tab-panel space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="aero-glass rounded-3xl p-6 sm:p-8 space-y-4">
-          <h2 class="font-display font-extrabold text-2xl text-slate-900 dark:text-white">Education</h2>
-          <div class="aero-subcard rounded-2xl p-4 space-y-1">
-            <span class="font-mono text-xs text-sky-800 dark:text-sky-300 font-bold">Sept. 2026 – Present</span>
-            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">University of British Columbia — Okanagan Campus</h3>
-            <p class="text-sm text-slate-800 dark:text-slate-200">Bachelor of Applied Science (Engineering) • Kelowna, BC</p>
-          </div>
-          <div class="aero-subcard rounded-2xl p-4 space-y-1">
-            <span class="font-mono text-xs text-emerald-800 dark:text-emerald-300 font-bold">Sept. 2021 – June 2025</span>
-            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Port Credit Secondary School</h3>
-            <p class="text-sm text-slate-800 dark:text-slate-200">Ontario Secondary School Diploma • Specialist High Skills Major (SHSM) in Manufacturing • Mississauga, ON</p>
+  <!-- Interactive Engineering Lab: System Trade-Off & Efficiency Simulator -->
+  <section class="lab-section" id="lab">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Interactive Sandbox</span>
+        <h2>System Efficiency &amp; Reserve Lab</h2>
+        <p class="lead">Adjust operating load, recovery factor, and reserve target to see real-time system margin, net output, and a live response curve.</p>
+      </div>
+
+      <div class="card lab-grid">
+        <div class="lab-controls">
+          <label class="slider-row">
+            <span>Load Demand</span>
+            <input id="labLoad" type="range" min="20" max="100" step="1" value="68">
+            <output id="labLoadOut">68%</output>
+          </label>
+          <label class="slider-row">
+            <span>Recovery Gain</span>
+            <input id="labRec" type="range" min="5" max="45" step="1" value="24">
+            <output id="labRecOut">24%</output>
+          </label>
+          <label class="slider-row">
+            <span>Reserve Floor</span>
+            <input id="labRes" type="range" min="10" max="40" step="1" value="20">
+            <output id="labResOut">20%</output>
+          </label>
+          <div class="lab-presets">
+            <button type="button" class="preset-btn active" data-preset="balanced">Balanced</button>
+            <button type="button" class="preset-btn" data-preset="sprint">High Output</button>
+            <button type="button" class="preset-btn" data-preset="endurance">Long Stint</button>
           </div>
         </div>
 
-        <div class="aero-glass rounded-3xl p-6 sm:p-8 space-y-4">
-          <h2 class="font-display font-extrabold text-2xl text-slate-900 dark:text-white">Technical &amp; Engineering Skills</h2>
-          <div class="space-y-3 text-sm">
-            <div class="aero-subcard rounded-2xl p-4">
-              <p class="font-mono text-xs font-bold text-sky-800 dark:text-sky-300 uppercase">CAD &amp; Mechanical Modeling</p>
-              <p class="text-slate-900 dark:text-slate-100 font-semibold mt-1">Onshape 3D CAD, SolidWorks (UBC Student Kit), Technical Drafting &amp; Dimensioned Part Packages</p>
+        <div class="lab-readout">
+          <canvas id="labChart" width="520" height="210" aria-label="Interactive system margin curve"></canvas>
+          <div class="lab-metrics">
+            <div class="metric-box">
+              <span class="mk">NET MARGIN</span>
+              <b id="labMargin">+12.0%</b>
             </div>
-            <div class="aero-subcard rounded-2xl p-4">
-              <p class="font-mono text-xs font-bold text-cyan-800 dark:text-cyan-300 uppercase">CAM &amp; Shop Fabrication</p>
-              <p class="text-slate-900 dark:text-slate-100 font-semibold mt-1">Mastercam Toolpath Programming, CNC Machining, Manual Milling Machines, Lathe Operations, Aluminum Fabrication</p>
+            <div class="metric-box">
+              <span class="mk">STINT INDEX</span>
+              <b id="labStint">1.24x</b>
             </div>
-            <div class="aero-subcard rounded-2xl p-4">
-              <p class="font-mono text-xs font-bold text-emerald-800 dark:text-emerald-300 uppercase">Engineering Design &amp; Documentation</p>
-              <p class="text-slate-900 dark:text-slate-100 font-semibold mt-1">Weighted Decision Matrices (WDM), Sensitivity Analysis, Risk Matrices, WBS / Gantt Charts, LaTeX (Overleaf), Lucidchart</p>
+            <div class="metric-box">
+              <span class="mk">STATUS</span>
+              <b id="labStatus" class="status-ok">WITHIN ENVELOPE</b>
             </div>
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="aero-glass rounded-3xl p-6 sm:p-8 space-y-4">
-        <h2 class="font-display font-extrabold text-2xl text-slate-900 dark:text-white">Safety &amp; Lifesaving Society Certifications</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-          <div class="aero-subcard rounded-2xl p-4">
-            <p class="font-bold text-slate-900 dark:text-white">LSS Swim Instructor</p>
-            <p class="font-mono font-semibold text-sky-800 dark:text-sky-300 mt-1">April 2025 (Recertified)</p>
-          </div>
-          <div class="aero-subcard rounded-2xl p-4">
-            <p class="font-bold text-slate-900 dark:text-white">LSS Emergency First Aid Instructor</p>
-            <p class="font-mono font-semibold text-sky-800 dark:text-sky-300 mt-1">April 2025 (Recertified)</p>
-          </div>
-          <div class="aero-subcard rounded-2xl p-4">
-            <p class="font-bold text-slate-900 dark:text-white">LSS Lifesaving Instructor</p>
-            <p class="font-mono font-semibold text-sky-800 dark:text-sky-300 mt-1">April 2025 (Recertified)</p>
-          </div>
-          <div class="aero-subcard rounded-2xl p-4">
-            <p class="font-bold text-slate-900 dark:text-white">LSS National Lifeguard</p>
-            <p class="font-mono font-semibold text-sky-800 dark:text-sky-300 mt-1">February 2025 (Recertified)</p>
-          </div>
-          <div class="aero-subcard rounded-2xl p-4">
-            <p class="font-bold text-slate-900 dark:text-white">Confined Space Entry</p>
-            <p class="font-mono font-semibold text-emerald-800 dark:text-emerald-300 mt-1">April 2025</p>
-          </div>
-          <div class="aero-subcard rounded-2xl p-4">
-            <p class="font-bold text-slate-900 dark:text-white">Lockout / Tagout (LOTO)</p>
-            <p class="font-mono font-semibold text-emerald-800 dark:text-emerald-300 mt-1">December 2024</p>
-          </div>
-          <div class="aero-subcard rounded-2xl p-4">
-            <p class="font-bold text-slate-900 dark:text-white">Standard First Aid &amp; CPR-C</p>
-            <p class="font-mono font-semibold text-sky-800 dark:text-sky-300 mt-1">November 2025 (Recertified)</p>
-          </div>
-          <div class="aero-subcard rounded-2xl p-4">
-            <p class="font-bold text-slate-900 dark:text-white">HIGH FIVE PHCD</p>
-            <p class="font-mono font-semibold text-emerald-800 dark:text-emerald-300 mt-1">March 2023</p>
-          </div>
+  <!-- Fuse Timeline -->
+  <section class="timeline-section">
+    <div class="wrap bg-grid">
+      <div>
+        <span class="eyebrow">Progression</span>
+        <h2>Execution Arc</h2>
+        <p class="soft">Scroll down to watch the progression line ignite across each milestone.</p>
+      </div>
+      <div class="timeline">
+        <div class="fuse" aria-hidden="true">
+          <div class="fuse-fill"></div>
+          <div class="fuse-spark"></div>
+        </div>
+        <div class="tl-item">
+          <span class="when">PHASE 01 · FOUNDATIONS</span>
+          <h3>Core Math, Physics &amp; Coding</h3>
+          <p class="soft">Built fluency in structured scripting, analytical modeling, and breaking complex problems into clean steps.</p>
+        </div>
+        <div class="tl-item">
+          <span class="when">PHASE 02 · PROTOTYPING</span>
+          <h3>CAD, Hardware &amp; Simulation</h3>
+          <p class="soft">Connected virtual models with physical constraints, telemetry loops, and quantitative trade-off testing.</p>
+        </div>
+        <div class="tl-item">
+          <span class="when">PHASE 03 · DEPLOYMENT</span>
+          <h3>Polished Interfaces &amp; Iteration</h3>
+          <p class="soft">Packaged technical work into interactive, high-clarity presentations built for speed and inspection.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ===================================================================
-         TAB 6: CONTACT
-         =================================================================== -->
-    <section id="panel-contact" class="tab-panel space-y-6">
-      <div class="aero-glass rounded-3xl p-6 sm:p-10 max-w-3xl mx-auto text-center space-y-5">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-sky-500/15 text-sky-900 dark:text-sky-200 font-mono text-xs font-bold">
-          Open to Engineering Co-op &amp; Design Collaboration
-        </span>
-        <h2 class="font-display font-extrabold text-3xl text-slate-900 dark:text-white">Get in Touch</h2>
-        <p class="text-sm sm:text-base text-slate-800 dark:text-slate-200">
-          Feel free to reach out regarding engineering internships, CAD/manufacturing projects, or APSC 169 coursework.
-        </p>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left pt-2">
-          <div class="aero-subcard rounded-2xl p-4">
-            <p class="font-mono text-xs font-bold text-sky-800 dark:text-sky-300">Location</p>
-            <p class="font-bold text-sm text-slate-900 dark:text-white mt-1">Kelowna, BC, Canada</p>
-          </div>
-          <div class="aero-subcard rounded-2xl p-4">
-            <p class="font-mono text-xs font-bold text-emerald-800 dark:text-emerald-300">Email</p>
-            <p class="font-bold text-sm text-slate-900 dark:text-white mt-1 break-all">decodonnell2007@outlook.com</p>
-          </div>
-          <div class="aero-subcard rounded-2xl p-4">
-            <p class="font-mono text-xs font-bold text-sky-800 dark:text-sky-300">Phone</p>
-            <p class="font-bold text-sm text-slate-900 dark:text-white mt-1">647-676-0870</p>
-          </div>
-        </div>
-        <div class="pt-2 flex flex-wrap justify-center gap-3">
-          <a href="mailto:decodonnell2007@outlook.com" class="aero-btn px-6 py-2.5 rounded-full text-sm font-semibold">
-            Send Email
-          </a>
-          <button type="button" onclick="window.print()" class="aero-btn-mint px-6 py-2.5 rounded-full text-sm font-semibold">
-            Print / Save Resume PDF
-          </button>
-        </div>
-      </div>
-    </section>
+  <footer>
+    <div class="wrap">
+      <span>Interactive Engineering Portfolio · HTML · CSS · Vanilla JS</span>
+      <span><a href="#top">Back to top</a> · <a href="#workspace">Resume Deck</a> · <a href="#lab">Sandbox</a></span>
+    </div>
+  </footer>
 
-  </main>
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded view" hidden>
+    <button type="button" class="lb-close" id="lbClose" aria-label="Close expanded view">&times;</button>
+    <div class="lb-inner" id="lbInner"></div>
+  </div>
 
-  <!-- Core UI Controller -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const tabButtons = document.querySelectorAll('[data-tab]');
-      const panels = document.querySelectorAll('.tab-panel');
-
-      function activateTab(tabId) {
-        tabButtons.forEach((btn) => {
-          if (btn.classList.contains('nav-pill')) {
-            btn.classList.toggle('active', btn.dataset.tab === tabId);
-          }
-        });
-        panels.forEach((panel) => {
-          panel.classList.toggle('active', panel.id === `panel-${tabId}`);
-        });
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      tabButtons.forEach((btn) => {
-        btn.addEventListener('click', () => activateTab(btn.dataset.tab));
-      });
-
-      // Headshot local preview
-      const headshotInput = document.getElementById('headshot-input');
-      const headshotPreview = document.getElementById('headshot-preview');
-      if (headshotInput && headshotPreview) {
-        headshotInput.addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const url = URL.createObjectURL(file);
-          headshotPreview.innerHTML = `<img src="${url}" alt="Declan O'Donnell Headshot" class="w-full h-full object-cover" />`;
-        });
-      }
-
-      // Copy email feedback
-      const copyBtn = document.getElementById('copy-email-btn');
-      if (copyBtn) {
-        copyBtn.addEventListener('click', () => {
-          navigator.clipboard.writeText('decodonnell2007@outlook.com');
-          const orig = copyBtn.textContent;
-          copyBtn.textContent = 'Copied!';
-          setTimeout(() => (copyBtn.textContent = orig), 1600);
-        });
-      }
-
-      // Interactive WDM & Sensitivity Switcher
-      const wdmBtns = document.querySelectorAll('.wdm-btn');
-      wdmBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          wdmBtns.forEach((b) => {
-            b.classList.remove('aero-btn');
-            b.classList.add('bg-white', 'dark:bg-slate-800', 'border', 'border-sky-300', 'dark:border-sky-500/40', 'text-slate-800', 'dark:text-slate-200');
-          });
-          btn.classList.add('aero-btn');
-          btn.classList.remove('bg-white', 'dark:bg-slate-800', 'border', 'border-sky-300', 'dark:border-sky-500/40', 'text-slate-800', 'dark:text-slate-200');
-
-          const { s4, s2, s5, note } = btn.dataset;
-          document.getElementById('wdm-s4-bar').style.width = `${s4}%`;
-          document.getElementById('wdm-s4-label').textContent = `${s4} / 100`;
-          document.getElementById('wdm-s2-bar').style.width = `${s2}%`;
-          document.getElementById('wdm-s2-label').textContent = `${s2} / 100`;
-          document.getElementById('wdm-s5-bar').style.width = `${s5}%`;
-          document.getElementById('wdm-s5-label').textContent = `${s5} / 100`;
-          document.getElementById('wdm-scenario-note').textContent = note;
-        });
-      });
-
-      // Reflection Video URL & Local File Embedder
-      const loadVideoBtn = document.getElementById('load-reflection-video');
-      const videoUrlInput = document.getElementById('reflection-video-url');
-      const videoContainer = document.getElementById('reflection-video-container');
-      const fileInput = document.getElementById('reflection-file-input');
-
-      if (loadVideoBtn && videoUrlInput && videoContainer) {
-        loadVideoBtn.addEventListener('click', () => {
-          const raw = videoUrlInput.value.trim();
-          if (!raw) return;
-          let embedUrl = raw;
-          const ytMatch = raw.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([A-Za-z0-9_-]{6,})/);
-          const vimeoMatch = raw.match(/vimeo\.com\/(\d+)/);
-          if (ytMatch) embedUrl = `https://www.youtube.com/embed/${ytMatch[1]}`;
-          else if (vimeoMatch) embedUrl = `https://player.vimeo.com/video/${vimeoMatch[1]}`;
-
-          videoContainer.innerHTML = `<iframe class="w-full h-full rounded-xl" src="${embedUrl}" title="Reflection Video" frameborder="0" allowfullscreen></iframe>`;
-          videoContainer.classList.remove('p-6');
-        });
-      }
-
-      if (fileInput && videoContainer) {
-        fileInput.addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const blobUrl = URL.createObjectURL(file);
-          videoContainer.innerHTML = `<video class="w-full h-full rounded-xl bg-black" src="${blobUrl}" controls></video>`;
-          videoContainer.classList.remove('p-6');
-        });
-      }
-    });
-  </script>
-
-  <!-- Coupled Frutiger Aero × Precision CAD Engine -->
-  <script src="script.js" defer></script>
+  <script src="main.js"></script>
 </body>
 </html>
