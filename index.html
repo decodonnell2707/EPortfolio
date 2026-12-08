@@ -27,6 +27,268 @@
             right: auto !important;
             z-index: 40 !important;
         }
+
+        /* Subtle Engineering Drafting Grid + Sketch Accent */
+        .eng-grid-bg {
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(circle at 15% 12%, rgba(2, 132, 199, 0.08), transparent 42%),
+                radial-gradient(circle at 86% 24%, rgba(245, 158, 11, 0.08), transparent 40%),
+                linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        html.dark .eng-grid-bg {
+            background-color: #090d16;
+            background-image:
+                radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.09), transparent 42%),
+                radial-gradient(circle at 86% 24%, rgba(245, 158, 11, 0.07), transparent 40%),
+                linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        /* Blueprint X-Ray Mode Toggle across the page */
+        body.blueprint-mode .eng-card,
+        body.blueprint-mode .eng-tile,
+        body.blueprint-mode .diagram-stage {
+            background: rgba(7, 28, 56, 0.92) !important;
+            color: #e0f2fe !important;
+            border-color: rgba(56, 189, 248, 0.55) !important;
+            box-shadow: inset 0 0 24px rgba(2, 132, 199, 0.16), 0 12px 30px -10px rgba(2, 132, 199, 0.35) !important;
+        }
+
+        body.blueprint-mode .eng-grid-bg {
+            background-color: #06172e !important;
+            background-image:
+                linear-gradient(to right, rgba(125, 211, 252, 0.14) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(125, 211, 252, 0.14) 1px, transparent 1px),
+                linear-gradient(to right, rgba(125, 211, 252, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(125, 211, 252, 0.05) 1px, transparent 1px) !important;
+            background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px !important;
+        }
+
+        /* Cursor Spotlight Aura */
+        #cursor-aura {
+            background: radial-gradient(520px circle at var(--cx, 50vw) var(--cy, 35vh), rgba(2, 132, 199, 0.085), transparent 68%);
+            transition: opacity 0.25s ease;
+        }
+
+        html.dark #cursor-aura {
+            background: radial-gradient(520px circle at var(--cx, 50vw) var(--cy, 35vh), rgba(56, 189, 248, 0.11), transparent 68%);
+        }
+
+        /* Experimental Card & Tile Kinetic Tilt + Corner Drafting Brackets */
+        .eng-card, .eng-tile, .diagram-stage {
+            position: relative;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(203, 213, 225, 0.9);
+            border-radius: 1rem;
+            box-shadow: 0 6px 24px -10px rgba(15, 23, 42, 0.08);
+            transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+            transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 240ms ease;
+            overflow: hidden;
+        }
+
+        html.dark .eng-card,
+        html.dark .eng-tile,
+        html.dark .diagram-stage {
+            background: rgba(15, 23, 42, 0.82);
+            border-color: rgba(30, 41, 59, 0.95);
+            box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.55);
+        }
+
+        .eng-card::before, .diagram-stage::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 220ms ease;
+            background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(14, 165, 233, 0.13), transparent 72%);
+            z-index: 1;
+        }
+
+        .eng-card:hover::before, .diagram-stage:hover::before {
+            opacity: 1;
+        }
+
+        .eng-card:hover, .eng-tile:hover, .diagram-stage:hover {
+            border-color: rgba(2, 132, 199, 0.55);
+            box-shadow: 0 18px 36px -14px rgba(2, 132, 199, 0.18);
+        }
+
+        /* Corner CAD registration ticks on hover */
+        .eng-card::after {
+            content: "";
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 12px;
+            height: 12px;
+            border-top: 2px solid rgba(2, 132, 199, 0);
+            border-right: 2px solid rgba(2, 132, 199, 0);
+            transition: all 220ms ease;
+            pointer-events: none;
+        }
+
+        .eng-card:hover::after {
+            width: 16px;
+            height: 16px;
+            border-top-color: rgba(2, 132, 199, 0.65);
+            border-right-color: rgba(2, 132, 199, 0.65);
+        }
+
+        /* Buttons */
+        .eng-btn-primary {
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            color: #ffffff;
+            border-radius: 0.65rem;
+            box-shadow: 0 8px 18px -6px rgba(2, 132, 199, 0.45);
+            transition: transform 160ms ease, box-shadow 200ms ease, filter 160ms ease;
+        }
+
+        .eng-btn-primary:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+            box-shadow: 0 12px 24px -6px rgba(2, 132, 199, 0.58);
+        }
+
+        .eng-btn-secondary {
+            background: rgba(255, 255, 255, 0.9);
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.65rem;
+            transition: transform 160ms ease, border-color 180ms ease, background-color 180ms ease;
+        }
+
+        html.dark .eng-btn-secondary {
+            background: rgba(15, 23, 42, 0.9);
+            color: #f1f5f9;
+            border-color: #334155;
+        }
+
+        .eng-btn-secondary:hover {
+            transform: translateY(-1px);
+            border-color: #0284c7;
+        }
+
+        .eng-media-frame {
+            border-radius: 0.85rem;
+            overflow: hidden;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+        }
+
+        .eng-img-zoom {
+            transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .eng-img-zoom:hover {
+            transform: scale(1.03);
+        }
+
+        .eng-chip {
+            transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease;
+        }
+
+        .eng-chip:hover {
+            transform: translateY(-1px);
+            border-color: #0284c7;
+        }
+
+        /* Gear & Sketch Layer Tones */
+        .machined-gear {
+            will-change: transform;
+        }
+
+        .gear-cad { color: rgba(2, 132, 199, 0.24); }
+        .gear-solar { color: rgba(217, 119, 6, 0.24); }
+        .gear-eco { color: rgba(5, 150, 105, 0.22); }
+        .gear-slate { color: rgba(71, 85, 105, 0.22); }
+
+        html.dark .gear-cad { color: rgba(56, 189, 248, 0.18); }
+        html.dark .gear-solar { color: rgba(251, 191, 36, 0.18); }
+        html.dark .gear-eco { color: rgba(52, 211, 153, 0.16); }
+        html.dark .gear-slate { color: rgba(148, 163, 184, 0.16); }
+
+        .sketch-layer {
+            color: rgba(15, 23, 42, 0.12);
+        }
+        html.dark .sketch-layer {
+            color: rgba(148, 163, 184, 0.11);
+        }
+
+        /* Editorial Rule */
+        .editorial-rule {
+            border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+            padding-bottom: 1rem;
+        }
+
+        /* Flow & Photon Animations */
+        @keyframes dashFlow {
+            to { stroke-dashoffset: -28; }
+        }
+        .anim-dash-flow {
+            animation: dashFlow 1.5s linear infinite;
+        }
+
+        @keyframes photonPulse {
+            0%, 100% { transform: translate(0, 0); opacity: 0.7; }
+            50% { transform: translate(4px, 4px); opacity: 1; }
+        }
+        .anim-photon {
+            animation: photonPulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes sketchDriftSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .sketch-float {
+            animation: sketchDriftSlow 9s ease-in-out infinite;
+        }
+
+        /* Type-in Heading Reveal */
+        .type-char {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.28s ease, transform 0.28s ease;
+        }
+        .type-in.typed-active .type-char {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .type-word {
+            display: inline-block;
+            white-space: nowrap;
+        }
+        .type-space {
+            display: inline;
+        }
+
+        /* Scroll Reveal */
+        .reveal-item, .reveal-left, .reveal-right {
+            opacity: 0;
+            transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-item { transform: translateY(18px); }
+        .reveal-left { transform: translateX(-18px); }
+        .reveal-right { transform: translateX(18px); }
+
+        .reveal-item.is-visible,
+        .reveal-left.is-visible,
+        .reveal-right.is-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .type-char { opacity: 1 !important; transform: none !important; transition: none !important; }
+            .reveal-item, .reveal-left, .reveal-right { opacity: 1 !important; transform: none !important; transition: none !important; }
+            .anim-dash-flow, .anim-photon, .sketch-float { animation: none !important; }
+        }
     </style>
 
     <script>
@@ -60,8 +322,30 @@
         <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-sky-600 via-amber-500 to-emerald-600 transition-[width] duration-75 ease-out"></div>
     </div>
 
-    <!-- Scroll + Ambient Rotating Machined Gears -->
+    <!-- Subtle Sketch/CAD Lines + Scroll/Ambient Rotating Gears -->
     <div class="pointer-events-none fixed inset-0 overflow-hidden z-0 no-print" aria-hidden="true">
+        <!-- Subtle Drafting Sketch Lines & Datum Markers -->
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="none" class="sketch-layer sketch-float w-full h-full" fill="none" stroke="currentColor">
+            <!-- Construction & Dimension Lines -->
+            <line x1="72" y1="120" x2="360" y2="120" stroke-width="1" stroke-dasharray="6 5"/>
+            <line x1="72" y1="108" x2="72" y2="132" stroke-width="1"/>
+            <line x1="360" y1="108" x2="360" y2="132" stroke-width="1"/>
+            <text x="80" y="114" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" stroke="none">DATUM A // 0.00 mm</text>
+
+            <!-- Diagonal Sketch Construction Arc & Centerline -->
+            <path d="M 1040 580 A 220 220 0 0 1 1310 350" stroke-width="1" stroke-dasharray="4 4"/>
+            <line x1="990" y1="530" x2="1350" y2="530" stroke-width="0.9" stroke-dasharray="10 4 2 4"/>
+            <line x1="1170" y1="310" x2="1170" y2="670" stroke-width="0.9" stroke-dasharray="10 4 2 4"/>
+            <circle cx="1170" cy="530" r="14" stroke-width="1"/>
+            <text x="1188" y="522" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" stroke="none">R220.0 ARC</text>
+
+            <!-- Lower-Left Sketch Triangle / Force Vector Hint -->
+            <polygon points="110,740 245,740 178,625" stroke-width="1" stroke-dasharray="5 4"/>
+            <line x1="178" y1="625" x2="178" y2="740" stroke-width="0.8" stroke-dasharray="3 3"/>
+            <text x="190" y="685" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" stroke="none">θ = 30°</text>
+        </svg>
+
+        <!-- Gear 1 -->
         <div id="machined-gear-1" class="machined-gear gear-cad absolute -top-10 -right-10 w-80 h-80 sm:w-[27rem] sm:h-[27rem]">
             <svg viewBox="0 0 240 240" class="w-full h-full" fill="none" stroke="currentColor">
                 <g transform="translate(120,120)">
@@ -92,6 +376,7 @@
             </svg>
         </div>
 
+        <!-- Gear 2 -->
         <div id="machined-gear-2" class="machined-gear gear-solar absolute top-44 right-[15%] w-48 h-48 sm:w-56 sm:h-56">
             <svg viewBox="0 0 200 200" class="w-full h-full" fill="none" stroke="currentColor">
                 <g transform="translate(100,100)">
@@ -114,6 +399,7 @@
             </svg>
         </div>
 
+        <!-- Gear 3 -->
         <div id="machined-gear-3" class="machined-gear gear-eco absolute top-[23rem] -left-14 w-72 h-72 sm:w-96 sm:h-96">
             <svg viewBox="0 0 240 240" class="w-full h-full" fill="none" stroke="currentColor">
                 <g transform="translate(120,120)">
@@ -138,6 +424,7 @@
             </svg>
         </div>
 
+        <!-- Gear 4 -->
         <div id="machined-gear-4" class="machined-gear gear-slate bottom-12 right-[6%] w-56 h-56 sm:w-64 sm:h-64">
             <svg viewBox="0 0 200 200" class="w-full h-full" fill="none" stroke="currentColor">
                 <g transform="translate(100,100)">
@@ -203,6 +490,12 @@
                 </nav>
 
                 <div class="flex items-center gap-2">
+                    <!-- Experimental Blueprint X-Ray Mode Toggle -->
+                    <button id="blueprint-toggle" onclick="toggleBlueprintMode()" aria-label="Toggle CAD Blueprint Mode" title="Toggle CAD Blueprint Mode" class="eng-btn-secondary px-2.5 py-2 font-mono text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="drafting-compass" class="w-3.5 h-3.5 text-sky-600"></i>
+                        <span class="hidden sm:inline">CAD</span>
+                    </button>
+
                     <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Color Theme" title="Switch Light / Dark Mode" class="eng-btn-secondary p-2 cursor-pointer">
                         <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
                         <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
@@ -243,7 +536,7 @@
                         <h1 class="heading-drop type-in font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.04]">
                             Declan Joseph O'Donnell
                         </h1>
-                        <p class="mt-3 text-lg sm:text-xl font-display font-bold text-sky-700 dark:text-sky-400">
+                        <p class="mt-3 text-lg sm:text-xl font-display font-bold bg-gradient-to-r from-sky-700 via-sky-500 to-amber-500 bg-clip-text text-transparent">
                             First-Year Engineering Student • CAD/CAM Manufacturing & Sustainable Design
                         </p>
                     </div>
@@ -331,6 +624,42 @@
                                 <span class="text-emerald-700 dark:text-emerald-400 font-bold">8 Active</span>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experimental Interactive PV Roof & Tilt Sandbox -->
+            <div class="reveal-item diagram-stage p-6 sm:p-8 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="font-mono text-xs text-amber-700 dark:text-amber-400 font-bold uppercase tracking-wider">Experimental Sandbox • Solar Geometry</span>
+                        <h2 class="heading-drop type-in font-display text-xl font-bold text-slate-900 dark:text-white mt-0.5">Interactive 30° PV Roof Tilt & Irradiance Simulator</h2>
+                    </div>
+                    <span id="pv-sandbox-readout" class="font-mono text-xs px-3 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 font-bold">
+                        Tilt: 30° • Peak Output: ~112 W (100% Optimal)
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-5 space-y-3">
+                        <label for="pv-tilt-slider" class="block font-mono text-xs font-bold text-slate-700 dark:text-slate-300">
+                            Adjust Roof Collector Angle: <span id="pv-tilt-val" class="text-sky-600 dark:text-sky-400">30°</span>
+                        </label>
+                        <input id="pv-tilt-slider" type="range" min="0" max="60" value="30" oninput="updatePvSandbox(this.value)" class="w-full accent-sky-600 cursor-pointer">
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Drag the angle slider to see how tilting the 0.56 m² rooftop solar collector away from our 30° baseline affects effective solar capture and estimated peak wattage.
+                        </p>
+                    </div>
+
+                    <div class="md:col-span-7">
+                        <svg viewBox="0 0 420 150" class="w-full h-auto" role="img" aria-label="Interactive Solar Tilt Angle Preview">
+                            <line x1="60" y1="125" x2="360" y2="125" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+                            <rect x="95" y="75" width="170" height="50" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                            <line id="pv-sandbox-panel" x1="95" y1="75" x2="255" y2="32" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+                            <circle cx="325" cy="36" r="14" fill="#f59e0b" opacity="0.9"/>
+                            <line x1="305" y1="45" x2="225" y2="62" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4" class="anim-dash-flow"/>
+                            <text id="pv-sandbox-label" x="210" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#b45309">30° Tilt • ~112 W</text>
+                        </svg>
                     </div>
                 </div>
             </div>
@@ -1415,6 +1744,38 @@
             switchTab(validTabs.includes(initialTab) ? initialTab : 'about', false);
         });
 
+        function toggleBlueprintMode() {
+            document.body.classList.toggle('blueprint-mode');
+            const active = document.body.classList.contains('blueprint-mode');
+            showToast(active ? 'CAD Blueprint Mode ON' : 'CAD Blueprint Mode OFF');
+        }
+
+        function updatePvSandbox(angleDeg) {
+            const angle = Number(angleDeg);
+            document.getElementById('pv-tilt-val').textContent = `${angle}°`;
+
+            // Cosine falloff relative to 30° optimal design angle
+            const radDiff = ((angle - 30) * Math.PI) / 180;
+            const efficiencyFactor = Math.max(0.2, Math.cos(radDiff));
+            const watts = Math.round(112 * efficiencyFactor);
+            const pct = Math.round(efficiencyFactor * 100);
+
+            document.getElementById('pv-sandbox-readout').textContent =
+                `Tilt: ${angle}° • Peak Output: ~${watts} W (${pct}% vs 30° ref)`;
+            document.getElementById('pv-sandbox-label').textContent =
+                `${angle}° Tilt • ~${watts} W`;
+
+            const rad = (angle * Math.PI) / 180;
+            const panelLen = 165;
+            const x2 = 95 + panelLen * Math.cos(rad);
+            const y2 = 75 - panelLen * Math.sin(rad);
+            const panelEl = document.getElementById('pv-sandbox-panel');
+            if (panelEl) {
+                panelEl.setAttribute('x2', x2.toFixed(1));
+                panelEl.setAttribute('y2', y2.toFixed(1));
+            }
+        }
+
         function playSummaryVideo() {
             const slot = document.getElementById('summary-youtube-slot');
             const overlay = document.getElementById('summary-thumbnail-overlay');
@@ -1827,7 +2188,7 @@
             container.className = 'eng-media-frame relative w-full aspect-video bg-slate-900';
             container.innerHTML = `
                 <iframe
-                    class="absolute inset-0 w-full h-full"
+                    class="w-full h-full"
                     src="${embedSrc}"
                     title="Declan O'Donnell — APSC 169 Personal Reflection Video"
                     frameborder="0"
