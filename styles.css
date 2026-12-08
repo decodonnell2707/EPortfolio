@@ -1,6 +1,6 @@
 /* ==========================================================================
    Declan Joseph O'Donnell — Engineering ePortfolio Stylesheet
-   Subtle CAD/Sketch Background + Experimental Visuals
+   Subtle CAD/Sketch Background + Light-Blue Engineering Surfaces
    ========================================================================== */
 
 /* Fixed Telemetry HUD */
@@ -13,14 +13,14 @@
     z-index: 40 !important;
 }
 
-/* Base Drafting Grid + Ambient Glow */
+/* Base Drafting Grid + Subtle Sky/Amber Wash */
 .eng-grid-bg {
-    background-color: #f8fafc;
+    background-color: #f4f9fd;
     background-image:
-        radial-gradient(circle at 15% 12%, rgba(2, 132, 199, 0.08), transparent 42%),
-        radial-gradient(circle at 86% 24%, rgba(245, 158, 11, 0.08), transparent 40%),
-        linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+        radial-gradient(circle at 15% 12%, rgba(2, 132, 199, 0.095), transparent 44%),
+        radial-gradient(circle at 86% 24%, rgba(245, 158, 11, 0.07), transparent 42%),
+        linear-gradient(to right, rgba(2, 132, 199, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(2, 132, 199, 0.045) 1px, transparent 1px);
     background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
 }
 
@@ -34,28 +34,6 @@ html.dark .eng-grid-bg {
     background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
 }
 
-/* CAD Blueprint X-Ray Mode */
-body.blueprint-mode .eng-card,
-body.blueprint-mode .eng-tile,
-body.blueprint-mode .diagram-stage {
-    background: rgba(7, 28, 56, 0.92) !important;
-    color: #e0f2fe !important;
-    border-color: rgba(56, 189, 248, 0.55) !important;
-    box-shadow:
-        inset 0 0 24px rgba(2, 132, 199, 0.16),
-        0 12px 30px -10px rgba(2, 132, 199, 0.35) !important;
-}
-
-body.blueprint-mode .eng-grid-bg {
-    background-color: #06172e !important;
-    background-image:
-        linear-gradient(to right, rgba(125, 211, 252, 0.14) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(125, 211, 252, 0.14) 1px, transparent 1px),
-        linear-gradient(to right, rgba(125, 211, 252, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(125, 211, 252, 0.05) 1px, transparent 1px) !important;
-    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px !important;
-}
-
 /* Cursor Spotlight Aura */
 #cursor-aura {
     background: radial-gradient(520px circle at var(--cx, 50vw) var(--cy, 35vh), rgba(2, 132, 199, 0.085), transparent 68%);
@@ -66,24 +44,29 @@ html.dark #cursor-aura {
     background: radial-gradient(520px circle at var(--cx, 50vw) var(--cy, 35vh), rgba(56, 189, 248, 0.11), transparent 68%);
 }
 
-/* Cards, Tiles & Diagram Stages */
+/* Cards, Info Tiles & Diagram Stages (Lighter Sky-Tinted Surfaces) */
 .eng-card,
 .eng-tile,
 .diagram-stage {
     position: relative;
-    background: rgba(255, 255, 255, 0.88);
-    border: 1px solid rgba(203, 213, 225, 0.9);
+    background: rgba(240, 249, 255, 0.88);
+    border: 1px solid rgba(186, 230, 253, 0.95);
     border-radius: 1rem;
-    box-shadow: 0 6px 24px -10px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 6px 22px -12px rgba(2, 132, 199, 0.14);
     transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
-    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 240ms ease;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 240ms ease, background-color 200ms ease;
     overflow: hidden;
+}
+
+.eng-tile {
+    background: rgba(245, 251, 255, 0.94);
+    border-color: rgba(204, 236, 253, 0.95);
 }
 
 html.dark .eng-card,
 html.dark .eng-tile,
 html.dark .diagram-stage {
-    background: rgba(15, 23, 42, 0.82);
+    background: rgba(15, 23, 42, 0.84);
     border-color: rgba(30, 41, 59, 0.95);
     box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.55);
 }
@@ -96,7 +79,7 @@ html.dark .diagram-stage {
     pointer-events: none;
     opacity: 0;
     transition: opacity 220ms ease;
-    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(14, 165, 233, 0.13), transparent 72%);
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(14, 165, 233, 0.12), transparent 72%);
     z-index: 1;
 }
 
@@ -108,29 +91,33 @@ html.dark .diagram-stage {
 .eng-card:hover,
 .eng-tile:hover,
 .diagram-stage:hover {
-    border-color: rgba(2, 132, 199, 0.55);
-    box-shadow: 0 18px 36px -14px rgba(2, 132, 199, 0.18);
+    border-color: rgba(2, 132, 199, 0.52);
+    box-shadow: 0 16px 32px -14px rgba(2, 132, 199, 0.18);
 }
 
-/* Corner CAD Registration Tick */
-.eng-card::after {
+/* Corner CAD Registration Tick — ONLY on clickable elements */
+.is-clickable {
+    cursor: pointer;
+}
+
+.is-clickable::after {
     content: "";
     position: absolute;
     top: 8px;
     right: 8px;
-    width: 12px;
-    height: 12px;
+    width: 11px;
+    height: 11px;
     border-top: 2px solid rgba(2, 132, 199, 0);
     border-right: 2px solid rgba(2, 132, 199, 0);
-    transition: all 220ms ease;
+    transition: all 200ms ease;
     pointer-events: none;
 }
 
-.eng-card:hover::after {
-    width: 16px;
-    height: 16px;
-    border-top-color: rgba(2, 132, 199, 0.65);
-    border-right-color: rgba(2, 132, 199, 0.65);
+.is-clickable:hover::after {
+    width: 15px;
+    height: 15px;
+    border-top-color: rgba(2, 132, 199, 0.72);
+    border-right-color: rgba(2, 132, 199, 0.72);
 }
 
 /* Buttons & Media */
@@ -149,9 +136,9 @@ html.dark .diagram-stage {
 }
 
 .eng-btn-secondary {
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(248, 252, 255, 0.94);
     color: #0f172a;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #bae6fd;
     border-radius: 0.65rem;
     transition: transform 160ms ease, border-color 180ms ease, background-color 180ms ease;
 }
@@ -206,7 +193,7 @@ html.dark .gear-eco { color: rgba(52, 211, 153, 0.16); }
 html.dark .gear-slate { color: rgba(148, 163, 184, 0.16); }
 
 .sketch-layer {
-    color: rgba(15, 23, 42, 0.12);
+    color: rgba(2, 132, 199, 0.14);
 }
 
 html.dark .sketch-layer {
