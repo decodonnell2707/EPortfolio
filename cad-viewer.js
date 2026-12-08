@@ -13,7 +13,7 @@ const GROUPS = {
     mesh:     { label: 'Mesh panels',              parts: ['Mesh A', 'Mesh B'],   color: '#9aa3b2', metal: 0.7,  rough: 0.35 },
     pv:       { label: '30° PV roof panel',        parts: ['SolarPanel'],         color: '#1d4ed8', metal: 0.55, rough: 0.22 },
     dials:    { label: 'Dual-dial controls',       parts: ['Dials'],              color: '#e5e7eb', metal: 0.2,  rough: 0.4 },
-    readout:  { label: 'LCD readouts',             parts: ['Readout'],            color: '#38bdf8', metal: 0.1,  rough: 0.2, emissive: '#22d3ee', emissiveIntensity: 0.55 },
+    readout:  { label: 'LCD readouts',             parts: ['Readout'],            color: '#5fb2d6', metal: 0.1,  rough: 0.2, emissive: '#4fbfb2', emissiveIntensity: 0.55 },
     brackets: { label: 'Under-window wall brackets', parts: ['MountingBracket'],  color: '#a8b0bd', metal: 0.8,  rough: 0.3 },
     screws:   { label: 'Screw heads',              parts: ['ScrewHead'],          color: '#d1d5db', metal: 0.9,  rough: 0.2 }
 };
@@ -179,7 +179,7 @@ export async function initCadViewer(root) {
     let explode = 0, explodeTarget = 0;
     let dirty = true;
     const invalidate = () => { dirty = true; };
-    const accent = new THREE.Color('#fbbf24');
+    const accent = new THREE.Color('#72a1f2');
 
     /* ---------- Legend ---------- */
     const counts = {};

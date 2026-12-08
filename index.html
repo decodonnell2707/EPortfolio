@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Declan Joseph O'Donnell — Engineering ePortfolio</title>
     <meta name="description" content="Declan Joseph O'Donnell — First-Year Engineering Student at UBC Okanagan. CAD/CAM Manufacturing & Sustainable Design ePortfolio.">
-    <meta name="theme-color" content="#05070d">
+    <meta name="theme-color" content="#0b1220">
     <!-- DO Browser Tab Icon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='.5' stop-color='%23818cf8'/%3E%3Cstop offset='1' stop-color='%23fbbf24'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' text-anchor='middle' fill='%2305070d' font-family='Arial,sans-serif' font-weight='800' font-size='26' letter-spacing='-1'%3EDO%3C/text%3E%3C/svg%3E">
 
@@ -23,7 +23,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Lucide Icons (pinned) -->
     <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
     <!-- three.js (loaded on demand by the CAD viewer) -->
@@ -324,7 +324,7 @@
 
                 <!-- Clickable Highlights Row -->
                 <div class="grid cols-4 sm-cols-2 items-stretch" data-stagger>
-                    <button type="button" onclick="switchTab('design-project')" class="card card-pad highlight" data-reveal data-tilt style="--hl:#fbbf24">
+                    <button type="button" onclick="switchTab('design-project')" class="card card-pad highlight" data-reveal data-tilt style="--hl:var(--amber)">
                         <span class="hl-glow" aria-hidden="true"></span>
                         <span class="hl-top">
                             <span class="hl-kicker v-amber">Solar / Thermal</span>
@@ -335,7 +335,7 @@
                         <span class="hl-desc">22,200 BTU/h sustainable cooling retrofit & PV bench tests.</span>
                     </button>
 
-                    <button type="button" onclick="switchTab('experience')" class="card card-pad highlight lg-offset" data-reveal data-tilt style="--hl:#38bdf8">
+                    <button type="button" onclick="switchTab('experience')" class="card card-pad highlight lg-offset" data-reveal data-tilt style="--hl:var(--sky)">
                         <span class="hl-glow" aria-hidden="true"></span>
                         <span class="hl-top">
                             <span class="hl-kicker v-sky">CAD / CAM / CNC</span>
@@ -346,7 +346,7 @@
                         <span class="hl-desc">Onshape CAD, Mastercam CNC engraving, manual mill & lathe machining.</span>
                     </button>
 
-                    <button type="button" onclick="switchTab('experience')" class="card card-pad highlight" data-reveal data-tilt style="--hl:#34d399">
+                    <button type="button" onclick="switchTab('experience')" class="card card-pad highlight" data-reveal data-tilt style="--hl:var(--emerald)">
                         <span class="hl-glow" aria-hidden="true"></span>
                         <span class="hl-top">
                             <span class="hl-kicker v-emerald">Operations</span>
@@ -357,7 +357,7 @@
                         <span class="hl-desc">Deck Coordinator, Lifeguard & Instructor with City of Mississauga.</span>
                     </button>
 
-                    <button type="button" onclick="switchTab('skills')" class="card card-pad highlight lg-offset" data-reveal data-tilt style="--hl:#f472b6">
+                    <button type="button" onclick="switchTab('skills')" class="card card-pad highlight lg-offset" data-reveal data-tilt style="--hl:var(--pink)">
                         <span class="hl-glow" aria-hidden="true"></span>
                         <span class="hl-top">
                             <span class="hl-kicker v-pink">Safety & Compliance</span>
@@ -988,7 +988,7 @@
                 </div>
 
                 <div class="grid cols-2 items-start" style="--gap:28px" data-stagger>
-                    <article class="card card-pad-lg reflect-card accent-top bar-cool" data-reveal data-tilt="3" style="--rc:#38bdf8">
+                    <article class="card card-pad-lg reflect-card accent-top bar-cool" data-reveal data-tilt="3" style="--rc:var(--sky)">
                         <span class="accent-bar" aria-hidden="true"></span>
                         <span class="big-num" aria-hidden="true">3.1</span>
                         <div class="row-between">
@@ -1006,7 +1006,7 @@
                         </p>
                     </article>
 
-                    <article class="card card-pad-lg reflect-card accent-top bar-eco lg-offset" data-reveal data-tilt="3" style="--rc:#34d399">
+                    <article class="card card-pad-lg reflect-card accent-top bar-eco lg-offset" data-reveal data-tilt="3" style="--rc:var(--emerald)">
                         <span class="accent-bar" aria-hidden="true"></span>
                         <span class="big-num" aria-hidden="true">3.2</span>
                         <div class="row-between">
@@ -1024,7 +1024,7 @@
                         </p>
                     </article>
 
-                    <article class="card card-pad-lg reflect-card accent-top bar-warm" data-reveal data-tilt="3" style="--rc:#fbbf24">
+                    <article class="card card-pad-lg reflect-card accent-top bar-warm" data-reveal data-tilt="3" style="--rc:var(--amber)">
                         <span class="accent-bar" aria-hidden="true"></span>
                         <span class="big-num" aria-hidden="true">3.3</span>
                         <div class="row-between">
@@ -1044,7 +1044,7 @@
                         </ul>
                     </article>
 
-                    <article class="card card-pad-lg reflect-card accent-top bar-violet lg-offset" data-reveal data-tilt="3" style="--rc:#a78bfa">
+                    <article class="card card-pad-lg reflect-card accent-top bar-violet lg-offset" data-reveal data-tilt="3" style="--rc:var(--violet)">
                         <span class="accent-bar" aria-hidden="true"></span>
                         <span class="big-num" aria-hidden="true">3.4</span>
                         <div class="row-between">
@@ -1090,7 +1090,7 @@
                         <div class="timeline-rail" aria-hidden="true"><div class="timeline-fill" id="timeline-fill"></div></div>
 
                         <article class="card card-pad-lg" data-reveal="left" style="position:relative">
-                            <span class="t-node" style="--node:#38bdf8" aria-hidden="true"></span>
+                            <span class="t-node" style="--node:var(--sky)" aria-hidden="true"></span>
                             <div class="job-head">
                                 <div>
                                     <div class="row" style="gap:10px">
@@ -1119,7 +1119,7 @@
                         </article>
 
                         <article class="card card-pad-lg" data-reveal="left" style="position:relative">
-                            <span class="t-node" style="--node:#34d399" aria-hidden="true"></span>
+                            <span class="t-node" style="--node:var(--emerald)" aria-hidden="true"></span>
                             <div class="job-head">
                                 <div>
                                     <div class="row" style="gap:10px">
@@ -1155,13 +1155,13 @@
 
                     <div class="grid cols-2 items-start" style="--gap:28px" data-stagger>
                         <article class="card" data-reveal data-tilt="4">
-                            <div class="project-media" style="--m1:#38bdf8; --m2:#818cf8; --m3:#0ea5e9">
+                            <div class="project-media" style="--m1:var(--sky); --m2:var(--indigo); --m3:var(--sky)">
                                 <span class="mesh" aria-hidden="true"></span>
                                 <span class="pm-tl" style="background:var(--grad-cool)">CAD / CAM / CNC</span>
                                 <span class="pm-tr">June 2025</span>
                                 <div class="pm-icon"><i data-lucide="layers"></i></div>
                                 <div class="pm-title">6061 Aluminum Multi-Component Build</div>
-                                <div class="pm-sub" style="color:#7dd3fc">Onshape 3D CAD • Mastercam CNC • Manual Mill & Lathe</div>
+                                <div class="pm-sub" style="color:var(--sky)">Onshape 3D CAD • Mastercam CNC • Manual Mill & Lathe</div>
                             </div>
 
                             <div class="card-pad-lg">
@@ -1185,13 +1185,13 @@
                         </article>
 
                         <article class="card lg-offset" data-reveal data-tilt="4">
-                            <div class="project-media" style="--m1:#fbbf24; --m2:#f472b6; --m3:#f59e0b">
+                            <div class="project-media" style="--m1:var(--amber); --m2:var(--pink); --m3:var(--amber)">
                                 <span class="mesh" aria-hidden="true"></span>
                                 <span class="pm-tl" style="background:var(--grad-warm)">Sustainable Design</span>
                                 <span class="pm-tr">Fall 2026</span>
                                 <div class="pm-icon"><i data-lucide="sun"></i></div>
                                 <div class="pm-title">UBC Okanagan • APSC 169</div>
-                                <div class="pm-sub" style="color:#fcd34d">30° PV Roof • 3 Prototypes • WDM Score 83.7</div>
+                                <div class="pm-sub" style="color:var(--amber)">30° PV Roof • 3 Prototypes • WDM Score 83.7</div>
                             </div>
 
                             <div class="card-pad-lg">
