@@ -1,0 +1,414 @@
+/* ==========================================================================
+   FRUTIGER AERO ENGINEERING PORTFOLIO — KINETIC GLASS & TELEMETRY STYLES
+   File: styles.css
+   Communicates dynamically with script.js via CSS Custom Properties:
+     --scroll-progress (0..1)
+     --scroll-velocity (px/frame)
+     --mouse-x, --mouse-y (0..1 normalized viewport coords)
+     --tilt-x, --tilt-y (deg per interactive card)
+     --glare-x, --glare-y (% per interactive card)
+     --aero-hue-shift (deg ambient shift on scroll)
+     --active-accent (hex/rgb synced with active tab)
+   ========================================================================== */
+
+:root {
+  /* Dynamic JS-driven telemetry variables */
+  --scroll-progress: 0;
+  --scroll-velocity: 0;
+  --mouse-x: 0.5;
+  --mouse-y: 0.35;
+  --aero-hue-shift: 0deg;
+  --active-accent: #0ea5e9;
+  --active-accent-secondary: #10b981;
+
+  /* Frutiger Aero Glass & Light Tokens */
+  --aero-glass-bg: rgba(255, 255, 255, 0.68);
+  --aero-glass-border: rgba(255, 255, 255, 0.92);
+  --aero-glass-shadow:
+    0 18px 42px -12px rgba(14, 116, 144, 0.16),
+    0 4px 16px -2px rgba(2, 132, 199, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
+  --aero-specular: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.25) 48%,
+    rgba(255, 255, 255, 0.0) 52%,
+    rgba(186, 230, 253, 0.18) 100%
+  );
+  --aero-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --aero-ease-liquid: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --------------------------------------------------------------------------
+   1. Ambient Sunlit Sky + Caustic Water Light Field (Reacts to Mouse & Scroll)
+   -------------------------------------------------------------------------- */
+body.aero-enhanced {
+  position: relative;
+  overflow-x: hidden;
+  background-attachment: fixed;
+  transition: background 0.6s var(--aero-ease-liquid);
+}
+
+body.aero-enhanced::before {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      680px circle at calc(var(--mouse-x) * 100%) calc(var(--mouse-y) * 100%),
+      rgba(56, 189, 248, 0.22),
+      rgba(52, 211, 153, 0.10) 42%,
+      transparent 72%
+    ),
+    radial-gradient(
+      900px circle at 18% calc(15% + var(--scroll-progress) * 45%),
+      rgba(125, 211, 252, 0.26),
+      transparent 65%
+    ),
+    radial-gradient(
+      820px circle at 84% calc(75% - var(--scroll-progress) * 40%),
+      rgba(110, 231, 183, 0.22),
+      transparent 65%
+    );
+  filter: hue-rotate(var(--aero-hue-shift));
+  transition: filter 0.35s ease-out;
+}
+
+/* Subtle architectural blueprint + caustic wave mesh overlay */
+body.aero-enhanced::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.34;
+  background-image:
+    linear-gradient(to right, rgba(14, 165, 233, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 165, 233, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+}
+
+/* --------------------------------------------------------------------------
+   2. Background Frosted-Glass Interlocking Gears (Strictly z-index: 0)
+   -------------------------------------------------------------------------- */
+#aero-gear-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.aero-frosted-gear {
+  will-change: transform, filter;
+  transform-origin: center center;
+  filter:
+    drop-shadow(0 14px 28px rgba(14, 116, 144, 0.14))
+    drop-shadow(0 0 18px rgba(255, 255, 255, 0.55));
+  transition: filter 0.3s ease;
+}
+
+#aero-gear-layer.is-warping .aero-frosted-gear {
+  filter:
+    drop-shadow(0 18px 34px rgba(2, 132, 199, 0.24))
+    drop-shadow(0 0 26px rgba(167, 243, 208, 0.75));
+}
+
+/* Never allow background gears inside the headshot card */
+#headshot-frame .aero-frosted-gear,
+#headshot-frame svg.gear-element {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Frutiger Aero Liquid Glass Cards + 3D Specular Tilt
+   -------------------------------------------------------------------------- */
+.aero-glass {
+  position: relative;
+  background: var(--aero-glass-bg) !important;
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1.5px solid var(--aero-glass-border) !important;
+  box-shadow: var(--aero-glass-shadow);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.45s var(--aero-ease-spring),
+    box-shadow 0.45s var(--aero-ease-spring),
+    border-color 0.35s ease;
+}
+
+/* Glossy top-horizon sheen */
+.aero-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.14) 36%,
+    transparent 55%
+  );
+  z-index: 1;
+}
+
+/* Interactive cursor-following specular glare driven by script.js */
+.aero-glass[data-aero-tilt="active"] {
+  transform:
+    perspective(1100px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translateY(-4px)
+    scale(1.008);
+  border-color: rgba(255, 255, 255, 1) !important;
+  box-shadow:
+    0 26px 54px -14px rgba(2, 132, 199, 0.24),
+    0 8px 22px -4px rgba(16, 185, 129, 0.14),
+    inset 0 2px 0 rgba(255, 255, 255, 1);
+}
+
+.aero-glass[data-aero-tilt="active"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    380px circle at var(--glare-x, 50%) var(--glare-y, 20%),
+    rgba(255, 255, 255, 0.68),
+    rgba(186, 230, 253, 0.18) 40%,
+    transparent 72%
+  );
+  mix-blend-mode: overlay;
+}
+
+/* --------------------------------------------------------------------------
+   4. Glossy Aqua & Emerald Pill Buttons with Liquid Ripple
+   -------------------------------------------------------------------------- */
+.aero-btn,
+.aero-btn-mint {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 8px 20px -6px rgba(2, 132, 199, 0.42),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -2px 4px rgba(3, 105, 161, 0.25);
+  transition:
+    transform 0.28s var(--aero-ease-spring),
+    box-shadow 0.28s var(--aero-ease-spring),
+    filter 0.25s ease;
+}
+
+.aero-btn::before,
+.aero-btn-mint::before {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 2px;
+  height: 46%;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.15) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.aero-btn:hover,
+.aero-btn-mint:hover {
+  transform: translateY(-2px) scale(1.025);
+  filter: brightness(1.06);
+  box-shadow:
+    0 14px 28px -6px rgba(2, 132, 199, 0.52),
+    inset 0 2px 1px rgba(255, 255, 255, 1);
+}
+
+.aero-btn:active,
+.aero-btn-mint:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* Ripple droplet spawned by script.js */
+.aero-ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(186, 230, 253, 0.45) 55%,
+    transparent 75%
+  );
+  pointer-events: none;
+  z-index: 2;
+  animation: aeroRippleExpand 0.65s var(--aero-ease-liquid) forwards;
+}
+
+@keyframes aeroRippleExpand {
+  to {
+    transform: translate(-50%, -50%) scale(3.4);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Scroll-Triggered Staggered Choreography & Section Transitions
+   -------------------------------------------------------------------------- */
+[data-aero-reveal] {
+  opacity: 0;
+  transform: translateY(28px) scale(0.975);
+  filter: blur(6px);
+  transition:
+    opacity 0.72s var(--aero-ease-liquid),
+    transform 0.72s var(--aero-ease-spring),
+    filter 0.62s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-aero-reveal="left"] {
+  transform: translateX(-32px) scale(0.98);
+}
+
+[data-aero-reveal="right"] {
+  transform: translateX(32px) scale(0.98);
+}
+
+[data-aero-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+/* Tab panel smooth liquid entrance */
+.tab-panel.aero-entering {
+  animation: aeroTabSweep 0.48s var(--aero-ease-spring) both;
+}
+
+@keyframes aeroTabSweep {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.99);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Precision Engineering HUD & Custom Cursor Halo
+   -------------------------------------------------------------------------- */
+#aero-telemetry-hud {
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 12px 30px -8px rgba(14, 116, 144, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transition: transform 0.3s var(--aero-ease-spring), box-shadow 0.3s ease;
+}
+
+#aero-telemetry-hud[data-scrolling="true"] {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow:
+    0 16px 36px -6px rgba(2, 132, 199, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Ambient glass cursor ring (desktop pointers only) */
+.aero-cursor-orb {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(14, 165, 233, 0.45);
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.65),
+    rgba(56, 189, 248, 0.12)
+  );
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.24);
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate3d(-100px, -100px, 0);
+  transition:
+    width 0.24s var(--aero-ease-spring),
+    height 0.24s var(--aero-ease-spring),
+    border-color 0.24s ease,
+    background 0.24s ease;
+}
+
+.aero-cursor-orb.is-hovering {
+  width: 52px;
+  height: 52px;
+  border-color: rgba(16, 185, 129, 0.65);
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.75),
+    rgba(16, 185, 129, 0.16)
+  );
+}
+
+/* --------------------------------------------------------------------------
+   7. Animated Engineering SVG & Progress Bars
+   -------------------------------------------------------------------------- */
+.aero-bar-fill {
+  position: relative;
+  overflow: hidden;
+  transition: width 0.85s var(--aero-ease-spring);
+}
+
+.aero-bar-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: aeroShimmer 2.8s infinite ease-in-out;
+}
+
+@keyframes aeroShimmer {
+  0% { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(120%); }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .aero-cursor-orb {
+    display: none !important;
+  }
+}
+
+@media print {
+  #aero-gear-layer,
+  .aero-cursor-orb,
+  #aero-telemetry-hud {
+    display: none !important;
+  }
+  .aero-glass {
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+}
