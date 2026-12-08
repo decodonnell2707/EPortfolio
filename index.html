@@ -26,236 +26,194 @@
                         mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
-                        canvas: '#FAFBFD',
                         slate: {
                             850: '#151e2e',
                             950: '#090d16',
                         }
-                    },
-                    boxShadow: {
-                        'soft': '0 8px 30px -4px rgba(14, 165, 233, 0.14), 0 2px 8px -1px rgba(15, 23, 42, 0.04)',
-                        'card-hover': '0 18px 38px -8px rgba(6, 182, 212, 0.24), 0 6px 14px -2px rgba(14, 165, 233, 0.12)',
-                        'aero-glass': '0 10px 32px rgba(14, 165, 233, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9)',
                     }
                 }
             }
         }
     </script>
 </head>
-<body class="aero-sky-bg text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 antialiased selection:bg-sky-500 selection:text-white relative overflow-x-hidden">
+<body class="eng-grid-bg text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 antialiased selection:bg-sky-600 selection:text-white relative overflow-x-hidden">
 
     <!-- Top Live Scroll Progress Bar -->
-    <div class="fixed top-0 left-0 right-0 h-[3.5px] z-50 bg-white/40 dark:bg-slate-800/60 no-print pointer-events-none">
-        <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-sky-400 via-cyan-400 to-emerald-400 shadow-[0_0_10px_rgba(56,189,248,0.8)] transition-[width] duration-75 ease-out"></div>
+    <div class="fixed top-0 left-0 right-0 h-[2.5px] z-50 bg-slate-200/80 dark:bg-slate-800/80 no-print pointer-events-none">
+        <div id="scroll-progress-bar" class="h-full w-0 bg-sky-600 dark:bg-sky-400 transition-[width] duration-75 ease-out"></div>
     </div>
 
-    <!-- Atmospheric Bokeh, Aurora Waves & Scroll-Driven Frosted-Glass Gears -->
+    <!-- Scroll-Driven Machined Precision Gears (Kept & Overhauled from Bubbles) -->
     <div class="pointer-events-none fixed inset-0 overflow-hidden z-0 no-print" aria-hidden="true">
-        <div class="absolute -top-28 -left-24 w-[34rem] h-[34rem] rounded-full bg-white/75 dark:bg-sky-500/10 blur-3xl"></div>
-        <div class="absolute -top-20 -right-24 w-[32rem] h-[32rem] rounded-full bg-emerald-200/50 dark:bg-emerald-500/10 blur-3xl"></div>
-        <div class="absolute -bottom-32 left-1/4 w-[42rem] h-[24rem] rounded-full bg-sky-200/55 dark:bg-cyan-500/10 blur-3xl"></div>
-
-        <svg class="absolute inset-x-0 top-12 w-full h-[360px] opacity-65 dark:opacity-25" viewBox="0 0 1440 360" preserveAspectRatio="none">
-            <defs>
-                <linearGradient id="aero-wave-1" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
-                    <stop offset="50%" stop-color="#34d399" stop-opacity="0.24"/>
-                    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.16"/>
-                </linearGradient>
-                <linearGradient id="aero-wave-2" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7"/>
-                    <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.45"/>
-                    <stop offset="100%" stop-color="#a7f3d0" stop-opacity="0.5"/>
-                </linearGradient>
-            </defs>
-            <path d="M0,140 C360,240 720,40 1440,160 L1440,0 L0,0 Z" fill="url(#aero-wave-1)"/>
-            <path d="M0,95 C420,190 940,15 1440,115" fill="none" stroke="url(#aero-wave-2)" stroke-width="2.5"/>
-        </svg>
-
-        <svg class="w-0 h-0 absolute" aria-hidden="true">
-            <defs>
-                <linearGradient id="frosted-gear-body" x1="15%" y1="10%" x2="85%" y2="90%">
-                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
-                    <stop offset="45%" stop-color="#bae6fd" stop-opacity="0.58"/>
-                    <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0.44"/>
-                </linearGradient>
-                <linearGradient id="frosted-gear-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
-                    <stop offset="55%" stop-color="#e0f2fe" stop-opacity="0.38"/>
-                    <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.55"/>
-                </linearGradient>
-            </defs>
-        </svg>
-
-        <div id="aero-gear-1" class="aero-frosted-gear absolute -top-8 -right-10 w-80 h-80 sm:w-96 sm:h-96 opacity-95 dark:opacity-50">
-            <svg viewBox="0 0 240 240" class="w-full h-full">
+        <!-- Gear 1: Top Right Spur Gear -->
+        <div id="machined-gear-1" class="machined-gear absolute -top-12 -right-12 w-80 h-80 sm:w-96 sm:h-96">
+            <svg viewBox="0 0 240 240" class="w-full h-full" fill="none" stroke="currentColor">
                 <g transform="translate(120,120)">
-                    <g fill="url(#frosted-gear-body)" stroke="rgba(255,255,255,0.95)" stroke-width="1.6">
-                        <rect x="-11" y="-108" width="22" height="24" rx="5" transform="rotate(0)"/>
-                        <rect x="-11" y="-108" width="22" height="24" rx="5" transform="rotate(30)"/>
-                        <rect x="-11" y="-108" width="22" height="24" rx="5" transform="rotate(60)"/>
-                        <rect x="-11" y="-108" width="22" height="24" rx="5" transform="rotate(90)"/>
-                        <rect x="-11" y="-108" width="22" height="24" rx="5" transform="rotate(120)"/>
-                        <rect x="-11" y="-108" width="22" height="24" rx="5" transform="rotate(150)"/>
-                        <rect x="-11" y="-108" width="22" height="24" rx="5" transform="rotate(180)"/>
-                        <rect x="-11" y="-108" width="22" height="24" rx="5" transform="rotate(210)"/>
-                        <rect x="-11" y="-108" width="22" height="24" rx="5" transform="rotate(240)"/>
-                        <rect x="-11" y="-108" width="22" height="24" rx="5" transform="rotate(270)"/>
-                        <rect x="-11" y="-108" width="22" height="24" rx="5" transform="rotate(300)"/>
-                        <rect x="-11" y="-108" width="22" height="24" rx="5" transform="rotate(330)"/>
+                    <g stroke-width="1.4">
+                        <rect x="-9" y="-110" width="18" height="22" rx="2" transform="rotate(0)"/>
+                        <rect x="-9" y="-110" width="18" height="22" rx="2" transform="rotate(30)"/>
+                        <rect x="-9" y="-110" width="18" height="22" rx="2" transform="rotate(60)"/>
+                        <rect x="-9" y="-110" width="18" height="22" rx="2" transform="rotate(90)"/>
+                        <rect x="-9" y="-110" width="18" height="22" rx="2" transform="rotate(120)"/>
+                        <rect x="-9" y="-110" width="18" height="22" rx="2" transform="rotate(150)"/>
+                        <rect x="-9" y="-110" width="18" height="22" rx="2" transform="rotate(180)"/>
+                        <rect x="-9" y="-110" width="18" height="22" rx="2" transform="rotate(210)"/>
+                        <rect x="-9" y="-110" width="18" height="22" rx="2" transform="rotate(240)"/>
+                        <rect x="-9" y="-110" width="18" height="22" rx="2" transform="rotate(270)"/>
+                        <rect x="-9" y="-110" width="18" height="22" rx="2" transform="rotate(300)"/>
+                        <rect x="-9" y="-110" width="18" height="22" rx="2" transform="rotate(330)"/>
                     </g>
-                    <path d="M 0,-88 A 88,88 0 1,0 0,88 A 88,88 0 1,0 0,-88 Z M 0,-56 A 56,56 0 1,1 0,56 A 56,56 0 1,1 0,-56 Z" fill="url(#frosted-gear-body)" fill-rule="evenodd" stroke="rgba(255,255,255,0.95)" stroke-width="1.8"/>
-                    <g fill="url(#frosted-gear-body)" stroke="rgba(255,255,255,0.9)" stroke-width="1.2">
-                        <rect x="-7" y="-58" width="14" height="116" rx="4" transform="rotate(0)"/>
-                        <rect x="-7" y="-58" width="14" height="116" rx="4" transform="rotate(60)"/>
-                        <rect x="-7" y="-58" width="14" height="116" rx="4" transform="rotate(120)"/>
-                    </g>
-                    <path d="M 0,-28 A 28,28 0 1,0 0,28 A 28,28 0 1,0 0,-28 Z M 0,-12 A 12,12 0 1,1 0,12 A 12,12 0 1,1 0,-12 Z" fill="url(#frosted-gear-sheen)" fill-rule="evenodd" stroke="rgba(255,255,255,0.95)" stroke-width="1.8"/>
+                    <circle r="90" stroke-width="1.6"/>
+                    <circle r="60" stroke-width="1.4"/>
+                    <line x1="-60" y1="0" x2="60" y2="0" stroke-width="1.4"/>
+                    <line x1="0" y1="-60" x2="0" y2="60" stroke-width="1.4"/>
+                    <line x1="-42" y1="-42" x2="42" y2="42" stroke-width="1.2"/>
+                    <line x1="-42" y1="42" x2="42" y2="-42" stroke-width="1.2"/>
+                    <circle r="24" stroke-width="1.6"/>
+                    <circle r="9" stroke-width="1.4"/>
                 </g>
             </svg>
         </div>
 
-        <div id="aero-gear-2" class="aero-frosted-gear absolute top-56 right-[14%] sm:right-[16%] w-44 h-44 sm:w-52 sm:h-52 opacity-90 dark:opacity-45">
-            <svg viewBox="0 0 200 200" class="w-full h-full">
+        <!-- Gear 2: Meshing Pinion Gear -->
+        <div id="machined-gear-2" class="machined-gear absolute top-52 right-[15%] w-44 h-44 sm:w-52 sm:h-52">
+            <svg viewBox="0 0 200 200" class="w-full h-full" fill="none" stroke="currentColor">
                 <g transform="translate(100,100)">
-                    <g fill="url(#frosted-gear-body)" stroke="rgba(255,255,255,0.94)" stroke-width="1.5">
-                        <rect x="-9" y="-88" width="18" height="20" rx="4" transform="rotate(0)"/>
-                        <rect x="-9" y="-88" width="18" height="20" rx="4" transform="rotate(45)"/>
-                        <rect x="-9" y="-88" width="18" height="20" rx="4" transform="rotate(90)"/>
-                        <rect x="-9" y="-88" width="18" height="20" rx="4" transform="rotate(135)"/>
-                        <rect x="-9" y="-88" width="18" height="20" rx="4" transform="rotate(180)"/>
-                        <rect x="-9" y="-88" width="18" height="20" rx="4" transform="rotate(225)"/>
-                        <rect x="-9" y="-88" width="18" height="20" rx="4" transform="rotate(270)"/>
-                        <rect x="-9" y="-88" width="18" height="20" rx="4" transform="rotate(315)"/>
+                    <g stroke-width="1.3">
+                        <rect x="-7.5" y="-88" width="15" height="18" rx="2" transform="rotate(0)"/>
+                        <rect x="-7.5" y="-88" width="15" height="18" rx="2" transform="rotate(45)"/>
+                        <rect x="-7.5" y="-88" width="15" height="18" rx="2" transform="rotate(90)"/>
+                        <rect x="-7.5" y="-88" width="15" height="18" rx="2" transform="rotate(135)"/>
+                        <rect x="-7.5" y="-88" width="15" height="18" rx="2" transform="rotate(180)"/>
+                        <rect x="-7.5" y="-88" width="15" height="18" rx="2" transform="rotate(225)"/>
+                        <rect x="-7.5" y="-88" width="15" height="18" rx="2" transform="rotate(270)"/>
+                        <rect x="-7.5" y="-88" width="15" height="18" rx="2" transform="rotate(315)"/>
                     </g>
-                    <path d="M 0,-72 A 72,72 0 1,0 0,72 A 72,72 0 1,0 0,-72 Z M 0,-42 A 42,42 0 1,1 0,42 A 42,42 0 1,1 0,-42 Z" fill="url(#frosted-gear-body)" fill-rule="evenodd" stroke="rgba(255,255,255,0.95)" stroke-width="1.6"/>
-                    <g fill="url(#frosted-gear-body)" stroke="rgba(255,255,255,0.88)" stroke-width="1.1">
-                        <rect x="-6" y="-44" width="12" height="88" rx="3" transform="rotate(22.5)"/>
-                        <rect x="-6" y="-44" width="12" height="88" rx="3" transform="rotate(112.5)"/>
-                    </g>
-                    <path d="M 0,-22 A 22,22 0 1,0 0,22 A 22,22 0 1,0 0,-22 Z M 0,-9 A 9,9 0 1,1 0,9 A 9,9 0 1,1 0,-9 Z" fill="url(#frosted-gear-sheen)" fill-rule="evenodd" stroke="rgba(255,255,255,0.95)" stroke-width="1.6"/>
+                    <circle r="72" stroke-width="1.5"/>
+                    <circle r="44" stroke-width="1.3"/>
+                    <line x1="-44" y1="0" x2="44" y2="0" stroke-width="1.2"/>
+                    <line x1="0" y1="-44" x2="0" y2="44" stroke-width="1.2"/>
+                    <circle r="18" stroke-width="1.5"/>
                 </g>
             </svg>
         </div>
 
-        <div id="aero-gear-3" class="aero-frosted-gear absolute top-[20rem] -left-14 w-72 h-72 sm:w-84 sm:h-84 opacity-90 dark:opacity-45">
-            <svg viewBox="0 0 240 240" class="w-full h-full">
+        <!-- Gear 3: Left Industrial Gear -->
+        <div id="machined-gear-3" class="machined-gear absolute top-[21rem] -left-16 w-72 h-72 sm:w-80 sm:h-80">
+            <svg viewBox="0 0 240 240" class="w-full h-full" fill="none" stroke="currentColor">
                 <g transform="translate(120,120)">
-                    <g fill="url(#frosted-gear-body)" stroke="rgba(255,255,255,0.92)" stroke-width="1.5">
-                        <rect x="-10" y="-104" width="20" height="22" rx="5" transform="rotate(15)"/>
-                        <rect x="-10" y="-104" width="20" height="22" rx="5" transform="rotate(51)"/>
-                        <rect x="-10" y="-104" width="20" height="22" rx="5" transform="rotate(87)"/>
-                        <rect x="-10" y="-104" width="20" height="22" rx="5" transform="rotate(123)"/>
-                        <rect x="-10" y="-104" width="20" height="22" rx="5" transform="rotate(159)"/>
-                        <rect x="-10" y="-104" width="20" height="22" rx="5" transform="rotate(195)"/>
-                        <rect x="-10" y="-104" width="20" height="22" rx="5" transform="rotate(231)"/>
-                        <rect x="-10" y="-104" width="20" height="22" rx="5" transform="rotate(267)"/>
-                        <rect x="-10" y="-104" width="20" height="22" rx="5" transform="rotate(303)"/>
-                        <rect x="-10" y="-104" width="20" height="22" rx="5" transform="rotate(339)"/>
+                    <g stroke-width="1.3">
+                        <rect x="-8.5" y="-104" width="17" height="20" rx="2" transform="rotate(18)"/>
+                        <rect x="-8.5" y="-104" width="17" height="20" rx="2" transform="rotate(54)"/>
+                        <rect x="-8.5" y="-104" width="17" height="20" rx="2" transform="rotate(90)"/>
+                        <rect x="-8.5" y="-104" width="17" height="20" rx="2" transform="rotate(126)"/>
+                        <rect x="-8.5" y="-104" width="17" height="20" rx="2" transform="rotate(162)"/>
+                        <rect x="-8.5" y="-104" width="17" height="20" rx="2" transform="rotate(198)"/>
+                        <rect x="-8.5" y="-104" width="17" height="20" rx="2" transform="rotate(234)"/>
+                        <rect x="-8.5" y="-104" width="17" height="20" rx="2" transform="rotate(270)"/>
+                        <rect x="-8.5" y="-104" width="17" height="20" rx="2" transform="rotate(306)"/>
+                        <rect x="-8.5" y="-104" width="17" height="20" rx="2" transform="rotate(342)"/>
                     </g>
-                    <path d="M 0,-85 A 85,85 0 1,0 0,85 A 85,85 0 1,0 0,-85 Z M 0,-52 A 52,52 0 1,1 0,52 A 52,52 0 1,1 0,-52 Z" fill="url(#frosted-gear-body)" fill-rule="evenodd" stroke="rgba(255,255,255,0.95)" stroke-width="1.6"/>
-                    <g fill="url(#frosted-gear-body)" stroke="rgba(255,255,255,0.9)" stroke-width="1.2">
-                        <rect x="-6.5" y="-54" width="13" height="108" rx="4" transform="rotate(0)"/>
-                        <rect x="-6.5" y="-54" width="13" height="108" rx="4" transform="rotate(72)"/>
-                        <rect x="-6.5" y="-54" width="13" height="108" rx="4" transform="rotate(144)"/>
-                    </g>
-                    <path d="M 0,-26 A 26,26 0 1,0 0,26 A 26,26 0 1,0 0,-26 Z M 0,-11 A 11,11 0 1,1 0,11 A 11,11 0 1,1 0,-11 Z" fill="url(#frosted-gear-sheen)" fill-rule="evenodd" stroke="rgba(255,255,255,0.95)" stroke-width="1.6"/>
+                    <circle r="86" stroke-width="1.5"/>
+                    <circle r="54" stroke-width="1.3"/>
+                    <line x1="-54" y1="0" x2="54" y2="0" stroke-width="1.2"/>
+                    <line x1="0" y1="-54" x2="0" y2="54" stroke-width="1.2"/>
+                    <circle r="20" stroke-width="1.5"/>
                 </g>
             </svg>
         </div>
 
-        <div id="aero-gear-4" class="aero-frosted-gear absolute bottom-12 right-[4%] w-56 h-56 opacity-85 dark:opacity-40">
-            <svg viewBox="0 0 200 200" class="w-full h-full">
+        <!-- Gear 4: Lower Right Gear -->
+        <div id="machined-gear-4" class="machined-gear absolute bottom-10 right-[5%] w-52 h-52">
+            <svg viewBox="0 0 200 200" class="w-full h-full" fill="none" stroke="currentColor">
                 <g transform="translate(100,100)">
-                    <g fill="url(#frosted-gear-body)" stroke="rgba(255,255,255,0.94)" stroke-width="1.5">
-                        <rect x="-9" y="-88" width="18" height="20" rx="4" transform="rotate(0)"/>
-                        <rect x="-9" y="-88" width="18" height="20" rx="4" transform="rotate(45)"/>
-                        <rect x="-9" y="-88" width="18" height="20" rx="4" transform="rotate(90)"/>
-                        <rect x="-9" y="-88" width="18" height="20" rx="4" transform="rotate(135)"/>
-                        <rect x="-9" y="-88" width="18" height="20" rx="4" transform="rotate(180)"/>
-                        <rect x="-9" y="-88" width="18" height="20" rx="4" transform="rotate(225)"/>
-                        <rect x="-9" y="-88" width="18" height="20" rx="4" transform="rotate(270)"/>
-                        <rect x="-9" y="-88" width="18" height="20" rx="4" transform="rotate(315)"/>
+                    <g stroke-width="1.3">
+                        <rect x="-7.5" y="-88" width="15" height="18" rx="2" transform="rotate(0)"/>
+                        <rect x="-7.5" y="-88" width="15" height="18" rx="2" transform="rotate(45)"/>
+                        <rect x="-7.5" y="-88" width="15" height="18" rx="2" transform="rotate(90)"/>
+                        <rect x="-7.5" y="-88" width="15" height="18" rx="2" transform="rotate(135)"/>
+                        <rect x="-7.5" y="-88" width="15" height="18" rx="2" transform="rotate(180)"/>
+                        <rect x="-7.5" y="-88" width="15" height="18" rx="2" transform="rotate(225)"/>
+                        <rect x="-7.5" y="-88" width="15" height="18" rx="2" transform="rotate(270)"/>
+                        <rect x="-7.5" y="-88" width="15" height="18" rx="2" transform="rotate(315)"/>
                     </g>
-                    <path d="M 0,-72 A 72,72 0 1,0 0,72 A 72,72 0 1,0 0,-72 Z M 0,-42 A 42,42 0 1,1 0,42 A 42,42 0 1,1 0,-42 Z" fill="url(#frosted-gear-body)" fill-rule="evenodd" stroke="rgba(255,255,255,0.95)" stroke-width="1.6"/>
-                    <path d="M 0,-22 A 22,22 0 1,0 0,22 A 22,22 0 1,0 0,-22 Z M 0,-9 A 9,9 0 1,1 0,9 A 9,9 0 1,1 0,-9 Z" fill="url(#frosted-gear-sheen)" fill-rule="evenodd" stroke="rgba(255,255,255,0.95)" stroke-width="1.6"/>
+                    <circle r="72" stroke-width="1.5"/>
+                    <circle r="42" stroke-width="1.3"/>
+                    <circle r="16" stroke-width="1.5"/>
                 </g>
             </svg>
         </div>
     </div>
 
-    <!-- Floating Glass Status Pill (Bottom Left on Desktop) -->
-    <aside id="telemetry-hud" class="hidden md:flex fixed bottom-5 left-5 z-40 items-center gap-3 px-4 py-2 rounded-full aero-glass font-mono text-[11px] text-slate-700 dark:text-slate-200 no-print">
+    <!-- Floating Telemetry Bar (Bottom Left on Desktop) -->
+    <aside id="telemetry-hud" class="hidden md:flex fixed bottom-5 left-5 z-40 items-center gap-3 px-3.5 py-2 rounded-lg eng-panel font-mono text-[11px] text-slate-700 dark:text-slate-200 no-print">
         <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-emerald-500 to-cyan-400 shadow-[0_0_8px_rgba(16,185,129,0.75)] animate-pulse"></span>
-            <span id="hud-section-code" class="font-bold text-sky-700 dark:text-sky-300">01 // ABOUT ME</span>
+            <span class="w-2 h-2 rounded-xs bg-sky-600 dark:bg-sky-400"></span>
+            <span id="hud-section-code" class="font-semibold text-slate-900 dark:text-white">01 // ABOUT ME</span>
         </div>
-        <span class="text-sky-300 dark:text-slate-700">•</span>
+        <span class="text-slate-300 dark:text-slate-700">|</span>
         <div class="flex items-center gap-1.5">
-            <span class="text-slate-500 dark:text-slate-400">SCROLL:</span>
+            <span class="text-slate-500 dark:text-slate-400">SCROLL</span>
             <span id="hud-scroll-pct" class="font-semibold text-slate-900 dark:text-white w-8 text-right">0%</span>
         </div>
-        <span class="text-sky-300 dark:text-slate-700">•</span>
-        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to Top" class="inline-flex items-center gap-1 text-sky-700 dark:text-sky-300 hover:text-emerald-600 transition-colors font-semibold">
+        <span class="text-slate-300 dark:text-slate-700">|</span>
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to Top" class="inline-flex items-center gap-1 text-sky-700 dark:text-sky-400 hover:underline font-semibold">
             <i data-lucide="arrow-up" class="w-3 h-3"></i>
             <span>TOP</span>
         </button>
     </aside>
 
-    <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
-
     <!-- Top Navigation Header -->
-    <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/75 dark:bg-slate-950/80 border-b border-white/90 dark:border-slate-800 shadow-[0_4px_20px_rgba(14,165,233,0.08)] no-print">
+    <header class="sticky top-0 z-40 w-full bg-white/92 dark:bg-slate-950/92 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 no-print">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <div class="flex items-center gap-3">
                     <button onclick="switchTab('about')" class="flex items-center gap-3 text-left group focus:outline-none">
-                        <div class="aero-btn w-9 h-9 rounded-full text-white flex items-center justify-center font-mono font-bold text-sm tracking-tighter group-hover:scale-105 transition-transform">
+                        <div class="w-9 h-9 rounded-lg bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 flex items-center justify-center font-mono font-bold text-sm tracking-tight group-hover:bg-sky-700 dark:group-hover:bg-sky-400 transition-colors">
                             DO
                         </div>
                         <div>
                             <span class="font-display font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white block leading-none">Declan O'Donnell</span>
-                            <span class="font-mono text-[11px] text-sky-700 dark:text-sky-300 font-medium block mt-1">UBC Okanagan • BASc Engineering</span>
+                            <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400 block mt-1">UBC Okanagan • BASc Engineering</span>
                         </div>
                     </button>
                 </div>
 
-                <nav class="hidden lg:flex items-center gap-1 bg-white/65 dark:bg-slate-900/75 p-1 rounded-full border border-white/90 dark:border-slate-800 shadow-inner" aria-label="ePortfolio Sections">
-                    <button onclick="switchTab('about')" data-tab="about" class="nav-tab px-4 py-1.5 rounded-full text-xs font-medium transition-all">About Me</button>
-                    <button onclick="switchTab('design-project')" data-tab="design-project" class="nav-tab px-4 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+                <nav class="hidden lg:flex items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-lg border border-slate-200 dark:border-slate-800" aria-label="ePortfolio Sections">
+                    <button onclick="switchTab('about')" data-tab="about" class="nav-tab px-3.5 py-1.5 rounded-md text-xs font-medium transition-all">About Me</button>
+                    <button onclick="switchTab('design-project')" data-tab="design-project" class="nav-tab px-3.5 py-1.5 rounded-md text-xs font-medium transition-all flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                         <span>APSC 169 Design Project</span>
                     </button>
-                    <button onclick="switchTab('reflection')" data-tab="reflection" class="nav-tab px-4 py-1.5 rounded-full text-xs font-medium transition-all">Personal Reflection</button>
-                    <button onclick="switchTab('experience')" data-tab="experience" class="nav-tab px-4 py-1.5 rounded-full text-xs font-medium transition-all">Experience & Projects</button>
-                    <button onclick="switchTab('skills')" data-tab="skills" class="nav-tab px-4 py-1.5 rounded-full text-xs font-medium transition-all">Skills & Education</button>
+                    <button onclick="switchTab('reflection')" data-tab="reflection" class="nav-tab px-3.5 py-1.5 rounded-md text-xs font-medium transition-all">Personal Reflection</button>
+                    <button onclick="switchTab('experience')" data-tab="experience" class="nav-tab px-3.5 py-1.5 rounded-md text-xs font-medium transition-all">Experience & Projects</button>
+                    <button onclick="switchTab('skills')" data-tab="skills" class="nav-tab px-3.5 py-1.5 rounded-md text-xs font-medium transition-all">Skills & Education</button>
                 </nav>
 
                 <div class="flex items-center gap-2">
-                    <button onclick="triggerPrintResume()" title="Print or Save Resume as PDF" class="aero-btn inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-mono font-semibold text-white transition-all">
+                    <button onclick="triggerPrintResume()" title="Print or Save Resume as PDF" class="eng-btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono font-semibold">
                         <i data-lucide="printer" class="w-3.5 h-3.5"></i>
                         <span class="hidden sm:inline">Resume PDF</span>
                     </button>
 
-                    <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Color Theme" title="Switch Daylight / Night Mode" class="p-2 rounded-full border border-white/90 dark:border-slate-800 bg-white/80 dark:bg-slate-900 text-sky-700 dark:text-slate-300 hover:bg-white hover:text-cyan-600 transition-colors shadow-2xs">
+                    <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Color Theme" title="Switch Light / Dark Mode" class="eng-btn-secondary p-2">
                         <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
                         <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
                     </button>
 
-                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open Navigation Menu" class="lg:hidden p-2 rounded-full border border-white/90 dark:border-slate-800 bg-white/80 dark:bg-slate-900 text-slate-700 dark:text-slate-300">
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open Navigation Menu" class="lg:hidden eng-btn-secondary p-2">
                         <i data-lucide="menu" class="w-4 h-4"></i>
                     </button>
                 </div>
             </div>
         </div>
 
-        <div id="mobile-menu" class="hidden lg:hidden border-t border-white/80 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl px-4 py-3 space-y-1 shadow-lg">
-            <button onclick="switchTab('about'); toggleMobileMenu();" data-tab-mobile="about" class="mobile-nav-tab w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium">1. About Me</button>
-            <button onclick="switchTab('design-project'); toggleMobileMenu();" data-tab-mobile="design-project" class="mobile-nav-tab w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium">2. APSC 169 Design Project (Solar AC)</button>
-            <button onclick="switchTab('reflection'); toggleMobileMenu();" data-tab-mobile="reflection" class="mobile-nav-tab w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium">3. Personal Reflection</button>
-            <button onclick="switchTab('experience'); toggleMobileMenu();" data-tab-mobile="experience" class="mobile-nav-tab w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium">4. Experience & Projects</button>
-            <button onclick="switchTab('skills'); toggleMobileMenu();" data-tab-mobile="skills" class="mobile-nav-tab w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium">5. Skills, Education & Certifications</button>
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1">
+            <button onclick="switchTab('about'); toggleMobileMenu();" data-tab-mobile="about" class="mobile-nav-tab w-full text-left px-3.5 py-2 rounded-lg text-sm font-medium">1. About Me</button>
+            <button onclick="switchTab('design-project'); toggleMobileMenu();" data-tab-mobile="design-project" class="mobile-nav-tab w-full text-left px-3.5 py-2 rounded-lg text-sm font-medium">2. APSC 169 Design Project (Solar AC)</button>
+            <button onclick="switchTab('reflection'); toggleMobileMenu();" data-tab-mobile="reflection" class="mobile-nav-tab w-full text-left px-3.5 py-2 rounded-lg text-sm font-medium">3. Personal Reflection</button>
+            <button onclick="switchTab('experience'); toggleMobileMenu();" data-tab-mobile="experience" class="mobile-nav-tab w-full text-left px-3.5 py-2 rounded-lg text-sm font-medium">4. Experience & Projects</button>
+            <button onclick="switchTab('skills'); toggleMobileMenu();" data-tab-mobile="skills" class="mobile-nav-tab w-full text-left px-3.5 py-2 rounded-lg text-sm font-medium">5. Skills, Education & Certifications</button>
         </div>
     </header>
 
@@ -266,13 +224,11 @@
         <!-- PAGE 1: ABOUT ME                                          -->
         <!-- ========================================================= -->
         <section id="section-about" class="tab-section print-include space-y-8">
-            <div class="aero-glass rounded-3xl p-6 sm:p-10 relative overflow-hidden">
-                <div class="absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-sky-400 via-cyan-400 to-emerald-400"></div>
-
+            <div class="eng-panel p-6 sm:p-10 border-t-4 border-t-sky-600 dark:border-t-sky-400">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     <div class="lg:col-span-8 space-y-5">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 dark:bg-sky-950/60 border border-sky-200/80 dark:border-sky-800/60 text-sky-800 dark:text-sky-200 font-mono text-xs font-semibold shadow-2xs">
-                            <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-emerald-400 to-cyan-400 animate-pulse"></span>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-mono text-xs font-medium">
+                            <span class="w-2 h-2 rounded-xs bg-emerald-600 dark:bg-emerald-400"></span>
                             <span>Bachelor of Applied Science • UBC Okanagan (Sept. 2026 – Present)</span>
                         </div>
 
@@ -280,7 +236,7 @@
                             <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                                 Declan Joseph O'Donnell
                             </h1>
-                            <p class="mt-2 text-lg sm:text-xl font-display font-bold bg-gradient-to-r from-sky-600 via-cyan-600 to-emerald-600 dark:from-sky-400 dark:to-emerald-400 bg-clip-text text-transparent">
+                            <p class="mt-2 text-lg sm:text-xl font-display font-semibold text-sky-700 dark:text-sky-400">
                                 First-Year Engineering Student • CAD/CAM Manufacturing & Sustainable Design
                             </p>
                         </div>
@@ -297,7 +253,7 @@
                             </p>
                         </div>
 
-                        <div class="flex flex-wrap items-center gap-y-2 gap-x-5 pt-1 text-xs font-mono text-slate-700 dark:text-slate-300">
+                        <div class="flex flex-wrap items-center gap-y-2 gap-x-5 pt-1 text-xs font-mono text-slate-600 dark:text-slate-300">
                             <span class="inline-flex items-center gap-1.5">
                                 <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-600 dark:text-sky-400"></i>
                                 Kelowna, British Columbia
@@ -313,15 +269,15 @@
                         </div>
 
                         <div class="flex flex-wrap items-center gap-3 pt-2 no-print">
-                            <button onclick="switchTab('design-project')" class="aero-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-white font-semibold text-sm transition-all hover:-translate-y-0.5">
+                            <button onclick="switchTab('design-project')" class="eng-btn-primary inline-flex items-center gap-2 px-5 py-2.5 font-semibold text-sm">
                                 <span>Explore APSC 169 Design Project</span>
                                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </button>
-                            <button onclick="switchTab('reflection')" class="aero-btn-mint inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-white font-semibold text-sm transition-all hover:-translate-y-0.5">
-                                <i data-lucide="video" class="w-4 h-4"></i>
+                            <button onclick="switchTab('reflection')" class="eng-btn-secondary inline-flex items-center gap-2 px-5 py-2.5 font-semibold text-sm">
+                                <i data-lucide="video" class="w-4 h-4 text-amber-600"></i>
                                 <span>Personal Reflection</span>
                             </button>
-                            <button onclick="copyToClipboard('decodonnell2007@outlook.com', 'Copied decodonnell2007@outlook.com')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/85 dark:bg-slate-900 border border-white dark:border-slate-700 hover:bg-white text-sky-800 dark:text-slate-200 font-mono text-xs font-semibold shadow-2xs transition-all">
+                            <button onclick="copyToClipboard('decodonnell2007@outlook.com', 'Copied decodonnell2007@outlook.com')" class="eng-btn-secondary inline-flex items-center gap-2 px-4 py-2.5 font-mono text-xs font-semibold">
                                 <i data-lucide="copy" class="w-3.5 h-3.5 text-sky-600"></i>
                                 <span>Copy Email</span>
                             </button>
@@ -329,21 +285,21 @@
                     </div>
 
                     <div class="lg:col-span-4">
-                        <div class="tilt-card rounded-3xl border border-white/95 dark:border-slate-800 bg-gradient-to-b from-white/90 via-sky-50/75 to-emerald-50/70 dark:from-slate-900 dark:to-slate-950 p-5 shadow-aero-glass space-y-4 relative overflow-hidden">
-                            <div class="aero-photo-frame aspect-square w-full bg-gradient-to-br from-sky-400 via-cyan-500 to-emerald-400 relative flex flex-col items-center justify-center text-center p-4">
-                                <img id="headshot-preview" src="" alt="Declan Joseph O'Donnell" class="aero-img-zoom hidden absolute inset-0 w-full h-full object-cover z-10">
+                        <div class="tilt-card eng-panel p-5 space-y-4">
+                            <div class="eng-media-frame aspect-square w-full bg-slate-900 relative flex flex-col items-center justify-center text-center p-4">
+                                <img id="headshot-preview" src="" alt="Declan Joseph O'Donnell" class="eng-img-zoom hidden absolute inset-0 w-full h-full object-cover z-10">
 
-                                <div id="headshot-fallback" class="relative z-0 flex flex-col items-center justify-center text-white space-y-2.5">
-                                    <div class="w-20 h-20 rounded-full bg-white/25 backdrop-blur-md border border-white/75 flex items-center justify-center shadow-md">
-                                        <i data-lucide="user" class="w-10 h-10 text-white"></i>
+                                <div id="headshot-fallback" class="relative z-0 flex flex-col items-center justify-center text-slate-200 space-y-2.5">
+                                    <div class="w-20 h-20 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center">
+                                        <i data-lucide="user" class="w-10 h-10 text-sky-400"></i>
                                     </div>
                                     <div>
-                                        <div class="font-display text-sm font-bold tracking-wide drop-shadow-2xs">Declan O'Donnell</div>
-                                        <div class="font-mono text-[11px] text-white/90">UBC Okanagan Engineering</div>
+                                        <div class="font-display text-sm font-bold text-white">Declan O'Donnell</div>
+                                        <div class="font-mono text-[11px] text-slate-400">UBC Okanagan Engineering</div>
                                     </div>
                                 </div>
 
-                                <label for="headshot-input" class="no-print cursor-pointer absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-white dark:border-slate-700 text-[11px] font-mono font-semibold text-sky-700 dark:text-sky-300 shadow-sm hover:scale-105 transition-transform">
+                                <label for="headshot-input" class="no-print cursor-pointer absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white/95 dark:bg-slate-900/95 border border-slate-300 dark:border-slate-700 text-[11px] font-mono font-semibold text-slate-800 dark:text-slate-200 hover:border-sky-500 transition-colors">
                                     <i data-lucide="camera" class="w-3.5 h-3.5 text-sky-600"></i>
                                     <span>Add Photo</span>
                                 </label>
@@ -351,21 +307,21 @@
                             </div>
 
                             <div class="space-y-2 font-mono text-xs pt-1">
-                                <div class="flex items-center justify-between py-1.5 border-b border-sky-200/60 dark:border-slate-800">
-                                    <span class="text-slate-500">Campus:</span>
+                                <div class="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-slate-800">
+                                    <span class="text-slate-500">CAMPUS</span>
                                     <span class="text-slate-900 dark:text-white font-semibold">UBC Okanagan</span>
                                 </div>
-                                <div class="flex items-center justify-between py-1.5 border-b border-sky-200/60 dark:border-slate-800">
-                                    <span class="text-slate-500">Design Team:</span>
+                                <div class="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-slate-800">
+                                    <span class="text-slate-500">DESIGN TEAM</span>
                                     <span class="text-sky-700 dark:text-sky-400 font-semibold">APSC 169 • L2E-4</span>
                                 </div>
-                                <div class="flex items-center justify-between py-1.5 border-b border-sky-200/60 dark:border-slate-800">
-                                    <span class="text-slate-500">Diploma:</span>
+                                <div class="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-slate-800">
+                                    <span class="text-slate-500">CREDENTIALS</span>
                                     <span class="text-slate-900 dark:text-white font-semibold">OSSD + SHSM Mfg.</span>
                                 </div>
                                 <div class="flex items-center justify-between py-1">
-                                    <span class="text-slate-500">Safety Certs:</span>
-                                    <span class="text-emerald-700 dark:text-emerald-400 font-semibold">8 Active Credentials</span>
+                                    <span class="text-slate-500">SAFETY CERTS</span>
+                                    <span class="text-emerald-700 dark:text-emerald-400 font-semibold">8 Active</span>
                                 </div>
                             </div>
                         </div>
@@ -374,95 +330,95 @@
             </div>
 
             <!-- Engineering Stack Marquee -->
-            <div class="marquee-wrapper overflow-hidden rounded-full aero-glass py-3 no-print">
-                <div class="marquee-track font-mono text-xs font-semibold tracking-wider text-slate-700 dark:text-slate-200">
+            <div class="marquee-wrapper overflow-hidden rounded-lg eng-panel py-2.5 no-print">
+                <div class="marquee-track font-mono text-xs font-medium tracking-wider text-slate-700 dark:text-slate-300">
                     <div class="flex items-center gap-6 px-4">
-                        <span class="inline-flex items-center gap-2 text-sky-700 dark:text-sky-300"><span class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_6px_#38bdf8]"></span>ONSHAPE 3D CAD</span>
-                        <span class="text-cyan-400">✦</span>
-                        <span class="inline-flex items-center gap-2 text-emerald-700 dark:text-emerald-300"><span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]"></span>MASTERCAM CNC TOOLPATHS</span>
-                        <span class="text-cyan-400">✦</span>
+                        <span class="text-sky-700 dark:text-sky-400 font-semibold">ONSHAPE 3D CAD</span>
+                        <span class="text-slate-300 dark:text-slate-700">/</span>
+                        <span class="text-amber-700 dark:text-amber-400 font-semibold">MASTERCAM CNC TOOLPATHS</span>
+                        <span class="text-slate-300 dark:text-slate-700">/</span>
                         <span>MANUAL MILLING & LATHE OPERATIONS</span>
-                        <span class="text-cyan-400">✦</span>
-                        <span class="inline-flex items-center gap-2 text-sky-700 dark:text-sky-300"><span class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_6px_#38bdf8]"></span>WEIGHTED DECISION MATRICES</span>
-                        <span class="text-cyan-400">✦</span>
+                        <span class="text-slate-300 dark:text-slate-700">/</span>
+                        <span class="text-sky-700 dark:text-sky-400 font-semibold">WEIGHTED DECISION MATRICES</span>
+                        <span class="text-slate-300 dark:text-slate-700">/</span>
                         <span>SENSITIVITY ANALYSIS</span>
-                        <span class="text-cyan-400">✦</span>
-                        <span class="inline-flex items-center gap-2 text-emerald-700 dark:text-emerald-300"><span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]"></span>SUSTAINABLE ENGINEERING DESIGN</span>
-                        <span class="text-cyan-400">✦</span>
+                        <span class="text-slate-300 dark:text-slate-700">/</span>
+                        <span class="text-emerald-700 dark:text-emerald-400 font-semibold">SUSTAINABLE ENGINEERING DESIGN</span>
+                        <span class="text-slate-300 dark:text-slate-700">/</span>
                         <span>5×5 RISK ASSESSMENT</span>
-                        <span class="text-cyan-400">✦</span>
+                        <span class="text-slate-300 dark:text-slate-700">/</span>
                         <span>SIMPLIFIED LIFE CYCLE ANALYSIS</span>
-                        <span class="text-cyan-400">✦</span>
+                        <span class="text-slate-300 dark:text-slate-700">/</span>
                     </div>
                     <div class="flex items-center gap-6 px-4" aria-hidden="true">
-                        <span class="inline-flex items-center gap-2 text-sky-700 dark:text-sky-300"><span class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_6px_#38bdf8]"></span>ONSHAPE 3D CAD</span>
-                        <span class="text-cyan-400">✦</span>
-                        <span class="inline-flex items-center gap-2 text-emerald-700 dark:text-emerald-300"><span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]"></span>MASTERCAM CNC TOOLPATHS</span>
-                        <span class="text-cyan-400">✦</span>
+                        <span class="text-sky-700 dark:text-sky-400 font-semibold">ONSHAPE 3D CAD</span>
+                        <span class="text-slate-300 dark:text-slate-700">/</span>
+                        <span class="text-amber-700 dark:text-amber-400 font-semibold">MASTERCAM CNC TOOLPATHS</span>
+                        <span class="text-slate-300 dark:text-slate-700">/</span>
                         <span>MANUAL MILLING & LATHE OPERATIONS</span>
-                        <span class="text-cyan-400">✦</span>
-                        <span class="inline-flex items-center gap-2 text-sky-700 dark:text-sky-300"><span class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_6px_#38bdf8]"></span>WEIGHTED DECISION MATRICES</span>
-                        <span class="text-cyan-400">✦</span>
+                        <span class="text-slate-300 dark:text-slate-700">/</span>
+                        <span class="text-sky-700 dark:text-sky-400 font-semibold">WEIGHTED DECISION MATRICES</span>
+                        <span class="text-slate-300 dark:text-slate-700">/</span>
                         <span>SENSITIVITY ANALYSIS</span>
-                        <span class="text-cyan-400">✦</span>
-                        <span class="inline-flex items-center gap-2 text-emerald-700 dark:text-emerald-300"><span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]"></span>SUSTAINABLE ENGINEERING DESIGN</span>
-                        <span class="text-cyan-400">✦</span>
+                        <span class="text-slate-300 dark:text-slate-700">/</span>
+                        <span class="text-emerald-700 dark:text-emerald-400 font-semibold">SUSTAINABLE ENGINEERING DESIGN</span>
+                        <span class="text-slate-300 dark:text-slate-700">/</span>
                         <span>5×5 RISK ASSESSMENT</span>
-                        <span class="text-cyan-400">✦</span>
+                        <span class="text-slate-300 dark:text-slate-700">/</span>
                         <span>SIMPLIFIED LIFE CYCLE ANALYSIS</span>
-                        <span class="text-cyan-400">✦</span>
+                        <span class="text-slate-300 dark:text-slate-700">/</span>
                     </div>
                 </div>
             </div>
 
             <!-- Highlights Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <button onclick="switchTab('design-project')" class="reveal-item tilt-card aero-glass text-left rounded-2xl p-5 hover:shadow-card-hover transition-all group">
+                <button onclick="switchTab('design-project')" class="reveal-item tilt-card eng-panel eng-panel-hover text-left p-5 border-t-2 border-t-amber-500 group">
                     <div class="flex items-center justify-between">
-                        <span class="font-mono text-xs text-sky-700 dark:text-sky-300 font-bold uppercase tracking-wider">APSC 169 Project</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-sky-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        <span class="font-mono text-[11px] text-amber-700 dark:text-amber-400 font-bold uppercase tracking-wider">Solar / Thermal</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition-colors"></i>
                     </div>
                     <div class="mt-2 font-display text-lg font-bold text-slate-900 dark:text-white">Solar Window AC</div>
-                    <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">22,200 BTU/h sustainable cooling retrofit (3 prototypes & PV bench tests).</p>
+                    <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">22,200 BTU/h sustainable cooling retrofit (3 prototypes & PV bench tests).</p>
                 </button>
 
-                <button onclick="switchTab('experience')" style="transition-delay: 80ms;" class="reveal-item tilt-card aero-glass text-left rounded-2xl p-5 hover:shadow-card-hover transition-all group">
+                <button onclick="switchTab('experience')" style="transition-delay: 80ms;" class="reveal-item tilt-card eng-panel eng-panel-hover text-left p-5 border-t-2 border-t-sky-600 group">
                     <div class="flex items-center justify-between">
-                        <span class="font-mono text-xs text-emerald-700 dark:text-emerald-300 font-bold uppercase tracking-wider">Fabrication</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-emerald-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        <span class="font-mono text-[11px] text-sky-700 dark:text-sky-400 font-bold uppercase tracking-wider">CAD / CAM / CNC</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-sky-600 transition-colors"></i>
                     </div>
                     <div class="mt-2 font-display text-lg font-bold text-slate-900 dark:text-white">CNC Wheel Assembly</div>
-                    <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Onshape CAD, Mastercam CNC engraving, manual mill & lathe machining.</p>
+                    <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Onshape CAD, Mastercam CNC engraving, manual mill & lathe machining.</p>
                 </button>
 
-                <button onclick="switchTab('experience')" style="transition-delay: 160ms;" class="reveal-item tilt-card aero-glass text-left rounded-2xl p-5 hover:shadow-card-hover transition-all group">
+                <button onclick="switchTab('experience')" style="transition-delay: 160ms;" class="reveal-item tilt-card eng-panel eng-panel-hover text-left p-5 border-t-2 border-t-emerald-600 group">
                     <div class="flex items-center justify-between">
-                        <span class="font-mono text-xs text-sky-700 dark:text-sky-300 font-bold uppercase tracking-wider">Leadership</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-sky-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 font-bold uppercase tracking-wider">Operations</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-emerald-600 transition-colors"></i>
                     </div>
                     <div class="mt-2 font-display text-lg font-bold text-slate-900 dark:text-white"><span class="count-up" data-target="3" data-suffix="+ Yrs">3+ Yrs</span> Aquatics Ops</div>
-                    <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Deck Coordinator, Lifeguard & Instructor with City of Mississauga.</p>
+                    <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Deck Coordinator, Lifeguard & Instructor with City of Mississauga.</p>
                 </button>
 
-                <button onclick="switchTab('skills')" style="transition-delay: 240ms;" class="reveal-item tilt-card aero-glass text-left rounded-2xl p-5 hover:shadow-card-hover transition-all group">
+                <button onclick="switchTab('skills')" style="transition-delay: 240ms;" class="reveal-item tilt-card eng-panel eng-panel-hover text-left p-5 border-t-2 border-t-slate-700 dark:border-t-slate-300 group">
                     <div class="flex items-center justify-between">
-                        <span class="font-mono text-xs text-emerald-700 dark:text-emerald-300 font-bold uppercase tracking-wider">Credentials</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-emerald-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        <span class="font-mono text-[11px] text-slate-700 dark:text-slate-300 font-bold uppercase tracking-wider">Safety & Compliance</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-slate-700 transition-colors"></i>
                     </div>
                     <div class="mt-2 font-display text-lg font-bold text-slate-900 dark:text-white"><span class="count-up" data-target="8" data-suffix=" Active">8 Active</span> Certs</div>
-                    <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Lockout/Tagout, Confined Space Entry, National Lifeguard & First Aid.</p>
+                    <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Lockout/Tagout, Confined Space Entry, National Lifeguard & First Aid.</p>
                 </button>
             </div>
 
             <!-- Personal Interests & Contact -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div class="reveal-item reveal-left lg:col-span-2 aero-glass rounded-3xl p-6 sm:p-8 space-y-5">
-                    <div class="flex items-center justify-between">
+                <div class="reveal-item lg:col-span-2 eng-panel p-6 sm:p-8 space-y-5">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                         <div>
                             <h2 class="font-display text-lg font-bold text-slate-900 dark:text-white">Beyond the Lab: Personal Interests & Motivations</h2>
-                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Creative and outdoor pursuits that shape my perspective as a designer</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Creative and outdoor pursuits that shape my perspective as a designer</p>
                         </div>
-                        <span class="font-mono text-xs px-3 py-1 rounded-full bg-white/80 dark:bg-slate-800 text-sky-700 dark:text-sky-300 border border-sky-200/80 dark:border-slate-700 font-semibold">CHARACTER</span>
+                        <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">PROFILE</span>
                     </div>
 
                     <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -470,75 +426,75 @@
                     </p>
 
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                        <div class="p-3.5 rounded-2xl bg-white/75 dark:bg-slate-950/70 border border-white dark:border-slate-800 flex items-center gap-3 shadow-2xs hover:-translate-y-0.5 transition-transform">
-                            <div class="aero-btn w-9 h-9 rounded-full text-white flex items-center justify-center shrink-0">
+                        <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 flex items-center gap-3">
+                            <div class="w-8 h-8 rounded bg-sky-600/10 text-sky-700 dark:text-sky-400 flex items-center justify-center shrink-0">
                                 <i data-lucide="camera" class="w-4 h-4"></i>
                             </div>
                             <div>
                                 <div class="font-display font-bold text-xs text-slate-900 dark:text-white">Photography</div>
-                                <div class="text-[11px] text-slate-600 dark:text-slate-400">Composition & framing</div>
+                                <div class="text-[11px] text-slate-500">Composition & framing</div>
                             </div>
                         </div>
 
-                        <div class="p-3.5 rounded-2xl bg-white/75 dark:bg-slate-950/70 border border-white dark:border-slate-800 flex items-center gap-3 shadow-2xs hover:-translate-y-0.5 transition-transform">
-                            <div class="aero-btn-mint w-9 h-9 rounded-full text-white flex items-center justify-center shrink-0">
+                        <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 flex items-center gap-3">
+                            <div class="w-8 h-8 rounded bg-emerald-600/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
                                 <i data-lucide="mountain" class="w-4 h-4"></i>
                             </div>
                             <div>
                                 <div class="font-display font-bold text-xs text-slate-900 dark:text-white">Hiking & Travel</div>
-                                <div class="text-[11px] text-slate-600 dark:text-slate-400">Okanagan trails</div>
+                                <div class="text-[11px] text-slate-500">Okanagan trails</div>
                             </div>
                         </div>
 
-                        <div class="p-3.5 rounded-2xl bg-white/75 dark:bg-slate-950/70 border border-white dark:border-slate-800 flex items-center gap-3 shadow-2xs hover:-translate-y-0.5 transition-transform">
-                            <div class="aero-btn w-9 h-9 rounded-full text-white flex items-center justify-center shrink-0">
+                        <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 flex items-center gap-3">
+                            <div class="w-8 h-8 rounded bg-amber-600/10 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">
                                 <i data-lucide="film" class="w-4 h-4"></i>
                             </div>
                             <div>
                                 <div class="font-display font-bold text-xs text-slate-900 dark:text-white">Visual & Film Art</div>
-                                <div class="text-[11px] text-slate-600 dark:text-slate-400">Editing & clarity</div>
+                                <div class="text-[11px] text-slate-500">Editing & clarity</div>
                             </div>
                         </div>
 
-                        <div class="p-3.5 rounded-2xl bg-white/75 dark:bg-slate-950/70 border border-white dark:border-slate-800 flex items-center gap-3 shadow-2xs hover:-translate-y-0.5 transition-transform">
-                            <div class="aero-btn-mint w-9 h-9 rounded-full text-white flex items-center justify-center shrink-0">
+                        <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 flex items-center gap-3">
+                            <div class="w-8 h-8 rounded bg-slate-700/10 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
                                 <i data-lucide="music" class="w-4 h-4"></i>
                             </div>
                             <div>
                                 <div class="font-display font-bold text-xs text-slate-900 dark:text-white">Music</div>
-                                <div class="text-[11px] text-slate-600 dark:text-slate-400">Rhythm & focus</div>
+                                <div class="text-[11px] text-slate-500">Rhythm & focus</div>
                             </div>
                         </div>
 
-                        <div class="p-3.5 rounded-2xl bg-white/75 dark:bg-slate-950/70 border border-white dark:border-slate-800 flex items-center gap-3 sm:col-span-2 shadow-2xs hover:-translate-y-0.5 transition-transform">
-                            <div class="aero-btn w-9 h-9 rounded-full text-white flex items-center justify-center shrink-0">
+                        <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 flex items-center gap-3 sm:col-span-2">
+                            <div class="w-8 h-8 rounded bg-sky-600/10 text-sky-700 dark:text-sky-400 flex items-center justify-center shrink-0">
                                 <i data-lucide="atom" class="w-4 h-4"></i>
                             </div>
                             <div>
                                 <div class="font-display font-bold text-xs text-slate-900 dark:text-white">Applied Physics & Prototyping</div>
-                                <div class="text-[11px] text-slate-600 dark:text-slate-400">Translating theory into physical mechanisms</div>
+                                <div class="text-[11px] text-slate-500">Translating theory into physical mechanisms</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="reveal-item reveal-right aero-glass rounded-3xl p-6 flex flex-col justify-between space-y-5 no-print">
+                <div class="reveal-item eng-panel p-6 flex flex-col justify-between space-y-5 no-print">
                     <div class="space-y-3">
-                        <div class="aero-btn w-10 h-10 rounded-full text-white flex items-center justify-center">
+                        <div class="w-9 h-9 rounded-lg bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 flex items-center justify-center">
                             <i data-lucide="send" class="w-4 h-4"></i>
                         </div>
                         <h2 class="font-display text-lg font-bold text-slate-900 dark:text-white">Get in Touch</h2>
-                        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                             Open to engineering co-op opportunities, student design team collaborations, and technical discussions. Feel free to reach out directly by email or phone.
                         </p>
                     </div>
 
                     <div class="space-y-2.5 pt-2">
-                        <a href="mailto:decodonnell2007@outlook.com" class="w-full flex items-center justify-between px-4 py-3 rounded-full bg-white/85 dark:bg-slate-950 border border-white dark:border-slate-800 hover:border-sky-300 transition-colors shadow-2xs">
+                        <a href="mailto:decodonnell2007@outlook.com" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500 transition-colors">
                             <span class="font-mono text-xs text-slate-800 dark:text-slate-200 truncate">decodonnell2007@outlook.com</span>
                             <i data-lucide="external-link" class="w-3.5 h-3.5 text-sky-600 shrink-0"></i>
                         </a>
-                        <a href="tel:6476760870" class="w-full flex items-center justify-between px-4 py-3 rounded-full bg-white/85 dark:bg-slate-950 border border-white dark:border-slate-800 hover:border-emerald-300 transition-colors shadow-2xs">
+                        <a href="tel:6476760870" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition-colors">
                             <span class="font-mono text-xs text-slate-800 dark:text-slate-200">647-676-0870</span>
                             <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold">Kelowna / GTA</span>
                         </a>
@@ -548,17 +504,15 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- PAGE 2: APSC 169 DESIGN PROJECT                           -->
+        <!-- PAGE 2: APSC 169 DESIGN PROJECT (SOLAR / THERMAL THEME)    -->
         <!-- ========================================================= -->
         <section id="section-design-project" class="tab-section hidden space-y-8">
-            <div class="aero-glass rounded-3xl p-6 sm:p-9 relative overflow-hidden">
-                <div class="absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-emerald-400 via-cyan-400 to-sky-500"></div>
-
+            <div class="eng-panel p-6 sm:p-9 border-t-4 border-t-amber-500">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                     <div class="space-y-3 max-w-3xl">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="aero-btn px-3 py-1 rounded-full text-white font-mono text-xs font-semibold">APSC 169 • Sustainable Engineering Design</span>
-                            <span class="px-3 py-1 rounded-full bg-white/85 dark:bg-slate-800 text-sky-800 dark:text-sky-300 border border-white dark:border-slate-700 font-mono text-xs font-semibold">Section L2E • Team #4</span>
+                            <span class="px-2.5 py-1 rounded bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 font-mono text-xs font-semibold">APSC 169 • Sustainable Engineering Design</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-mono text-xs font-semibold">Section L2E • Team #4</span>
                         </div>
                         <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                             Solar-Powered Window-Mounted Air Conditioning Unit
@@ -568,12 +522,12 @@
                         </p>
                     </div>
 
-                    <div class="lg:w-72 shrink-0 p-4 rounded-2xl bg-white/75 dark:bg-slate-950/80 border border-white dark:border-slate-800 font-mono text-xs space-y-2 shadow-2xs">
-                        <div class="text-sky-700 dark:text-sky-400 font-bold uppercase tracking-wider text-[11px]">Team L2E-4 Roster</div>
+                    <div class="lg:w-72 shrink-0 p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs space-y-2">
+                        <div class="text-amber-700 dark:text-amber-400 font-bold uppercase tracking-wider text-[11px]">Team L2E-4 Roster</div>
                         <div class="text-slate-700 dark:text-slate-300 leading-relaxed">
                             <strong class="text-slate-900 dark:text-white">Declan O'Donnell</strong>, Ben Lockwood, Osagie Aihobaku, Jack Lindstrand, Max Bosch
                         </div>
-                        <div class="pt-2 border-t border-sky-200/70 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400">
+                        <div class="pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400">
                             <span class="text-emerald-700 dark:text-emerald-400 font-bold">Declan's Leadership Roles:</span><br>
                             - Report 2 Deliverable Lead<br>
                             - Report 4 External Comms Lead<br>
@@ -584,19 +538,19 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <div class="reveal-item lg:col-span-7 aero-glass rounded-3xl p-5 sm:p-6 space-y-4">
+                <div class="reveal-item lg:col-span-7 eng-panel p-5 sm:p-6 space-y-4">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span class="w-2 h-2 rounded-xs bg-amber-500"></span>
                             <h2 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">Project Summary Video</h2>
                         </div>
-                        <a href="https://youtu.be/QNwazUX_4TI" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/85 dark:bg-slate-800 text-sky-700 dark:text-sky-300 border border-white font-mono text-xs font-semibold hover:bg-white transition-colors shadow-2xs">
+                        <a href="https://youtu.be/QNwazUX_4TI" target="_blank" rel="noopener noreferrer" class="eng-btn-secondary inline-flex items-center gap-1.5 px-3 py-1 font-mono text-xs font-semibold">
                             <span>Open on YouTube</span>
                             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                         </a>
                     </div>
 
-                    <div class="aero-photo-frame relative w-full aspect-video bg-slate-900">
+                    <div class="eng-media-frame relative w-full aspect-video bg-slate-900">
                         <iframe
                             class="absolute inset-0 w-full h-full"
                             src="https://www.youtube.com/embed/QNwazUX_4TI"
@@ -608,16 +562,16 @@
                         </iframe>
                     </div>
 
-                    <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed bg-white/75 dark:bg-slate-950/70 p-3.5 rounded-2xl border border-white dark:border-slate-800">
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-900 p-3.5 rounded-lg border border-slate-200/80 dark:border-slate-800">
                         <strong class="text-slate-900 dark:text-slate-200">Figure 1 — Executive Video Walkthrough:</strong> Team L2E-4's visual summary tracing our engineering problem definition, weighted decision matrix selection, 3D CAD geometry, and physical solar-powered airflow validation.
                     </p>
                 </div>
 
-                <div class="reveal-item reveal-right lg:col-span-5 space-y-4">
-                    <div class="aero-glass rounded-3xl p-5 sm:p-6 space-y-2.5">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50/90 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 font-mono text-[11px] font-semibold">
+                <div class="reveal-item lg:col-span-5 space-y-4">
+                    <div class="eng-panel p-5 sm:p-6 space-y-2.5">
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-mono text-[11px] font-semibold">
                             <i data-lucide="home" class="w-3.5 h-3.5"></i>
-                            <span>FOR HOMEOWNERS & COMMUNITIES</span>
+                            <span>HOMEOWNER & COMMUNITY CONTEXT</span>
                         </div>
                         <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Why It Matters (Plain-Language Overview)</h3>
                         <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -628,28 +582,28 @@
                         </p>
                     </div>
 
-                    <div class="aero-glass rounded-3xl p-5 sm:p-6 space-y-2.5">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50/90 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-200/80 font-mono text-[11px] font-semibold">
+                    <div class="eng-panel p-5 sm:p-6 space-y-2.5">
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 font-mono text-[11px] font-semibold">
                             <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
-                            <span>ENGINEERING SPECIFICATIONS & TARGETS</span>
+                            <span>SYSTEM SPECIFICATIONS</span>
                         </div>
-                        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">System Performance & Constraints</h3>
+                        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Performance & Constraints</h3>
                         <div class="grid grid-cols-2 gap-2 pt-1 font-mono text-xs">
-                            <div class="p-2.5 rounded-2xl bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800">
+                            <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                                 <span class="text-slate-500 block text-[10px]">COOLING OUTPUT</span>
                                 <span class="font-bold text-slate-900 dark:text-white"><span class="count-up" data-target="22200" data-comma="true">22,200</span> BTU/h</span>
                             </div>
-                            <div class="p-2.5 rounded-2xl bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800">
+                            <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                                 <span class="text-slate-500 block text-[10px]">PEAK PV OFFSET</span>
-                                <span class="font-bold text-emerald-700 dark:text-emerald-400">~<span class="count-up" data-target="112">112</span> W (0.56 m²)</span>
+                                <span class="font-bold text-amber-700 dark:text-amber-400">~<span class="count-up" data-target="112">112</span> W (0.56 m²)</span>
                             </div>
-                            <div class="p-2.5 rounded-2xl bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800">
+                            <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                                 <span class="text-slate-500 block text-[10px]">INSTALL COST</span>
                                 <span class="font-bold text-slate-900 dark:text-white">~€700 (&lt;€6k/1k ft²)</span>
                             </div>
-                            <div class="p-2.5 rounded-2xl bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800">
+                            <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                                 <span class="text-slate-500 block text-[10px]">ACOUSTIC / GRADE</span>
-                                <span class="font-bold text-slate-900 dark:text-white">&lt;40 dB • EU Label B+</span>
+                                <span class="font-bold text-emerald-700 dark:text-emerald-400">&lt;40 dB • EU Label B+</span>
                             </div>
                         </div>
                     </div>
@@ -657,13 +611,13 @@
             </div>
 
             <!-- STEP 1: WDM -->
-            <div class="reveal-item aero-glass rounded-3xl p-6 sm:p-8 space-y-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sky-200/60 dark:border-slate-800 pb-4">
+            <div class="reveal-item eng-panel p-6 sm:p-8 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
                     <div>
                         <span class="font-mono text-xs text-sky-700 dark:text-sky-400 font-bold uppercase tracking-wider">Phase 01 • Ideation & Quantitative Selection</span>
                         <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">From 20 C-Sketch Concepts to Weighted Decision Matrix</h2>
                     </div>
-                    <span id="wdm-winner-badge" class="font-mono text-xs px-3.5 py-1 rounded-full bg-emerald-50/90 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 font-semibold self-start sm:self-center">
+                    <span id="wdm-winner-badge" class="font-mono text-xs px-3 py-1 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-semibold self-start sm:self-center">
                         Winner: Solution 4 (83.7 / 100)
                     </span>
                 </div>
@@ -681,13 +635,13 @@
                         </p>
                     </div>
 
-                    <div class="lg:col-span-6 aero-diagram-box p-4 sm:p-5 space-y-4">
+                    <div class="lg:col-span-6 eng-diagram-frame p-4 sm:p-5 space-y-4">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <span class="font-mono text-xs font-bold text-slate-800 dark:text-slate-200">Figure 2 — Interactive WDM Scenario Explorer</span>
-                            <div class="flex items-center gap-1 bg-sky-50/90 dark:bg-slate-900 p-1 rounded-full border border-sky-200/70 dark:border-slate-800 font-mono text-[10px]">
-                                <button onclick="updateWdmChart('baseline')" id="wdm-btn-baseline" class="wdm-btn px-2.5 py-1 rounded-full bg-sky-600 text-white font-semibold">Baseline</button>
-                                <button onclick="updateWdmChart('space')" id="wdm-btn-space" class="wdm-btn px-2.5 py-1 rounded-full text-slate-600 dark:text-slate-400 hover:text-slate-900">Space +20%</button>
-                                <button onclick="updateWdmChart('cost')" id="wdm-btn-cost" class="wdm-btn px-2.5 py-1 rounded-full text-slate-600 dark:text-slate-400 hover:text-slate-900">Cost 50%</button>
+                            <div class="flex items-center gap-1 bg-white dark:bg-slate-900 p-1 rounded border border-slate-200 dark:border-slate-800 font-mono text-[10px]">
+                                <button onclick="updateWdmChart('baseline')" id="wdm-btn-baseline" class="wdm-btn px-2.5 py-1 rounded bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 font-semibold">Baseline</button>
+                                <button onclick="updateWdmChart('space')" id="wdm-btn-space" class="wdm-btn px-2.5 py-1 rounded text-slate-600 dark:text-slate-400 hover:text-slate-900">Space +20%</button>
+                                <button onclick="updateWdmChart('cost')" id="wdm-btn-cost" class="wdm-btn px-2.5 py-1 rounded text-slate-600 dark:text-slate-400 hover:text-slate-900">Cost 50%</button>
                             </div>
                         </div>
 
@@ -697,8 +651,8 @@
                                     <span class="font-bold text-sky-700 dark:text-sky-400">Solution 4: Solar Window-Mounted AC</span>
                                     <span id="wdm-score-s4" class="font-bold text-sky-700 dark:text-sky-400">83.7 / 100</span>
                                 </div>
-                                <div class="w-full h-4 bg-sky-100/80 dark:bg-slate-800 rounded-full overflow-hidden p-0.5 border border-white">
-                                    <div id="wdm-bar-s4" class="h-full bg-gradient-to-r from-sky-400 via-cyan-400 to-emerald-400 rounded-full transition-all duration-500 ease-out shadow-2xs" style="width: 83.7%;"></div>
+                                <div class="w-full h-3.5 bg-slate-200 dark:bg-slate-800 rounded-xs overflow-hidden">
+                                    <div id="wdm-bar-s4" class="h-full bg-sky-600 dark:bg-sky-400 transition-all duration-500 ease-out" style="width: 83.7%;"></div>
                                 </div>
                             </div>
 
@@ -707,8 +661,8 @@
                                     <span class="font-medium text-slate-700 dark:text-slate-300">Solution 2: Interior Wall-Mounted AC</span>
                                     <span id="wdm-score-s2" class="font-semibold text-slate-600 dark:text-slate-400">60.3 / 100</span>
                                 </div>
-                                <div class="w-full h-3 bg-sky-100/70 dark:bg-slate-800 rounded-full overflow-hidden">
-                                    <div id="wdm-bar-s2" class="h-full bg-slate-400 dark:bg-slate-600 rounded-full transition-all duration-500 ease-out" style="width: 60.3%;"></div>
+                                <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-xs overflow-hidden">
+                                    <div id="wdm-bar-s2" class="h-full bg-slate-500 dark:bg-slate-600 transition-all duration-500 ease-out" style="width: 60.3%;"></div>
                                 </div>
                             </div>
 
@@ -717,13 +671,13 @@
                                     <span class="font-medium text-slate-700 dark:text-slate-300">Solution 5: Portable Ice-Maker AC</span>
                                     <span id="wdm-score-s5" class="font-semibold text-slate-600 dark:text-slate-400">49.3 / 100</span>
                                 </div>
-                                <div class="w-full h-3 bg-sky-100/70 dark:bg-slate-800 rounded-full overflow-hidden">
-                                    <div id="wdm-bar-s5" class="h-full bg-slate-300 dark:bg-slate-700 rounded-full transition-all duration-500 ease-out" style="width: 49.3%;"></div>
+                                <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-xs overflow-hidden">
+                                    <div id="wdm-bar-s5" class="h-full bg-slate-400 dark:bg-slate-700 transition-all duration-500 ease-out" style="width: 49.3%;"></div>
                                 </div>
                             </div>
                         </div>
 
-                        <p id="wdm-caption" class="text-[11px] font-mono text-slate-600 dark:text-slate-400 pt-1 border-t border-sky-200/60 dark:border-slate-800">
+                        <p id="wdm-caption" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200 dark:border-slate-800">
                             Weights: Cooling 30% • Env. Impact 20% • Install Cost 20% • Maint/Run 20% • Space 10%
                         </p>
                     </div>
@@ -734,37 +688,37 @@
             <div class="space-y-4">
                 <div class="reveal-item flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                     <div>
-                        <span class="font-mono text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase tracking-wider">Phase 02 • Design Evolution & Validation</span>
+                        <span class="font-mono text-xs text-amber-700 dark:text-amber-400 font-bold uppercase tracking-wider">Phase 02 • Design Evolution & Validation</span>
                         <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">Three-Stage Iterative Prototyping</h2>
                     </div>
-                    <span class="font-mono text-xs text-slate-600 dark:text-slate-400">Virtual Orthographic → 3D CAD → Physical PV Testbed</span>
+                    <span class="font-mono text-xs text-slate-500">Virtual Orthographic → 3D CAD → Physical PV Testbed</span>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <!-- PROTOTYPE 1 -->
-                    <article class="reveal-item tilt-card aero-glass rounded-3xl p-6 flex flex-col justify-between space-y-5">
+                    <article class="reveal-item tilt-card eng-panel p-6 flex flex-col justify-between space-y-5">
                         <div class="space-y-4">
                             <div class="flex items-center justify-between">
-                                <span class="aero-btn px-3 py-1 rounded-full text-white font-mono text-xs font-semibold">PROTOTYPE 01</span>
-                                <span class="font-mono text-xs text-slate-600 dark:text-slate-400">Low-Fidelity 6-View Sketch</span>
+                                <span class="px-2.5 py-0.5 rounded bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 font-mono text-xs font-bold">PROTOTYPE 01</span>
+                                <span class="font-mono text-xs text-slate-500">6-View Sketch</span>
                             </div>
 
-                            <div class="aero-diagram-box p-3">
-                                <svg viewBox="0 0 320 185" class="aero-img-zoom w-full h-auto" role="img" aria-label="Prototype 1 Dimensioned Side Elevation Diagram">
+                            <div class="eng-diagram-frame p-3">
+                                <svg viewBox="0 0 320 185" class="eng-img-zoom w-full h-auto" role="img" aria-label="Prototype 1 Dimensioned Side Elevation Diagram">
                                     <g class="anim-photon">
-                                        <line x1="125" y1="14" x2="145" y2="34" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
-                                        <line x1="160" y1="22" x2="180" y2="42" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
-                                        <line x1="195" y1="32" x2="215" y2="52" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+                                        <line x1="125" y1="14" x2="145" y2="34" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+                                        <line x1="160" y1="22" x2="180" y2="42" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+                                        <line x1="195" y1="32" x2="215" y2="52" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
                                     </g>
                                     <line x1="75" y1="15" x2="75" y2="170" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3"/>
                                     <text x="68" y="28" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#64748b" text-anchor="end">EXT. WALL</text>
                                     <polygon points="75,38 235,96 235,142 75,142" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-                                    <line x1="75" y1="36" x2="237" y2="94" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+                                    <line x1="75" y1="36" x2="237" y2="94" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
                                     <polyline points="75,142 75,168 185,142" fill="none" stroke="#475569" stroke-width="2"/>
-                                    <path d="M 195,96 A 40,40 0 0,0 198,82" fill="none" stroke="#10b981" stroke-width="1.5"/>
+                                    <path d="M 195,96 A 40,40 0 0,0 198,82" fill="none" stroke="#d97706" stroke-width="1.5"/>
                                     <line x1="75" y1="96" x2="235" y2="96" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
-                                    <text x="172" y="90" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#059669">30° PV Tilt</text>
-                                    <text x="165" y="54" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#047857" transform="rotate(20 165 54)">Roof: 27.6" × 31.5"</text>
+                                    <text x="172" y="90" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#b45309">30° PV Tilt</text>
+                                    <text x="165" y="54" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#92400e" transform="rotate(20 165 54)">Roof: 27.6" × 31.5"</text>
                                     <text x="243" y="122" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e293b">15.0" Front</text>
                                     <text x="82" y="88" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e293b">28.6" Back</text>
                                     <text x="155" y="156" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e293b" text-anchor="middle">Depth: 23.6" | Width: 31.5"</text>
@@ -778,14 +732,14 @@
                             </p>
                         </div>
 
-                        <div class="pt-3 border-t border-sky-200/60 dark:border-slate-800 space-y-1.5 font-mono text-xs">
+                        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-1.5 font-mono text-xs">
                             <div class="flex justify-between">
                                 <span class="text-slate-500">PV Roof Area:</span>
                                 <span class="font-semibold text-slate-900 dark:text-white">869.4 in² (0.56 m²)</span>
                             </div>
                             <div class="flex justify-between">
                                 <span class="text-slate-500">Est. Peak Output:</span>
-                                <span class="font-semibold text-emerald-700 dark:text-emerald-400">~112 W (@ 20% eff.)</span>
+                                <span class="font-semibold text-amber-700 dark:text-amber-400">~112 W (@ 20% eff.)</span>
                             </div>
                             <div class="text-[11px] text-slate-600 dark:text-slate-400 pt-1">
                                 <strong>Key Finding:</strong> Confirms PV offsets daytime fan/control loads, requiring automatic grid-backup switching during peak compressor draw.
@@ -794,24 +748,24 @@
                     </article>
 
                     <!-- PROTOTYPE 2 -->
-                    <article style="transition-delay: 100ms;" class="reveal-item tilt-card aero-glass rounded-3xl p-6 flex flex-col justify-between space-y-5">
+                    <article style="transition-delay: 100ms;" class="reveal-item tilt-card eng-panel p-6 flex flex-col justify-between space-y-5">
                         <div class="space-y-4">
                             <div class="flex items-center justify-between">
-                                <span class="aero-btn px-3 py-1 rounded-full text-white font-mono text-xs font-semibold">PROTOTYPE 02</span>
-                                <span class="font-mono text-xs text-slate-600 dark:text-slate-400">3D CAD & Material Trade-Off</span>
+                                <span class="px-2.5 py-0.5 rounded bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 font-mono text-xs font-bold">PROTOTYPE 02</span>
+                                <span class="font-mono text-xs text-slate-500">3D CAD & Material Trade-Off</span>
                             </div>
 
-                            <div class="aero-diagram-box p-3">
-                                <svg viewBox="0 0 320 185" class="aero-img-zoom w-full h-auto" role="img" aria-label="Prototype 2 CAD Housing Material Weight and Cost Tradeoff Chart">
+                            <div class="eng-diagram-frame p-3">
+                                <svg viewBox="0 0 320 185" class="eng-img-zoom w-full h-auto" role="img" aria-label="Prototype 2 CAD Housing Material Weight and Cost Tradeoff Chart">
                                     <text x="10" y="18" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#334155">Full-Scale Housing (0.57 ft³ Vol.)</text>
                                     <text x="10" y="46" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#059669">Plastic</text>
-                                    <rect x="85" y="34" width="38" height="14" rx="7" fill="#10b981"/>
+                                    <rect x="85" y="34" width="38" height="14" rx="2" fill="#059669"/>
                                     <text x="128" y="45" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#059669">34.2 lb • $30 CAD</text>
                                     <text x="10" y="94" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#0284c7">Aluminum</text>
-                                    <rect x="85" y="82" width="108" height="14" rx="7" fill="#0ea5e9"/>
+                                    <rect x="85" y="82" width="108" height="14" rx="2" fill="#0284c7"/>
                                     <text x="198" y="93" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0284c7">96.9 lb • $130 CAD</text>
                                     <text x="10" y="142" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#dc2626">Stainless</text>
-                                    <rect x="85" y="130" width="215" height="14" rx="7" fill="#ef4444" opacity="0.85"/>
+                                    <rect x="85" y="130" width="215" height="14" rx="2" fill="#dc2626" opacity="0.85"/>
                                     <text x="85" y="158" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#dc2626">267.9 lb • $185 CAD (Rejected: Safety Hazard)</text>
                                 </svg>
                                 <p class="text-[11px] text-slate-500 mt-1 text-center font-mono">Figure 4 — CAD Density & Cost Analysis (1:7.87 Scale)</p>
@@ -823,7 +777,7 @@
                             </p>
                         </div>
 
-                        <div class="pt-3 border-t border-sky-200/60 dark:border-slate-800 space-y-1.5 font-mono text-xs">
+                        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-1.5 font-mono text-xs">
                             <div class="flex justify-between">
                                 <span class="text-slate-500">CAD Scale Ratio:</span>
                                 <span class="font-semibold text-slate-900 dark:text-white">1 : 7.87 (3 : 4 : 1.9)</span>
@@ -839,30 +793,30 @@
                     </article>
 
                     <!-- PROTOTYPE 3 -->
-                    <article style="transition-delay: 200ms;" class="reveal-item tilt-card aero-glass rounded-3xl p-6 flex flex-col justify-between space-y-5">
+                    <article style="transition-delay: 200ms;" class="reveal-item tilt-card eng-panel p-6 flex flex-col justify-between space-y-5">
                         <div class="space-y-4">
                             <div class="flex items-center justify-between">
-                                <span class="aero-btn-mint px-3 py-1 rounded-full text-white font-mono text-xs font-semibold">PROTOTYPE 03</span>
-                                <span class="font-mono text-xs text-slate-600 dark:text-slate-400">Physical Solar & Airflow Rig</span>
+                                <span class="px-2.5 py-0.5 rounded bg-emerald-700 dark:bg-emerald-500 text-white dark:text-slate-950 font-mono text-xs font-bold">PROTOTYPE 03</span>
+                                <span class="font-mono text-xs text-slate-500">Physical Solar & Airflow Rig</span>
                             </div>
 
-                            <div class="aero-diagram-box p-3">
-                                <svg viewBox="0 0 320 185" class="aero-img-zoom w-full h-auto" role="img" aria-label="Prototype 3 Physical Solar Powered Fan and Airflow Test Diagram">
-                                    <rect x="65" y="55" width="190" height="92" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-                                    <rect x="72" y="34" width="176" height="18" rx="6" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5"/>
+                            <div class="eng-diagram-frame p-3">
+                                <svg viewBox="0 0 320 185" class="eng-img-zoom w-full h-auto" role="img" aria-label="Prototype 3 Physical Solar Powered Fan and Airflow Test Diagram">
+                                    <rect x="65" y="55" width="190" height="92" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                                    <rect x="72" y="34" width="176" height="18" rx="2" fill="#0284c7" stroke="#0369a1" stroke-width="1.5"/>
                                     <text x="160" y="46" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#ffffff" text-anchor="middle">FlexSolar 20W PV Panel (5V USB)</text>
-                                    <path d="M 248,43 L 268,43 L 268,95 L 225,95" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4" class="anim-dash-flow"/>
-                                    <text x="273" y="72" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#d97706">5V DC</text>
+                                    <path d="M 248,43 L 268,43 L 268,95 L 225,95" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 4" class="anim-dash-flow"/>
+                                    <text x="273" y="72" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#b45309">5V DC</text>
                                     <path d="M 18,88 L 62,88" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 3" class="anim-dash-flow"/>
                                     <path d="M 18,114 L 62,114" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 3" class="anim-dash-flow"/>
                                     <text x="14" y="78" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#0284c7">Intake Vents</text>
                                     <text x="14" y="130" font-family="JetBrains Mono, monospace" font-size="8" fill="#64748b">(Inward Flow)</text>
-                                    <rect x="188" y="74" width="34" height="52" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                                    <rect x="188" y="74" width="34" height="52" rx="2" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
                                     <text x="205" y="98" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#0369a1" text-anchor="middle">2×40mm</text>
                                     <text x="205" y="109" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#0369a1" text-anchor="middle">Fans</text>
-                                    <path d="M 258,92 L 306,92" stroke="#10b981" stroke-width="2.5" stroke-dasharray="6 3" class="anim-dash-flow"/>
-                                    <path d="M 258,112 L 306,112" stroke="#10b981" stroke-width="2.5" stroke-dasharray="6 3" class="anim-dash-flow"/>
-                                    <text x="260" y="130" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#059669">Exhaust Vent</text>
+                                    <path d="M 258,92 L 306,92" stroke="#059669" stroke-width="2.5" stroke-dasharray="6 3" class="anim-dash-flow"/>
+                                    <path d="M 258,112 L 306,112" stroke="#059669" stroke-width="2.5" stroke-dasharray="6 3" class="anim-dash-flow"/>
+                                    <text x="260" y="130" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#047857">Exhaust Vent</text>
                                     <text x="260" y="141" font-family="JetBrains Mono, monospace" font-size="8" fill="#64748b">(3/3 Trials Pass)</text>
                                     <text x="160" y="168" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#475569" text-anchor="middle">43 cm × 30 cm Housing • $150 CAD Total Build</text>
                                 </svg>
@@ -875,7 +829,7 @@
                             </p>
                         </div>
 
-                        <div class="pt-3 border-t border-sky-200/60 dark:border-slate-800 space-y-1.5 font-mono text-xs">
+                        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-1.5 font-mono text-xs">
                             <div class="flex justify-between">
                                 <span class="text-slate-500">Solar Fan Trials:</span>
                                 <span class="font-semibold text-emerald-700 dark:text-emerald-400">3 / 3 Passed (60s each)</span>
@@ -894,89 +848,89 @@
 
             <!-- STEP 3: RISK MATRIX & CONTRIBUTIONS -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="reveal-item reveal-left lg:col-span-7 aero-glass rounded-3xl p-6 sm:p-8 space-y-5">
+                <div class="reveal-item lg:col-span-7 eng-panel p-6 sm:p-8 space-y-5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
                             <span class="font-mono text-xs text-sky-700 dark:text-sky-400 font-bold uppercase tracking-wider">Phase 03 • Failure Modes & Mitigation</span>
                             <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5">5×5 Engineering Risk Assessment Matrix</h2>
                         </div>
-                        <span class="font-mono text-[11px] text-slate-600 dark:text-slate-400">Score = Likelihood × Severity</span>
+                        <span class="font-mono text-[11px] text-slate-500">Score = Likelihood × Severity</span>
                     </div>
 
-                    <div class="overflow-x-auto rounded-2xl border border-white dark:border-slate-800">
-                        <table class="w-full text-center font-mono text-xs border-collapse bg-white/80 dark:bg-slate-950">
+                    <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+                        <table class="w-full text-center font-mono text-xs border-collapse bg-white dark:bg-slate-950">
                             <thead>
                                 <tr>
-                                    <th class="p-2 text-left text-slate-600 border border-sky-100 dark:border-slate-800 bg-sky-50/80 dark:bg-slate-900">L \ S</th>
-                                    <th class="p-2 border border-sky-100 dark:border-slate-800 bg-sky-50/80 dark:bg-slate-900">1 (Neg.)</th>
-                                    <th class="p-2 border border-sky-100 dark:border-slate-800 bg-sky-50/80 dark:bg-slate-900">2 (Min.)</th>
-                                    <th class="p-2 border border-sky-100 dark:border-slate-800 bg-sky-50/80 dark:bg-slate-900">3 (Mod.)</th>
-                                    <th class="p-2 border border-sky-100 dark:border-slate-800 bg-sky-50/80 dark:bg-slate-900">4 (Maj.)</th>
-                                    <th class="p-2 border border-sky-100 dark:border-slate-800 bg-sky-50/80 dark:bg-slate-900">5 (Crit.)</th>
+                                    <th class="p-2 text-left text-slate-600 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">L \ S</th>
+                                    <th class="p-2 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">1 (Neg.)</th>
+                                    <th class="p-2 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">2 (Min.)</th>
+                                    <th class="p-2 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">3 (Mod.)</th>
+                                    <th class="p-2 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">4 (Maj.)</th>
+                                    <th class="p-2 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">5 (Crit.)</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td class="p-2 text-left font-semibold border border-sky-100 dark:border-slate-800 bg-sky-50/60 dark:bg-slate-900">5 (Certain)</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-emerald-50 text-emerald-800">5</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-amber-50 text-amber-800">10</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-rose-50 text-rose-800">15</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-rose-50 text-rose-800">20</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-rose-50 text-rose-800">25</td>
+                                    <td class="p-2 text-left font-semibold border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">5 (Certain)</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">5</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-amber-50 text-amber-800">10</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-rose-50 text-rose-800">15</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-rose-50 text-rose-800">20</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-rose-50 text-rose-800">25</td>
                                 </tr>
                                 <tr>
-                                    <td class="p-2 text-left font-semibold border border-sky-100 dark:border-slate-800 bg-sky-50/60 dark:bg-slate-900">4 (Likely)</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-emerald-50 text-emerald-800">4</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-amber-50 text-amber-800">8</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-amber-100/90 text-amber-950 font-bold">12 (R3, R6)</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-rose-100 text-rose-900 font-bold ring-1 ring-inset ring-rose-400">16 (R1)</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-rose-50 text-rose-800">20</td>
+                                    <td class="p-2 text-left font-semibold border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">4 (Likely)</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">4</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-amber-50 text-amber-800">8</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-amber-100 text-amber-950 font-bold">12 (R3, R6)</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-rose-100 text-rose-900 font-bold ring-1 ring-inset ring-rose-400">16 (R1)</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-rose-50 text-rose-800">20</td>
                                 </tr>
                                 <tr>
-                                    <td class="p-2 text-left font-semibold border border-sky-100 dark:border-slate-800 bg-sky-50/60 dark:bg-slate-900">3 (Possible)</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-emerald-50 text-emerald-800">3</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-emerald-50 text-emerald-800">6</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-amber-50 text-amber-800">9</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-amber-100/90 text-amber-950 font-bold">12 (R5)</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-rose-50 text-rose-800">15</td>
+                                    <td class="p-2 text-left font-semibold border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">3 (Possible)</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">3</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">6</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-amber-50 text-amber-800">9</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-amber-100 text-amber-950 font-bold">12 (R5)</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-rose-50 text-rose-800">15</td>
                                 </tr>
                                 <tr>
-                                    <td class="p-2 text-left font-semibold border border-sky-100 dark:border-slate-800 bg-sky-50/60 dark:bg-slate-900">2 (Unlikely)</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-emerald-50 text-emerald-800">2</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-emerald-50 text-emerald-800">4</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-emerald-100/90 text-emerald-950 font-bold">6 (R2)</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-amber-50 text-amber-800">8</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-amber-100/90 text-amber-950 font-bold">10 (R4)</td>
+                                    <td class="p-2 text-left font-semibold border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">2 (Unlikely)</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">2</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">4</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-emerald-100 text-emerald-950 font-bold">6 (R2)</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-amber-50 text-amber-800">8</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-amber-100 text-amber-950 font-bold">10 (R4)</td>
                                 </tr>
                                 <tr>
-                                    <td class="p-2 text-left font-semibold border border-sky-100 dark:border-slate-800 bg-sky-50/60 dark:bg-slate-900">1 (Rare)</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-emerald-50 text-emerald-800">1</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-emerald-50 text-emerald-800">2</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-emerald-50 text-emerald-800">3</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-emerald-50 text-emerald-800">4</td>
-                                    <td class="p-2 border border-sky-100 dark:border-slate-800 bg-emerald-50 text-emerald-800">5</td>
+                                    <td class="p-2 text-left font-semibold border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">1 (Rare)</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">1</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">2</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">3</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">4</td>
+                                    <td class="p-2 border border-slate-200 dark:border-slate-800 bg-emerald-50 text-emerald-800">5</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-700 dark:text-slate-300">
-                        <div class="p-3 rounded-2xl bg-rose-50/80 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-900">
+                        <div class="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900">
                             <strong class="text-rose-800 dark:text-rose-300 font-mono">R1 (16/25):</strong> Insufficient solar generation during peak heat → Mitigated via automatic grid-backup relay & PV fan-offset sizing.
                         </div>
-                        <div class="p-3 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900">
+                        <div class="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900">
                             <strong class="text-amber-800 dark:text-amber-300 font-mono">R4 (10/25, Sev. 5):</strong> Exterior mounting failure → Mitigated by switching from steel to lightweight polymer/aluminum housing & dual wall-anchored brackets.
                         </div>
-                        <div class="p-3 rounded-2xl bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800">
+                        <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                             <strong class="text-slate-900 dark:text-white font-mono">R3 & R6 (12/25):</strong> Installation cost & cloudy weather output → Standard window-mount geometry & hybrid grid operation.
                         </div>
-                        <div class="p-3 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-900">
+                        <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900">
                             <strong class="text-emerald-800 dark:text-emerald-300 font-mono">R2 (6/25) & R5 (12/25):</strong> Vent obstruction & cooling capacity → Top-only 30° PV placement & 22,200 BTU/h unit spec.
                         </div>
                     </div>
                 </div>
 
-                <div class="reveal-item reveal-right lg:col-span-5 aero-glass rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                <div class="reveal-item lg:col-span-5 eng-panel p-6 sm:p-8 flex flex-col justify-between space-y-5">
                     <div class="space-y-4">
                         <div>
                             <span class="font-mono text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase tracking-wider">Individual Ownership</span>
@@ -989,26 +943,26 @@
 
                         <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                             <li class="flex items-start gap-2.5">
-                                <span class="aero-btn w-6 h-6 rounded-full text-white font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">01</span>
+                                <span class="px-1.5 py-0.5 rounded bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 font-mono text-[11px] font-bold shrink-0 mt-0.5">01</span>
                                 <span><strong>Problem Framing & Stakeholder Salience (Reports 1–2):</strong> Authored the core problem statement on European heatwave vulnerability and led the stakeholder salience classification (Power, Legitimacy, Urgency) across homeowners, EU agencies, utilities, and HOAs.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <span class="aero-btn-mint w-6 h-6 rounded-full text-white font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">02</span>
+                                <span class="px-1.5 py-0.5 rounded bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 font-mono text-[11px] font-bold shrink-0 mt-0.5">02</span>
                                 <span><strong>WDM Scoring & Comparison Tables (Report 3):</strong> Built the shortlisted solutions comparison table and executed the Weighted Decision Matrix normalization calculations proving Solution 4's lead.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <span class="aero-btn w-6 h-6 rounded-full text-white font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">03</span>
+                                <span class="px-1.5 py-0.5 rounded bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 font-mono text-[11px] font-bold shrink-0 mt-0.5">03</span>
                                 <span><strong>Prototype 1 Orthographic Sketches & Risk Matrix (Report 4):</strong> Created the 6-view dimensioned sketches and hanger geometry (Prototype 1), authored the 5×5 Risk Assessment, and served as External Communications Lead.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <span class="aero-btn-mint w-6 h-6 rounded-full text-white font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">04</span>
+                                <span class="px-1.5 py-0.5 rounded bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 font-mono text-[11px] font-bold shrink-0 mt-0.5">04</span>
                                 <span><strong>Implementation & Simplified LCA (Report 5):</strong> Led the deployment implementation plan and simplified Life Cycle Analysis evaluating operational grid offset vs. embodied manufacturing impacts.</span>
                             </li>
                         </ul>
                     </div>
 
-                    <div class="pt-4 border-t border-sky-200/60 dark:border-slate-800 flex items-center justify-between">
-                        <span class="font-mono text-xs text-slate-600 dark:text-slate-400">Next: Personal Learning Reflection</span>
+                    <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                        <span class="font-mono text-xs text-slate-500">Next: Personal Learning Reflection</span>
                         <button onclick="switchTab('reflection')" class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-sky-700 dark:text-sky-400 hover:underline">
                             <span>Go to Reflection</span>
                             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
@@ -1022,46 +976,46 @@
         <!-- PAGE 3: PERSONAL REFLECTION                               -->
         <!-- ========================================================= -->
         <section id="section-reflection" class="tab-section hidden space-y-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-sky-200/70 dark:border-slate-800 pb-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
                 <div>
                     <span class="font-mono text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase tracking-wider">APSC 169 ePortfolio • Metacognitive Reflection</span>
                     <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Personal Engineering Reflection</h1>
                 </div>
-                <span class="font-mono text-xs text-slate-600 dark:text-slate-400">What? • So What? • Now What? • Information Gaps</span>
+                <span class="font-mono text-xs text-slate-500">What? • So What? • Now What? • Information Gaps</span>
             </div>
 
-            <div class="reveal-item aero-glass rounded-3xl p-6 sm:p-8 space-y-5">
+            <div class="reveal-item eng-panel p-6 sm:p-8 space-y-5">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50/90 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-200/80 font-mono text-xs font-semibold">
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800 font-mono text-xs font-semibold">
                             <i data-lucide="video" class="w-3.5 h-3.5"></i>
                             <span>VIDEO REFLECTION SUBMISSION</span>
                         </div>
                         <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-2">
                             APSC 169 Learning & Growth Reflection Video
                         </h2>
-                        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-0.5">
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
                             Paste your unlisted YouTube or Vimeo link below (or select a local MP4/MOV file) to embed your video reflection directly on this page.
                         </p>
                     </div>
 
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 no-print">
-                        <input type="text" id="reflection-video-url" placeholder="Paste YouTube/Vimeo URL..." class="px-4 py-2 rounded-full bg-white/85 dark:bg-slate-950 border border-white dark:border-slate-800 text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 w-full sm:w-64 shadow-2xs">
-                        <button onclick="embedReflectionVideo()" class="aero-btn px-4 py-2 rounded-full text-white font-mono text-xs font-semibold transition-all shrink-0">
+                        <input type="text" id="reflection-video-url" placeholder="Paste YouTube/Vimeo URL..." class="px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-600 w-full sm:w-64">
+                        <button onclick="embedReflectionVideo()" class="eng-btn-primary px-4 py-2 font-mono text-xs font-semibold shrink-0">
                             Embed Video
                         </button>
                     </div>
                 </div>
 
-                <div id="reflection-video-container" class="relative w-full aspect-video max-h-[460px] rounded-2xl overflow-hidden bg-gradient-to-br from-sky-100/75 via-white/80 to-emerald-100/70 dark:from-slate-950 dark:to-slate-900 border-2 border-dashed border-sky-300/80 dark:border-slate-800 flex flex-col items-center justify-center p-6 text-center">
-                    <div class="aero-btn w-14 h-14 rounded-full text-white flex items-center justify-center mb-3">
-                        <i data-lucide="play" class="w-7 h-7"></i>
+                <div id="reflection-video-container" class="relative w-full aspect-video max-h-[460px] rounded-lg overflow-hidden bg-slate-50 dark:bg-slate-900 border-2 border-dashed border-slate-300 dark:border-slate-800 flex flex-col items-center justify-center p-6 text-center">
+                    <div class="w-12 h-12 rounded-lg bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 flex items-center justify-center mb-3">
+                        <i data-lucide="play" class="w-6 h-6"></i>
                     </div>
                     <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Ready for Your Video Reflection Embed</h3>
-                    <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-400 max-w-md mt-1">
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md mt-1">
                         Once you upload your reflection video to YouTube (Unlisted) or Vimeo, paste the link in the box above and click <strong>Embed Video</strong>—or load a local video file below to preview it immediately.
                     </p>
-                    <label for="reflection-file-input" class="mt-4 cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 dark:bg-slate-800 border border-white dark:border-slate-700 text-xs font-mono font-semibold text-sky-800 dark:text-slate-200 hover:bg-white shadow-2xs transition-colors">
+                    <label for="reflection-file-input" class="mt-4 cursor-pointer eng-btn-secondary inline-flex items-center gap-2 px-4 py-2 text-xs font-mono font-semibold">
                         <i data-lucide="upload" class="w-3.5 h-3.5 text-sky-600"></i>
                         <span>Preview Local Video File (.mp4 / .mov)</span>
                     </label>
@@ -1070,10 +1024,10 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <article class="reveal-item tilt-card aero-glass rounded-3xl p-6 space-y-3">
+                <article class="reveal-item tilt-card eng-panel p-6 space-y-3 border-t-2 border-t-sky-600">
                     <div class="flex items-center justify-between">
-                        <span class="aero-btn px-3 py-1 rounded-full text-white font-mono text-xs font-semibold">3.1 WHAT?</span>
-                        <span class="font-mono text-xs text-slate-600 dark:text-slate-400">What I Learned</span>
+                        <span class="px-2.5 py-0.5 rounded bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800 font-mono text-xs font-bold">3.1 WHAT?</span>
+                        <span class="font-mono text-xs text-slate-500">What I Learned</span>
                     </div>
                     <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">
                         Engineering Design Starts With Constraints, Not Just Ideas
@@ -1086,10 +1040,10 @@
                     </p>
                 </article>
 
-                <article style="transition-delay: 80ms;" class="reveal-item tilt-card aero-glass rounded-3xl p-6 space-y-3">
+                <article style="transition-delay: 80ms;" class="reveal-item tilt-card eng-panel p-6 space-y-3 border-t-2 border-t-emerald-600">
                     <div class="flex items-center justify-between">
-                        <span class="aero-btn-mint px-3 py-1 rounded-full text-white font-mono text-xs font-semibold">3.2 SO WHAT?</span>
-                        <span class="font-mono text-xs text-slate-600 dark:text-slate-400">Why It Matters</span>
+                        <span class="px-2.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-mono text-xs font-bold">3.2 SO WHAT?</span>
+                        <span class="font-mono text-xs text-slate-500">Why It Matters</span>
                     </div>
                     <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">
                         Connecting Trade-Offs to Real-World Safety & Sustainability
@@ -1102,10 +1056,10 @@
                     </p>
                 </article>
 
-                <article style="transition-delay: 160ms;" class="reveal-item tilt-card aero-glass rounded-3xl p-6 space-y-3">
+                <article style="transition-delay: 160ms;" class="reveal-item tilt-card eng-panel p-6 space-y-3 border-t-2 border-t-amber-500">
                     <div class="flex items-center justify-between">
-                        <span class="aero-btn px-3 py-1 rounded-full text-white font-mono text-xs font-semibold">3.3 NOW WHAT?</span>
-                        <span class="font-mono text-xs text-slate-600 dark:text-slate-400">Future Application</span>
+                        <span class="px-2.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 font-mono text-xs font-bold">3.3 NOW WHAT?</span>
+                        <span class="font-mono text-xs text-slate-500">Future Application</span>
                     </div>
                     <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">
                         How I Will Approach Future Courses & Engineering Projects
@@ -1113,17 +1067,17 @@
                     <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                         In upcoming upper-year design courses, co-op placements, and student design teams, I will apply three concrete practices from this experience:
                     </p>
-                    <ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300 list-disc list-outside ml-4 marker:text-sky-500">
+                    <ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300 list-disc list-outside ml-4 marker:text-sky-600">
                         <li><strong>Test the riskiest assumption first</strong> using quick low-fidelity calculations and sketches before investing hours in detailed CAD or machining.</li>
                         <li><strong>Instrument physical prototypes quantitatively</strong>—instead of relying solely on qualitative tissue-deflection airflow checks, I will incorporate anemometers, multimeters, and logged sensor telemetry.</li>
                         <li><strong>Maintain clear rotating team roles and WBS critical paths</strong> so collaborative deliverables stay ahead of deadlines without last-minute bottlenecks.</li>
                     </ul>
                 </article>
 
-                <article style="transition-delay: 240ms;" class="reveal-item tilt-card aero-glass rounded-3xl p-6 space-y-3">
+                <article style="transition-delay: 240ms;" class="reveal-item tilt-card eng-panel p-6 space-y-3 border-t-2 border-t-slate-700 dark:border-t-slate-300">
                     <div class="flex items-center justify-between">
-                        <span class="aero-btn-mint px-3 py-1 rounded-full text-white font-mono text-xs font-semibold">3.4 INFORMATION GAPS</span>
-                        <span class="font-mono text-xs text-slate-600 dark:text-slate-400">Knowledge Strategy</span>
+                        <span class="px-2.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono text-xs font-bold">3.4 INFORMATION GAPS</span>
+                        <span class="font-mono text-xs text-slate-500">Knowledge Strategy</span>
                     </div>
                     <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">
                         Bridging Small-Scale DC Fan Tests to Full-Scale HVAC Loads
@@ -1142,12 +1096,12 @@
         <!-- PAGE 4: WORK EXPERIENCE & FABRICATION PROJECTS            -->
         <!-- ========================================================= -->
         <section id="section-experience" class="tab-section print-include hidden space-y-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-sky-200/70 dark:border-slate-800 pb-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
                 <div>
                     <span class="font-mono text-xs text-sky-700 dark:text-sky-400 font-bold uppercase tracking-wider">Industry, Operations & Builds</span>
                     <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Work Experience & Engineering Projects</h1>
                 </div>
-                <p class="text-xs font-mono text-slate-600 dark:text-slate-400">
+                <p class="text-xs font-mono text-slate-500">
                     Mississauga, ON • Kelowna, BC
                 </p>
             </div>
@@ -1158,66 +1112,66 @@
                     <span>Work Experience</span>
                 </h2>
 
-                <div class="relative pl-6 sm:pl-8 border-l-2 border-sky-300/80 dark:border-slate-800 space-y-6 ml-2">
-                    <article class="reveal-item relative aero-glass rounded-3xl p-6">
-                        <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-gradient-to-tr from-sky-500 to-cyan-300 ring-4 ring-white dark:ring-slate-950 shadow-sm"></span>
+                <div class="relative pl-6 sm:pl-8 border-l-2 border-slate-200 dark:border-slate-800 space-y-6 ml-2">
+                    <article class="reveal-item relative eng-panel p-6">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-3.5 h-3.5 rounded-xs bg-sky-600 ring-4 ring-slate-100 dark:ring-slate-950"></span>
 
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 border-b border-sky-200/60 dark:border-slate-800">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
                             <div>
                                 <div class="flex flex-wrap items-center gap-2">
                                     <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Aquatics Instructor / Lifeguard / Deck Coordinator</h3>
-                                    <span class="px-3 py-0.5 text-[11px] font-mono font-semibold rounded-full bg-emerald-50/90 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800">Sept. 2023 – Present</span>
+                                    <span class="px-2.5 py-0.5 text-[11px] font-mono font-semibold rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Sept. 2023 – Present</span>
                                 </div>
                                 <div class="text-sm font-semibold text-sky-700 dark:text-sky-400 mt-0.5">
                                     City of Mississauga <span class="text-slate-300 dark:text-slate-600 mx-1.5">•</span> <span class="text-slate-600 dark:text-slate-400 font-normal">Recreation & Community Services</span>
                                 </div>
                             </div>
-                            <div class="font-mono text-xs text-slate-600 dark:text-slate-400 md:text-right shrink-0">
-                                <div class="font-semibold text-slate-800 dark:text-slate-300">Mississauga, Ontario</div>
+                            <div class="font-mono text-xs text-slate-500 md:text-right shrink-0">
+                                <div class="font-semibold text-slate-700 dark:text-slate-300">Mississauga, Ontario</div>
                             </div>
                         </div>
 
-                        <ul class="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-300 list-disc list-outside ml-4 marker:text-sky-500">
+                        <ul class="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-300 list-disc list-outside ml-4 marker:text-sky-600">
                             <li>Instruct swimming lessons across progressive skill levels and support swimmer development in a safe, structured learning environment.</li>
                             <li>Monitor high-traffic aquatic activities, enforce strict municipal safety protocols, and execute immediate emergency response when required.</li>
                             <li>Coordinate deck operations, resolve patron and customer concerns, and maintain a well-organized, compliant aquatic facility.</li>
                         </ul>
 
-                        <div class="mt-4 pt-3 border-t border-sky-200/60 dark:border-slate-800 flex flex-wrap gap-1.5">
-                            <span class="px-3 py-1 rounded-full bg-white/80 dark:bg-slate-800 text-sky-800 dark:text-slate-300 border border-white dark:border-slate-700 font-mono text-xs">Deck Operations</span>
-                            <span class="px-3 py-1 rounded-full bg-white/80 dark:bg-slate-800 text-sky-800 dark:text-slate-300 border border-white dark:border-slate-700 font-mono text-xs">Emergency Response</span>
-                            <span class="px-3 py-1 rounded-full bg-white/80 dark:bg-slate-800 text-sky-800 dark:text-slate-300 border border-white dark:border-slate-700 font-mono text-xs">Instruction & Leadership</span>
-                            <span class="px-3 py-1 rounded-full bg-white/80 dark:bg-slate-800 text-sky-800 dark:text-slate-300 border border-white dark:border-slate-700 font-mono text-xs">Public Safety Compliance</span>
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs">Deck Operations</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs">Emergency Response</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs">Instruction & Leadership</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs">Public Safety Compliance</span>
                         </div>
                     </article>
 
-                    <article style="transition-delay: 100ms;" class="reveal-item relative aero-glass rounded-3xl p-6">
-                        <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-300 ring-4 ring-white dark:ring-slate-950 shadow-sm"></span>
+                    <article style="transition-delay: 100ms;" class="reveal-item relative eng-panel p-6">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-3.5 h-3.5 rounded-xs bg-emerald-600 ring-4 ring-slate-100 dark:ring-slate-950"></span>
 
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 border-b border-sky-200/60 dark:border-slate-800">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
                             <div>
                                 <div class="flex flex-wrap items-center gap-2">
                                     <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">SHSM Manufacturing Co-op</h3>
-                                    <span class="px-3 py-0.5 text-[11px] font-mono font-semibold rounded-full bg-white/85 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-white">Jan. 2024 – June 2024</span>
+                                    <span class="px-2.5 py-0.5 text-[11px] font-mono font-semibold rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Jan. 2024 – June 2024</span>
                                 </div>
                                 <div class="text-sm font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5">
                                     Westway Machinery Ltd. <span class="text-slate-300 mx-1.5">•</span> <span class="text-slate-600 dark:text-slate-400 font-normal">Industrial Metal-Forming Machinery</span>
                                 </div>
                             </div>
-                            <div class="font-mono text-xs text-slate-600 dark:text-slate-400 md:text-right shrink-0">
-                                <div class="font-semibold text-slate-800 dark:text-slate-300">Mississauga, Ontario</div>
+                            <div class="font-mono text-xs text-slate-500 md:text-right shrink-0">
+                                <div class="font-semibold text-slate-700 dark:text-slate-300">Mississauga, Ontario</div>
                             </div>
                         </div>
 
-                        <ul class="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-300 list-disc list-outside ml-4 marker:text-emerald-500">
+                        <ul class="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-300 list-disc list-outside ml-4 marker:text-emerald-600">
                             <li>Gained hands-on exposure to industrial manufacturing processes, tooling setups, and heavy metal-forming machinery in a professional workplace setting.</li>
                             <li>Learned the technical and operational inner workings of a specialized metal-forming machine dealership, including equipment inspection, logistics, and client applications.</li>
                         </ul>
 
-                        <div class="mt-4 pt-3 border-t border-sky-200/60 dark:border-slate-800 flex flex-wrap gap-1.5">
-                            <span class="px-3 py-1 rounded-full bg-white/80 dark:bg-slate-800 text-emerald-800 dark:text-slate-300 border border-white dark:border-slate-700 font-mono text-xs">Metal-Forming Equipment</span>
-                            <span class="px-3 py-1 rounded-full bg-white/80 dark:bg-slate-800 text-emerald-800 dark:text-slate-300 border border-white dark:border-slate-700 font-mono text-xs">Industrial Manufacturing</span>
-                            <span class="px-3 py-1 rounded-full bg-white/80 dark:bg-slate-800 text-emerald-800 dark:text-slate-300 border border-white dark:border-slate-700 font-mono text-xs">Shop Safety & Operations</span>
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs">Metal-Forming Equipment</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs">Industrial Manufacturing</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs">Shop Safety & Operations</span>
                         </div>
                     </article>
                 </div>
@@ -1225,29 +1179,29 @@
 
             <div class="space-y-4 pt-2">
                 <h2 class="font-display text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <i data-lucide="wrench" class="w-5 h-5 text-emerald-600"></i>
+                    <i data-lucide="wrench" class="w-5 h-5 text-sky-600"></i>
                     <span>Engineering & Manufacturing Projects</span>
                 </h2>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <article class="reveal-item tilt-card aero-glass rounded-3xl overflow-hidden flex flex-col justify-between">
+                    <article class="reveal-item tilt-card eng-panel eng-panel-hover overflow-hidden flex flex-col justify-between border-t-2 border-t-sky-600">
                         <div>
-                            <div class="h-44 bg-gradient-to-br from-sky-200/75 via-cyan-100/65 to-emerald-100/70 dark:from-slate-950 dark:to-slate-900 border-b border-white/80 dark:border-slate-800 p-5 flex flex-col items-center justify-center relative text-center">
-                                <span class="aero-btn absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-white font-mono text-[11px] font-semibold">CAD / CAM / CNC</span>
-                                <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-800 border border-white font-mono text-[11px] text-slate-700 dark:text-slate-300 font-semibold">June 2025</span>
+                            <div class="h-44 bg-slate-900 text-white border-b border-slate-800 p-5 flex flex-col items-center justify-center relative text-center">
+                                <span class="px-2.5 py-0.5 rounded bg-sky-600 text-white font-mono text-[11px] font-semibold absolute top-3.5 left-3.5">CAD / CAM / CNC</span>
+                                <span class="px-2.5 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[11px] text-slate-300 absolute top-3.5 right-3.5">June 2025</span>
 
-                                <div class="aero-img-zoom aero-btn w-12 h-12 rounded-full text-white flex items-center justify-center mb-2">
-                                    <i data-lucide="layers" class="w-6 h-6"></i>
+                                <div class="eng-img-zoom w-11 h-11 rounded-lg bg-slate-800 border border-slate-700 text-sky-400 flex items-center justify-center mb-2">
+                                    <i data-lucide="layers" class="w-5 h-5"></i>
                                 </div>
-                                <div class="font-mono text-xs font-bold text-slate-900 dark:text-white">6061 Aluminum Multi-Component Build</div>
-                                <div class="font-mono text-[11px] text-sky-800 dark:text-sky-300 mt-0.5">Onshape 3D CAD • Mastercam CNC • Manual Mill & Lathe</div>
+                                <div class="font-mono text-xs font-bold text-white">6061 Aluminum Multi-Component Build</div>
+                                <div class="font-mono text-[11px] text-sky-400 mt-0.5">Onshape 3D CAD • Mastercam CNC • Manual Mill & Lathe</div>
                             </div>
 
                             <div class="p-6 space-y-3">
                                 <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">
                                     Roller Coaster Wheel Assembly Manufacturing Project
                                 </h3>
-                                <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300 list-disc list-outside ml-4 marker:text-sky-500">
+                                <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300 list-disc list-outside ml-4 marker:text-sky-600">
                                     <li>Designed and manufactured a multi-component roller coaster car wheel assembly from raw aluminum stock.</li>
                                     <li>Modelled the full 3D assembly and generated a dimensioned technical drawing package using <strong>Onshape CAD</strong> software.</li>
                                     <li>Created a custom engraving design and programmed CNC toolpaths using <strong>Mastercam CAM</strong> software.</li>
@@ -1256,25 +1210,25 @@
                             </div>
                         </div>
 
-                        <div class="px-6 pb-6 pt-3 border-t border-sky-200/60 dark:border-slate-800 flex flex-wrap gap-1.5">
-                            <span class="px-3 py-1 rounded-full bg-white/80 dark:bg-slate-800 border border-white font-mono text-xs text-sky-800 dark:text-sky-300">Onshape CAD</span>
-                            <span class="px-3 py-1 rounded-full bg-white/80 dark:bg-slate-800 border border-white font-mono text-xs text-sky-800 dark:text-sky-300">Mastercam CNC</span>
-                            <span class="px-3 py-1 rounded-full bg-white/80 dark:bg-slate-800 border border-white font-mono text-xs text-slate-700 dark:text-slate-300">Manual Mill & Lathe</span>
-                            <span class="px-3 py-1 rounded-full bg-white/80 dark:bg-slate-800 border border-white font-mono text-xs text-slate-700 dark:text-slate-300">Technical Drawings</span>
+                        <div class="px-6 pb-6 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs text-sky-800 dark:text-sky-300">Onshape CAD</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs text-sky-800 dark:text-sky-300">Mastercam CNC</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs text-slate-700 dark:text-slate-300">Manual Mill & Lathe</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs text-slate-700 dark:text-slate-300">Technical Drawings</span>
                         </div>
                     </article>
 
-                    <article style="transition-delay: 120ms;" class="reveal-item tilt-card aero-glass rounded-3xl overflow-hidden flex flex-col justify-between">
+                    <article style="transition-delay: 120ms;" class="reveal-item tilt-card eng-panel eng-panel-hover overflow-hidden flex flex-col justify-between border-t-2 border-t-amber-500">
                         <div>
-                            <div class="h-44 bg-gradient-to-br from-emerald-200/70 via-cyan-100/70 to-sky-200/75 dark:from-slate-950 dark:to-slate-900 border-b border-white/80 dark:border-slate-800 p-5 flex flex-col items-center justify-center relative text-center">
-                                <span class="aero-btn-mint absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-white font-mono text-[11px] font-semibold">Sustainable Design</span>
-                                <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-800 border border-white font-mono text-[11px] text-slate-700 dark:text-slate-300 font-semibold">Fall 2026</span>
+                            <div class="h-44 bg-slate-900 text-white border-b border-slate-800 p-5 flex flex-col items-center justify-center relative text-center">
+                                <span class="px-2.5 py-0.5 rounded bg-amber-600 text-white font-mono text-[11px] font-semibold absolute top-3.5 left-3.5">Sustainable Design</span>
+                                <span class="px-2.5 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[11px] text-slate-300 absolute top-3.5 right-3.5">Fall 2026</span>
 
-                                <div class="aero-img-zoom aero-btn-mint w-12 h-12 rounded-full text-white flex items-center justify-center mb-2">
-                                    <i data-lucide="sun" class="w-6 h-6"></i>
+                                <div class="eng-img-zoom w-11 h-11 rounded-lg bg-slate-800 border border-slate-700 text-amber-400 flex items-center justify-center mb-2">
+                                    <i data-lucide="sun" class="w-5 h-5"></i>
                                 </div>
-                                <div class="font-mono text-xs font-bold text-slate-900 dark:text-white">UBC Okanagan • APSC 169</div>
-                                <div class="font-mono text-[11px] text-emerald-800 dark:text-emerald-300 mt-0.5">30° PV Roof • 3 Prototypes • WDM Score 83.7</div>
+                                <div class="font-mono text-xs font-bold text-white">UBC Okanagan • APSC 169</div>
+                                <div class="font-mono text-[11px] text-amber-400 mt-0.5">30° PV Roof • 3 Prototypes • WDM Score 83.7</div>
                             </div>
 
                             <div class="p-6 space-y-3">
@@ -1287,12 +1241,12 @@
                             </div>
                         </div>
 
-                        <div class="px-6 pb-6 pt-3 border-t border-sky-200/60 dark:border-slate-800 flex items-center justify-between gap-2 no-print">
+                        <div class="px-6 pb-6 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 no-print">
                             <div class="flex flex-wrap gap-1.5">
-                                <span class="px-3 py-1 rounded-full bg-white/80 dark:bg-slate-800 border border-white font-mono text-xs text-emerald-800 dark:text-emerald-300">Prototyping</span>
-                                <span class="px-3 py-1 rounded-full bg-white/80 dark:bg-slate-800 border border-white font-mono text-xs text-emerald-800 dark:text-emerald-300">Risk & LCA</span>
+                                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs text-amber-800 dark:text-amber-300">Prototyping</span>
+                                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs text-emerald-800 dark:text-emerald-300">Risk & LCA</span>
                             </div>
-                            <button onclick="switchTab('design-project')" class="aero-btn inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-white font-mono text-xs font-semibold transition-all">
+                            <button onclick="switchTab('design-project')" class="eng-btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 font-mono text-xs font-semibold">
                                 <span>Full Case Study</span>
                                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                             </button>
@@ -1306,7 +1260,7 @@
         <!-- PAGE 5: SKILLS, EDUCATION & CERTIFICATIONS                -->
         <!-- ========================================================= -->
         <section id="section-skills" class="tab-section print-include hidden space-y-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-sky-200/70 dark:border-slate-800 pb-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
                 <div>
                     <span class="font-mono text-xs text-sky-700 dark:text-sky-400 font-bold uppercase tracking-wider">Qualifications & Capabilities</span>
                     <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Education, Technical Skills & Certifications</h1>
@@ -1314,142 +1268,140 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="reveal-item tilt-card aero-glass rounded-3xl p-6 space-y-3 relative overflow-hidden">
-                    <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-sky-400 to-cyan-500"></div>
+                <div class="reveal-item tilt-card eng-panel p-6 space-y-3 border-t-4 border-t-sky-600">
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <span class="font-mono text-xs text-sky-700 dark:text-sky-400 font-bold">UNIVERSITY</span>
                             <h2 class="font-display text-lg font-bold text-slate-900 dark:text-white mt-0.5">University of British Columbia — Okanagan Campus</h2>
                             <p class="text-sm font-medium text-slate-700 dark:text-slate-300">Bachelor of Applied Science (Engineering)</p>
                         </div>
-                        <span class="font-mono text-xs px-3 py-1 rounded-full bg-white/85 dark:bg-slate-800 text-sky-800 dark:text-sky-300 border border-white dark:border-slate-700 font-semibold shrink-0">
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800 font-semibold shrink-0">
                             Sept. 2026 – Present
                         </span>
                     </div>
-                    <p class="text-xs font-mono text-slate-600 dark:text-slate-400">Kelowna, British Columbia • First-Year Engineering Design (APSC 169)</p>
+                    <p class="text-xs font-mono text-slate-500">Kelowna, British Columbia • First-Year Engineering Design (APSC 169)</p>
                 </div>
 
-                <div style="transition-delay: 100ms;" class="reveal-item tilt-card aero-glass rounded-3xl p-6 space-y-3 relative overflow-hidden">
-                    <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-emerald-400 to-teal-500"></div>
+                <div style="transition-delay: 100ms;" class="reveal-item tilt-card eng-panel p-6 space-y-3 border-t-4 border-t-emerald-600">
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <span class="font-mono text-xs text-emerald-700 dark:text-emerald-400 font-bold">SECONDARY EDUCATION</span>
                             <h2 class="font-display text-lg font-bold text-slate-900 dark:text-white mt-0.5">Port Credit Secondary School</h2>
                             <p class="text-sm font-medium text-slate-700 dark:text-slate-300">Ontario Secondary School Diploma; SHSM in Manufacturing</p>
                         </div>
-                        <span class="font-mono text-xs px-3 py-1 rounded-full bg-white/85 dark:bg-slate-800 text-emerald-800 dark:text-emerald-300 border border-white dark:border-slate-700 font-semibold shrink-0">
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-semibold shrink-0">
                             Sept. 2021 – June 2025
                         </span>
                     </div>
-                    <p class="text-xs font-mono text-slate-600 dark:text-slate-400">Mississauga, Ontario • Specialist High Skills Major (Manufacturing)</p>
+                    <p class="text-xs font-mono text-slate-500">Mississauga, Ontario • Specialist High Skills Major (Manufacturing)</p>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="reveal-item tilt-card aero-glass rounded-3xl p-6 space-y-4">
+                <div class="reveal-item tilt-card eng-panel p-6 space-y-4">
                     <div class="flex items-center gap-3">
-                        <div class="aero-btn p-2.5 rounded-full text-white">
+                        <div class="p-2 rounded-lg bg-sky-600/10 text-sky-700 dark:text-sky-400">
                             <i data-lucide="settings" class="w-4 h-4"></i>
                         </div>
                         <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">CAD, CAM & Machining</h3>
                     </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Onshape CAD</span>
-                        <span class="px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Mastercam CAM</span>
-                        <span class="px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">CNC Machining</span>
-                        <span class="px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Manual Milling</span>
-                        <span class="px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Lathe Operations</span>
-                        <span class="px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Technical Drawing Packages</span>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Onshape CAD</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Mastercam CAM</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">CNC Machining</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Manual Milling</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Lathe Operations</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Technical Drawing Packages</span>
                     </div>
                 </div>
 
-                <div style="transition-delay: 90ms;" class="reveal-item tilt-card aero-glass rounded-3xl p-6 space-y-4">
+                <div style="transition-delay: 90ms;" class="reveal-item tilt-card eng-panel p-6 space-y-4">
                     <div class="flex items-center gap-3">
-                        <div class="aero-btn-mint p-2.5 rounded-full text-white">
+                        <div class="p-2 rounded-lg bg-emerald-600/10 text-emerald-700 dark:text-emerald-400">
                             <i data-lucide="compass" class="w-4 h-4"></i>
                         </div>
                         <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Engineering Design</h3>
                     </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Weighted Decision Matrices</span>
-                        <span class="px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Sensitivity Analysis</span>
-                        <span class="px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">5×5 Risk Assessment</span>
-                        <span class="px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">WBS & Critical Path</span>
-                        <span class="px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Stakeholder Salience</span>
-                        <span class="px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Iterative Prototyping</span>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Weighted Decision Matrices</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Sensitivity Analysis</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">5×5 Risk Assessment</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">WBS & Critical Path</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Stakeholder Salience</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Iterative Prototyping</span>
                     </div>
                 </div>
 
-                <div style="transition-delay: 180ms;" class="reveal-item tilt-card aero-glass rounded-3xl p-6 space-y-4">
+                <div style="transition-delay: 180ms;" class="reveal-item tilt-card eng-panel p-6 space-y-4">
                     <div class="flex items-center gap-3">
-                        <div class="aero-btn p-2.5 rounded-full text-white">
+                        <div class="p-2 rounded-lg bg-amber-600/10 text-amber-700 dark:text-amber-400">
                             <i data-lucide="pen-tool" class="w-4 h-4"></i>
                         </div>
                         <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Communication & Tools</h3>
                     </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Graphic Design</span>
-                        <span class="px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Engineering Diagramming</span>
-                        <span class="px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Editing & Troubleshooting</span>
-                        <span class="px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Technical Reporting</span>
-                        <span class="px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Simplified LCA</span>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Graphic Design</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Engineering Diagramming</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Editing & Troubleshooting</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Technical Reporting</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs font-medium text-slate-800 dark:text-slate-200">Simplified LCA</span>
                     </div>
                 </div>
             </div>
 
-            <div class="reveal-item aero-glass rounded-3xl p-6 sm:p-8 space-y-5">
+            <div class="reveal-item eng-panel p-6 sm:p-8 space-y-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                         <h2 class="font-display text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                             <i data-lucide="shield-check" class="w-5 h-5 text-emerald-600"></i>
                             <span>Safety, Industrial & Aquatic Certifications</span>
                         </h2>
-                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Verified industrial workplace safety and Lifesaving Society instructor credentials</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Verified industrial workplace safety and Lifesaving Society instructor credentials</p>
                     </div>
-                    <span class="font-mono text-xs px-3 py-1 rounded-full bg-emerald-50/90 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 font-semibold self-start sm:self-center">
+                    <span class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-semibold self-start sm:self-center">
                         8 Active Credentials
                     </span>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-                    <div class="p-4 rounded-2xl bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 shadow-2xs hover:-translate-y-0.5 transition-transform">
+                    <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                         <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Standard First Aid & CPR-C</div>
                         <div class="font-mono text-xs text-sky-700 dark:text-sky-400 mt-1">Nov. 2025 (Recertified)</div>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 shadow-2xs hover:-translate-y-0.5 transition-transform">
+                    <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                         <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Confined Space Entry</div>
                         <div class="font-mono text-xs text-emerald-700 dark:text-emerald-400 mt-1">April 2025 • Industrial Safety</div>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 shadow-2xs hover:-translate-y-0.5 transition-transform">
+                    <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                         <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Lockout / Tagout (LOTO)</div>
                         <div class="font-mono text-xs text-emerald-700 dark:text-emerald-400 mt-1">Dec. 2024 • Machine Safety</div>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 shadow-2xs hover:-translate-y-0.5 transition-transform">
+                    <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                         <div class="font-display font-bold text-sm text-slate-900 dark:text-white">LSS National Lifeguard</div>
                         <div class="font-mono text-xs text-sky-700 dark:text-sky-400 mt-1">Feb. 2025 (Recertified)</div>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 shadow-2xs hover:-translate-y-0.5 transition-transform">
+                    <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                         <div class="font-display font-bold text-sm text-slate-900 dark:text-white">LSS Swim Instructor</div>
-                        <div class="font-mono text-xs text-slate-600 dark:text-slate-400 mt-1">April 2025 (Recertified)</div>
+                        <div class="font-mono text-xs text-slate-500 mt-1">April 2025 (Recertified)</div>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 shadow-2xs hover:-translate-y-0.5 transition-transform">
+                    <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                         <div class="font-display font-bold text-sm text-slate-900 dark:text-white">LSS Emergency First Aid Instructor</div>
-                        <div class="font-mono text-xs text-slate-600 dark:text-slate-400 mt-1">April 2025 (Recertified)</div>
+                        <div class="font-mono text-xs text-slate-500 mt-1">April 2025 (Recertified)</div>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 shadow-2xs hover:-translate-y-0.5 transition-transform">
+                    <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                         <div class="font-display font-bold text-sm text-slate-900 dark:text-white">LSS Lifesaving Instructor</div>
-                        <div class="font-mono text-xs text-slate-600 dark:text-slate-400 mt-1">April 2025 (Recertified)</div>
+                        <div class="font-mono text-xs text-slate-500 mt-1">April 2025 (Recertified)</div>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-white/80 dark:bg-slate-950 border border-white dark:border-slate-800 shadow-2xs hover:-translate-y-0.5 transition-transform">
+                    <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                         <div class="font-display font-bold text-sm text-slate-900 dark:text-white">HIGH FIVE PHCD</div>
-                        <div class="font-mono text-xs text-slate-600 dark:text-slate-400 mt-1">March 2023 • Healthy Child Dev.</div>
+                        <div class="font-mono text-xs text-slate-500 mt-1">March 2023 • Healthy Child Dev.</div>
                     </div>
                 </div>
             </div>
@@ -1458,8 +1410,8 @@
     </main>
 
     <!-- Footer -->
-    <footer class="relative z-10 border-t border-white/85 dark:border-slate-800 bg-white/65 dark:bg-slate-950/60 backdrop-blur-md py-6 mt-12 no-print">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-600 dark:text-slate-400">
+    <footer class="relative z-10 border-t border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md py-6 mt-12 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
             <div>
                 © <span id="current-year"></span> Declan Joseph O'Donnell • Kelowna, BC
             </div>
@@ -1544,7 +1496,7 @@
             const target = parseFloat(el.dataset.target);
             const suffix = el.dataset.suffix || '';
             const useComma = el.dataset.comma === 'true';
-            const duration = 1100;
+            const duration = 1000;
             const startTime = performance.now();
 
             function update(now) {
@@ -1567,10 +1519,10 @@
             const progressBar = document.getElementById('scroll-progress-bar');
             const hudScrollPct = document.getElementById('hud-scroll-pct');
             const gears = [
-                { el: document.getElementById('aero-gear-1'), drift: 0.14, rot: 0.12 },
-                { el: document.getElementById('aero-gear-2'), drift: 0.18, rot: -0.18 },
-                { el: document.getElementById('aero-gear-3'), drift: 0.12, rot: -0.14 },
-                { el: document.getElementById('aero-gear-4'), drift: 0.10, rot: 0.16 }
+                { el: document.getElementById('machined-gear-1'), drift: 0.14, rot: 0.12 },
+                { el: document.getElementById('machined-gear-2'), drift: 0.18, rot: -0.18 },
+                { el: document.getElementById('machined-gear-3'), drift: 0.12, rot: -0.14 },
+                { el: document.getElementById('machined-gear-4'), drift: 0.10, rot: 0.16 }
             ];
 
             let ticking = false;
@@ -1605,7 +1557,7 @@
                     const rect = card.getBoundingClientRect();
                     const x = (e.clientX - rect.left) / rect.width - 0.5;
                     const y = (e.clientY - rect.top) / rect.height - 0.5;
-                    card.style.transform = `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg) translateY(-2px)`;
+                    card.style.transform = `perspective(900px) rotateX(${(-y * 3).toFixed(2)}deg) rotateY(${(x * 3).toFixed(2)}deg) translateY(-2px)`;
                 });
                 card.addEventListener('mouseleave', () => {
                     card.style.transform = '';
@@ -1649,12 +1601,12 @@
             document.getElementById('wdm-caption').textContent = data.caption;
 
             document.querySelectorAll('.wdm-btn').forEach(btn => {
-                btn.classList.remove('bg-sky-600', 'text-white', 'font-semibold');
+                btn.classList.remove('bg-slate-900', 'dark:bg-sky-500', 'text-white', 'dark:text-slate-950', 'font-semibold');
                 btn.classList.add('text-slate-600', 'dark:text-slate-400');
             });
             const activeBtn = document.getElementById(`wdm-btn-${scenarioKey}`);
             if (activeBtn) {
-                activeBtn.classList.add('bg-sky-600', 'text-white', 'font-semibold');
+                activeBtn.classList.add('bg-slate-900', 'dark:bg-sky-500', 'text-white', 'dark:text-slate-950', 'font-semibold');
                 activeBtn.classList.remove('text-slate-600', 'dark:text-slate-400');
             }
         }
@@ -1677,10 +1629,10 @@
             document.querySelectorAll('.nav-tab').forEach(btn => {
                 const isActive = btn.getAttribute('data-tab') === tabId;
                 if (isActive) {
-                    btn.classList.add('bg-white', 'dark:bg-slate-800', 'text-sky-700', 'dark:text-white', 'shadow-sm', 'font-semibold');
+                    btn.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-900', 'dark:text-white', 'shadow-2xs', 'font-semibold');
                     btn.classList.remove('text-slate-600', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-white');
                 } else {
-                    btn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-sky-700', 'dark:text-white', 'shadow-sm', 'font-semibold');
+                    btn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-900', 'dark:text-white', 'shadow-2xs', 'font-semibold');
                     btn.classList.add('text-slate-600', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-white');
                 }
             });
@@ -1748,7 +1700,7 @@
             }
 
             const container = document.getElementById('reflection-video-container');
-            container.className = 'aero-photo-frame relative w-full aspect-video bg-slate-900';
+            container.className = 'eng-media-frame relative w-full aspect-video bg-slate-900';
             container.innerHTML = `
                 <iframe
                     class="absolute inset-0 w-full h-full"
@@ -1768,7 +1720,7 @@
             if (!file) return;
             const videoUrl = URL.createObjectURL(file);
             const container = document.getElementById('reflection-video-container');
-            container.className = 'aero-photo-frame relative w-full aspect-video bg-slate-900';
+            container.className = 'eng-media-frame relative w-full aspect-video bg-slate-900';
             container.innerHTML = `
                 <video class="w-full h-full object-contain" controls src="${videoUrl}"></video>
             `;
@@ -1811,9 +1763,9 @@
         function showToast(message) {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-full aero-glass text-slate-800 dark:text-white text-xs font-mono shadow-lg transition-all duration-300 translate-y-2 opacity-0';
+            toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-2.5 rounded-lg eng-panel text-slate-800 dark:text-white text-xs font-mono shadow-lg transition-all duration-300 translate-y-2 opacity-0';
             toast.innerHTML = `
-                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-emerald-500 to-cyan-400 shrink-0"></span>
+                <span class="w-2 h-2 rounded-xs bg-sky-600 dark:bg-sky-400 shrink-0"></span>
                 <span>${message}</span>
             `;
             container.appendChild(toast);
