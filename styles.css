@@ -1,221 +1,192 @@
 /* ==========================================================================
    Declan O'Donnell — Engineering Portfolio & APSC 169 ePortfolio
-   Daylight-first Frutiger Aero glass, tactile imagery frames & motion tokens
+   Modern precision engineering aesthetic: crisp surfaces, technical hairlines,
+   domain-coded accents & machined scroll-driven gears (no bubbles)
    ========================================================================== */
 
 :root {
-  --aero-sky-top: #dff3ff;
-  --aero-sky-mid: #eef9ff;
-  --aero-mint-soft: #f3fcf9;
-  --aero-glass-top: rgba(255, 255, 255, 0.82);
-  --aero-glass-bot: rgba(255, 255, 255, 0.62);
-  --aero-rim: rgba(255, 255, 255, 0.94);
-  --aero-glow: rgba(14, 165, 233, 0.16);
+  --bg-page: #f7f9fc;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f1f5f9;
+  --border-hairline: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --ink-primary: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #64748b;
+
+  /* Domain accents */
+  --accent-cad: #0284c7;      /* CAD / CAM / Machining */
+  --accent-solar: #d97706;    /* Solar / Thermal / Energy */
+  --accent-eco: #059669;      /* Sustainable / LCA / Safety */
+
+  /* Gear transform state */
   --gear-y: 0px;
   --gear-rot: 0deg;
 }
 
 .dark {
-  --aero-sky-top: #071324;
-  --aero-sky-mid: #0b192c;
-  --aero-mint-soft: #081523;
-  --aero-glass-top: rgba(15, 23, 42, 0.8);
-  --aero-glass-bot: rgba(15, 23, 42, 0.64);
-  --aero-rim: rgba(56, 189, 248, 0.25);
-  --aero-glow: rgba(2, 6, 23, 0.6);
+  --bg-page: #0b0f17;
+  --bg-surface: #111827;
+  --bg-surface-muted: #1e293b;
+  --border-hairline: #1e293b;
+  --border-strong: #334155;
+  --ink-primary: #f8fafc;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(224, 242, 254, 0.5);
-}
-
-.dark ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.6);
+  background: var(--bg-surface-muted);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #38bdf8, #06b6d4, #10b981);
-  border-radius: 9999px;
+  background: #94a3b8;
+  border-radius: 2px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #0284c7, #0d9488);
+  background: var(--accent-cad);
 }
 
-/* Daylight-First Sky & Mint Aurora Backdrop */
-.aero-sky-bg {
-  background:
-    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.96) 0%, rgba(224, 242, 254, 0.72) 28%, transparent 56%),
-    radial-gradient(circle at 88% 14%, rgba(167, 243, 208, 0.58) 0%, rgba(186, 230, 253, 0.45) 34%, transparent 64%),
-    radial-gradient(circle at 52% 90%, rgba(186, 230, 253, 0.62) 0%, rgba(209, 250, 229, 0.48) 38%, transparent 72%),
-    linear-gradient(180deg, var(--aero-sky-top) 0%, var(--aero-sky-mid) 40%, var(--aero-mint-soft) 74%, #e6f7ff 100%);
+/* Precision Drafting Grid Backdrop (Daylight-First) */
+.eng-grid-bg {
+  background-color: var(--bg-page);
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.032) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-.dark .aero-sky-bg {
-  background:
-    radial-gradient(circle at 15% 10%, rgba(14, 165, 233, 0.18) 0%, transparent 45%),
-    radial-gradient(circle at 85% 18%, rgba(16, 185, 129, 0.14) 0%, transparent 50%),
-    linear-gradient(180deg, var(--aero-sky-top) 0%, var(--aero-sky-mid) 52%, var(--aero-mint-soft) 100%);
+.dark .eng-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
 }
 
-/* Translucent Glass Panels with Top Specular Rim */
-.aero-glass {
+/* Architectural Engineering Panel */
+.eng-panel {
   position: relative;
-  background: linear-gradient(180deg, var(--aero-glass-top) 0%, var(--aero-glass-bot) 100%);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--aero-rim);
-  box-shadow:
-    0 12px 32px -6px var(--aero-glow),
-    0 2px 6px rgba(15, 23, 42, 0.04),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+  transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
-.dark .aero-glass {
-  box-shadow:
-    0 12px 32px -6px var(--aero-glow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+.dark .eng-panel {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -12px rgba(0, 0, 0, 0.55);
 }
 
-/* Glossy Aqua & Mint Pill Buttons */
-.aero-btn {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 50%, #0369a1 51%, #0ea5e9 100%);
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  box-shadow:
-    0 6px 16px -2px rgba(2, 132, 199, 0.38),
-    inset 0 1px 1px rgba(255, 255, 255, 0.88);
+.eng-panel-hover:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), 0 16px 32px -14px rgba(2, 132, 199, 0.14);
 }
 
-.aero-btn::before,
-.aero-btn-mint::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 50% 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.12) 100%);
-  pointer-events: none;
+/* Crisp Technical Buttons */
+.eng-btn-primary {
+  background-color: #0f172a;
+  color: #ffffff;
+  border: 1px solid #0f172a;
+  border-radius: 8px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 
-.aero-btn:hover {
-  filter: brightness(1.06);
-  box-shadow:
-    0 10px 24px -3px rgba(6, 182, 212, 0.48),
-    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+.eng-btn-primary:hover {
+  background-color: #0284c7;
+  border-color: #0284c7;
 }
 
-.aero-btn-mint {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(180deg, #34d399 0%, #059669 50%, #047857 51%, #10b981 100%);
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  box-shadow:
-    0 6px 16px -2px rgba(5, 150, 105, 0.35),
-    inset 0 1px 1px rgba(255, 255, 255, 0.88);
+.dark .eng-btn-primary {
+  background-color: #38bdf8;
+  color: #090d16;
+  border-color: #38bdf8;
 }
 
-.aero-btn-mint:hover {
-  filter: brightness(1.06);
+.dark .eng-btn-primary:hover {
+  background-color: #7dd3fc;
+  border-color: #7dd3fc;
 }
 
-/* Enhanced Imagery & Diagram Presentation */
-.aero-photo-frame {
+.eng-btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.eng-btn-secondary:hover {
+  background-color: var(--bg-surface-muted);
+  border-color: #64748b;
+}
+
+/* Imagery & Diagram Frames */
+.eng-media-frame {
   position: relative;
   overflow: hidden;
-  border-radius: 1.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.88);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.85),
-    0 12px 26px -10px rgba(2, 132, 199, 0.25);
+  border-radius: 8px;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface-muted);
 }
 
-.aero-photo-frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    125deg,
-    rgba(255, 255, 255, 0.34) 0%,
-    rgba(255, 255, 255, 0.06) 38%,
-    transparent 62%
-  );
-  pointer-events: none;
-  z-index: 12;
+.eng-img-zoom {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.aero-img-zoom {
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+.group:hover .eng-img-zoom,
+.tilt-card:hover .eng-img-zoom {
+  transform: scale(1.03);
 }
 
-.group:hover .aero-img-zoom,
-.tilt-card:hover .aero-img-zoom {
-  transform: scale(1.04);
+.eng-diagram-frame {
+  border-radius: 8px;
+  background-color: #f8fafc;
+  border: 1px solid var(--border-hairline);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.aero-diagram-box {
-  position: relative;
-  overflow: hidden;
-  border-radius: 1rem;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(240, 249, 255, 0.88) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow:
-    0 8px 20px -10px rgba(14, 165, 233, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+.dark .eng-diagram-frame {
+  background-color: #0c121d;
 }
 
-.dark .aero-diagram-box {
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.92) 0%, rgba(9, 13, 22, 0.96) 100%);
-  border-color: rgba(56, 189, 248, 0.22);
-  box-shadow: 0 8px 22px -10px rgba(2, 6, 23, 0.75);
+.tilt-card:hover .eng-diagram-frame {
+  border-color: var(--border-strong);
 }
 
-.tilt-card:hover .aero-diagram-box {
-  box-shadow: 0 12px 24px -10px rgba(6, 182, 212, 0.28);
-}
-
-/* Frosted-Glass Gears Driven by CSS Custom Properties */
-.aero-frosted-gear {
+/* Machined Precision Gears (No Bubbles, Scroll-Driven) */
+.machined-gear {
   transform: translate3d(0, var(--gear-y), 0) rotate(var(--gear-rot));
-  filter:
-    drop-shadow(0 14px 28px rgba(14, 165, 233, 0.22))
-    drop-shadow(0 2px 6px rgba(255, 255, 255, 0.78));
   will-change: transform;
+  color: rgba(15, 23, 42, 0.085);
 }
 
-.dark .aero-frosted-gear {
-  filter:
-    drop-shadow(0 14px 28px rgba(2, 6, 23, 0.65))
-    drop-shadow(0 0 16px rgba(56, 189, 248, 0.22));
+.dark .machined-gear {
+  color: rgba(148, 163, 184, 0.075);
 }
 
 /* Scroll-Triggered Reveals */
 .reveal-item {
   opacity: 0;
-  transform: translateY(20px) scale(0.985);
+  transform: translateY(14px);
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
-}
-
-.reveal-item.reveal-left {
-  transform: translateX(-22px);
-}
-
-.reveal-item.reveal-right {
-  transform: translateX(22px);
 }
 
 .reveal-item.is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translate3d(0, 0, 0);
 }
 
 /* Keyframe Animations */
@@ -227,12 +198,10 @@
 
 @keyframes photon-pulse {
   0%, 100% {
-    opacity: 0.45;
-    transform: translate(0, 0);
+    opacity: 0.5;
   }
   50% {
     opacity: 1;
-    transform: translate(4px, 4px);
   }
 }
 
@@ -263,19 +232,17 @@
   animation-play-state: paused;
 }
 
-/* 3D Tilt Cards */
+/* Subtle 3D Perspective Card */
 .tilt-card {
   transform-style: preserve-3d;
-  transition:
-    transform 0.18s ease-out,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
+  transition: transform 0.16s ease-out, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 /* Print Media Styles */
 @media print {
   body {
     background: #ffffff !important;
+    background-image: none !important;
     color: #000000 !important;
     font-size: 10.5pt;
   }
@@ -290,8 +257,8 @@
     transform: none !important;
   }
 
-  .aero-glass,
-  .aero-diagram-box {
+  .eng-panel,
+  .eng-diagram-frame {
     background: #ffffff !important;
     box-shadow: none !important;
     border: 1px solid #cbd5e1 !important;
@@ -315,8 +282,7 @@
   .anim-dash-flow,
   .anim-photon,
   .marquee-track,
-  .aero-img-zoom,
-  .aero-diagram-box,
+  .eng-img-zoom,
   .tilt-card {
     animation: none !important;
     transition: none !important;
