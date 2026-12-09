@@ -1,3 +1,5 @@
+#### 3. `script_3.js`
+```javascript
 /* ==========================================================================
    Declan Joseph O'Donnell — Engineering ePortfolio
    Interactions & motion
@@ -690,7 +692,7 @@ const PALETTE_ITEMS = [
     { group: 'Actions', label: 'Play Summary Video', icon: 'play', run: () => { switchTab('design-project'); setTimeout(() => { playSummaryVideo(); document.getElementById('summary-video-box').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 450); } },
     { group: 'Actions', label: 'Copy Email', icon: 'copy', run: () => copyToClipboard('decodonnell2007@outlook.com', 'Copied decodonnell2007@outlook.com') },
     { group: 'Actions', label: 'Toggle Light / Dark Mode', icon: 'sun-moon', run: () => toggleTheme() },
-    { group: 'Actions', label: 'Open on YouTube', icon: 'external-link', run: () => window.open('https://youtu.be/QNwazUX_4TI', '_blank', 'noopener') },
+    { group: 'Actions', label: 'Open on YouTube', icon: 'external-link', run: () => window.open('[https://youtu.be/QNwazUX_4TI](https://youtu.be/QNwazUX_4TI)', '_blank', 'noopener') },
     { group: 'Actions', label: 'Back to Top', icon: 'arrow-up', run: () => window.scrollTo({ top: 0, behavior: 'smooth' }) }
 ];
 let paletteSel = 0;
@@ -789,38 +791,138 @@ function initKeyboard() {
             if (menu.classList.contains('is-open')) toggleMobileMenu();
             return;
         }
-        if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
-        const n = parseInt(e.key, 10);
-        if (n >= 1 && n <= 5) switchTab(VALID_TABS[n - 1]);
+        if (typing) return;
+        const idx = parseInt(e.key, 10) - 1;
+        if (idx >= 0 && idx < VALID_TABS.length) switchTab(VALID_TABS[idx]);
     });
 }
 
-/* ---------- Video: project summary ---------- */
+/* ---------- Toasts + clipboard ---------- */
+function showToast(msg) {
+    const wrap = document.getElementById('toast-container');
+    const t = document.createElement('div');
+    t.className = 'toast';
+    const dot = document.createElement('span');
+    dot.className = 't-dot';
+    const text = document.createElement('span');
+    text.textContent = msg;
+    t.append(dot, text);
+    wrap.appendChild(t);
+    requestAnimationFrame(() => t.classList.add('is-in'));
+    setTimeout(() => {
+        t.classList.remove('is-in');
+        setTimeout(() => t.remove(), 400);
+    }, 2800);
+}
+
+function copyToClipboard(text, message) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(message)).catch(() => fallbackCopy(text, message));
+    } else fallbackCopy(text, message);
+}
+function fallbackCopy(text, message) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast(message); } catch (e) {}
+    ta.remove();
+}
+
+/* ---------- Media embeds + uploads ---------- */
 function playSummaryVideo() {
-    const slot = document.getElementById('summary-youtube-slot');
     const overlay = document.getElementById('summary-thumbnail-overlay');
-    if (!slot || slot.querySelector('iframe')) return;
-
-    const iframe = document.createElement('iframe');
-    iframe.src = 'https://www.youtube.com/embed/QNwazUX_4TI?autoplay=1&rel=0';
-    iframe.title = 'APSC 169 Team L2E-4 — Solar-Powered Window-Mounted AC Summary Video';
-    iframe.setAttribute('frameborder', '0');
-    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-    iframe.allowFullscreen = true;
-    slot.appendChild(iframe);
-
-    if (overlay) {
-        overlay.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, easing: 'ease-out' }).onfinish = () => {
-            overlay.style.display = 'none';
-        };
-        document.body.classList.remove('cursor-label');
+    const slot = document.getElementById('summary-youtube-slot');
+    if (overlay) overlay.classList.add('hidden');
+    if (slot && !slot.querySelector('iframe')) {
+        const iframe = document.createElement('iframe');
+        iframe.src = '[https://www.youtube.com/embed/QNwazUX_4TI?autoplay=1&rel=0](https://www.youtube.com/embed/QNwazUX_4TI?autoplay=1&rel=0)';
+        iframe.title = 'APSC 169 Design Group L2E-4 Summary Video';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        slot.appendChild(iframe);
     }
 }
 
-/* ---------- Headshot ---------- */
+function parseVideoEmbedUrl(rawUrl) {
+    if (!rawUrl) return null;
+    const url = rawUrl.trim();
+    const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+    if (yt && yt[1]) return `[https://www.youtube.com/embed/$](https://www.youtube.com/embed/$){yt[1]}?rel=0`;
+    const vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if (vm && vm[1]) return `[https://player.vimeo.com/video/$](https://player.vimeo.com/video/$){vm[1]}`;
+    return null;
+}
+
+function mountEmbedFrame(src) {
+    const container = document.getElementById('reflection-video-container');
+    container.innerHTML = '';
+    container.classList.add('is-embedded');
+    const iframe = document.createElement('iframe');
+    iframe.src = src;
+    iframe.title = 'APSC 169 Personal Reflection Video';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.allowFullscreen = true;
+    container.appendChild(iframe);
+}
+
+function embedReflectionVideo() {
+    const input = document.getElementById('reflection-video-url');
+    const embedSrc = parseVideoEmbedUrl(input.value);
+    if (!embedSrc) {
+        showToast('Enter a valid YouTube or Vimeo link');
+        input.focus();
+        return;
+    }
+    mountEmbedFrame(embedSrc);
+    showToast('Reflection video embedded');
+}
+
+function loadLocalReflectionFile(file) {
+    if (!file || !file.type.startsWith('video/')) { showToast('Please select a video file'); return; }
+    const url = URL.createObjectURL(file);
+    const container = document.getElementById('reflection-video-container');
+    container.innerHTML = '';
+    container.classList.add('is-embedded');
+    const video = document.createElement('video');
+    video.src = url; video.controls = true; video.autoplay = true;
+    container.appendChild(video);
+    showToast(`Previewing ${file.name}`);
+}
+
+function previewLocalReflectionVideo(event) {
+    const file = event.target.files && event.target.files[0];
+    if (file) loadLocalReflectionFile(file);
+}
+
+function initDropzone() {
+    const dz = document.getElementById('reflection-video-container');
+    if (!dz) return;
+    ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('is-drag'); }));
+    ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('is-drag'); }));
+    dz.addEventListener('drop', e => {
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) loadLocalReflectionFile(file);
+    });
+}
+
+function initCadLazy() {
+    const el = document.getElementById('cad-viewer');
+    if (!el) return;
+    let started = false;
+    const go = () => {
+        if (started) return;
+        started = true;
+        import('./cad-viewer.js').then(({ initCadViewer }) => initCadViewer(el));
+    };
+    const io = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) { io.disconnect(); go(); }
+    }, { rootMargin: '250px' });
+    io.observe(el);
+    document.addEventListener('click', e => { if (!started && e.target.closest('[data-tab="design-project"]')) go(); });
+}
+
 function previewHeadshot(event) {
-    const file = event.target.files[0];
+    const file = event.target.files && event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = e => {
@@ -829,134 +931,7 @@ function previewHeadshot(event) {
         img.src = e.target.result;
         img.classList.remove('hidden');
         fallback.classList.add('hidden');
-        img.animate([{ opacity: 0, transform: 'scale(1.08)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 700, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-        showToast('Headshot photo updated!');
+        showToast('Headshot preview updated');
     };
     reader.readAsDataURL(file);
-}
-
-/* ---------- Reflection video ---------- */
-function setReflectionMedia(el) {
-    const container = document.getElementById('reflection-video-container');
-    container.className = 'dropzone is-embedded';
-    container.innerHTML = '';
-    container.appendChild(el);
-    container.animate([{ opacity: 0, transform: 'scale(0.98)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-}
-
-function embedReflectionVideo() {
-    const rawUrl = document.getElementById('reflection-video-url').value.trim();
-    if (!rawUrl) { showToast('Please paste a YouTube or Vimeo link first.'); return; }
-
-    let embedSrc = '';
-    const ytMatch = rawUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
-    const vimeoMatch = rawUrl.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-
-    if (ytMatch && ytMatch[1]) embedSrc = `https://www.youtube.com/embed/${ytMatch[1]}`;
-    else if (vimeoMatch && vimeoMatch[1]) embedSrc = `https://player.vimeo.com/video/${vimeoMatch[1]}`;
-    else { showToast('Could not parse video ID. Try a standard YouTube or Vimeo URL.'); return; }
-
-    const iframe = document.createElement('iframe');
-    iframe.src = embedSrc;
-    iframe.title = "Declan O'Donnell — APSC 169 Personal Reflection Video";
-    iframe.setAttribute('frameborder', '0');
-    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-    iframe.allowFullscreen = true;
-    setReflectionMedia(iframe);
-    showToast('Reflection video embedded!');
-}
-
-function loadLocalVideo(file) {
-    if (!file || !file.type.startsWith('video/')) return;
-    const video = document.createElement('video');
-    video.controls = true;
-    video.src = URL.createObjectURL(file);
-    video.style.objectFit = 'contain';
-    setReflectionMedia(video);
-    showToast(`Loaded "${file.name}" for preview.`);
-}
-
-function previewLocalReflectionVideo(event) {
-    loadLocalVideo(event.target.files[0]);
-}
-
-function initDropzone() {
-    const dz = document.getElementById('reflection-video-container');
-    if (!dz) return;
-    ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => {
-        if (dz.classList.contains('is-embedded')) return;
-        e.preventDefault();
-        dz.classList.add('is-drag');
-    }));
-    ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, () => dz.classList.remove('is-drag')));
-    dz.addEventListener('drop', e => {
-        if (dz.classList.contains('is-embedded')) return;
-        e.preventDefault();
-        loadLocalVideo(e.dataTransfer.files[0]);
-    });
-}
-
-/* ---------- Clipboard + toasts ---------- */
-function copyToClipboard(text, successMsg) {
-    if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text)
-            .then(() => showToast(successMsg || 'Copied to clipboard'))
-            .catch(() => fallbackCopy(text, successMsg));
-    } else {
-        fallbackCopy(text, successMsg);
-    }
-}
-
-function fallbackCopy(text, successMsg) {
-    const temp = document.createElement('textarea');
-    temp.value = text;
-    temp.style.position = 'fixed';
-    temp.style.opacity = '0';
-    document.body.appendChild(temp);
-    temp.select();
-    try {
-        document.execCommand('copy');
-        showToast(successMsg || 'Copied to clipboard');
-    } catch (err) {
-        showToast('Unable to copy automatically');
-    }
-    document.body.removeChild(temp);
-}
-
-function showToast(message) {
-    const container = document.getElementById('toast-container');
-    const toast = document.createElement('div');
-    toast.className = 'toast';
-    const dot = document.createElement('span');
-    dot.className = 't-dot';
-    const text = document.createElement('span');
-    text.textContent = message;
-    toast.append(dot, text);
-    container.appendChild(toast);
-    requestAnimationFrame(() => requestAnimationFrame(() => toast.classList.add('is-in')));
-    setTimeout(() => {
-        toast.classList.remove('is-in');
-        setTimeout(() => toast.remove(), 400);
-    }, 3200);
-}
-
-/* ---------- CAD viewer (lazy: three.js + model load only when the viewer approaches) ---------- */
-function initCadLazy() {
-    const root = document.getElementById('cad-viewer');
-    if (!root) return;
-    let started = false;
-    const io = new IntersectionObserver(entries => {
-        if (started || !entries.some(e => e.isIntersecting)) return;
-        started = true;
-        io.disconnect();
-        import('./cad-viewer.js')
-            .then(m => m.initCadViewer(root))
-            .catch(() => {
-                root.classList.add('cad-failed');
-                const t = root.querySelector('.cad-load-text');
-                if (t) t.textContent = 'The 3D viewer could not start in this browser.';
-            });
-    }, { rootMargin: '600px 0px' });
-    io.observe(root);
 }
