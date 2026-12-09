@@ -1376,11 +1376,11 @@ html.js [data-reveal].is-visible { opacity: 1; translate: 0 0; scale: 1; filter:
 @keyframes shimmer { 60%, 100% { transform: translateX(100%); } }
 .wdm-score { font-weight: 700; font-variant-numeric: tabular-nums; }
 
-/* Blueprint diagram stage */
+/* Blueprint diagram & prototype image stage */
 .blueprint {
     position: relative;
     border-radius: 16px;
-    padding: 10px;
+    padding: 12px;
     background:
         linear-gradient(to right, color-mix(in srgb, var(--svg-sky) 9%, transparent) 1px, transparent 1px),
         linear-gradient(to bottom, color-mix(in srgb, var(--svg-sky) 9%, transparent) 1px, transparent 1px),
@@ -1389,8 +1389,31 @@ html.js [data-reveal].is-visible { opacity: 1; translate: 0 0; scale: 1; filter:
     border: 1px solid var(--border);
     overflow: hidden;
 }
+.blueprint.proto-media {
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    background:
+        radial-gradient(ellipse 75% 65% at 50% 45%, color-mix(in srgb, var(--a1) 12%, transparent), transparent 72%),
+        linear-gradient(to right, color-mix(in srgb, var(--svg-sky) 7%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--svg-sky) 7%, transparent) 1px, transparent 1px),
+        color-mix(in srgb, var(--surface-solid) 72%, var(--bg));
+    background-size: auto, 22px 22px, 22px 22px, auto;
+}
+.proto-img {
+    width: 100%;
+    height: 100%;
+    max-height: 410px;
+    object-fit: contain;
+    border-radius: 11px;
+    box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.55);
+    transition: transform 0.7s var(--ease-out), filter 0.4s ease;
+}
+.card:hover .proto-img { transform: scale(1.015); }
 .blueprint svg { width: 100%; height: auto; min-height: 200px; overflow: visible; }
-.blueprint .corner { position: absolute; width: 14px; height: 14px; border-color: var(--a1); border-style: solid; opacity: 0.7; }
+.blueprint .corner { position: absolute; width: 14px; height: 14px; border-color: var(--a1); border-style: solid; opacity: 0.7; pointer-events: none; z-index: 2; }
 .blueprint .corner.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
 .blueprint .corner.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
 .blueprint .corner.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
