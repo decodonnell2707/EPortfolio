@@ -617,7 +617,7 @@
                             <span class="eyebrow amber">Phase 02 • Design Evolution & Validation</span>
                             <h2 class="h2 split-words">Three-Stage Iterative Prototyping</h2>
                         </div>
-                        <span class="caption">Annotated Stages • Hand Sketch, CAD & Physical Rig</span>
+                        <span class="caption">Wide Diagram Stages • Geometry, CAD Mass & Solar Rig</span>
                     </div>
 
                     <div class="proto-list">
@@ -626,20 +626,38 @@
                             <div class="span-7 card card-pad" data-reveal="left">
                                 <div class="row-between" style="margin-bottom:14px">
                                     <span class="tag">PROTOTYPE 01</span>
-                                    <span class="caption">Dimensioned Sketch & PV Sizing</span>
+                                    <span class="caption">6-View Sketch & PV Sizing</span>
                                 </div>
-                                <div class="blueprint proto-media">
+                                <div class="blueprint">
                                     <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-                                    <img src="SKETCHscreenshot1.jpg" alt="Prototype 01 dimensioned hand sketch showing Side #5 back facing inside house with 31.5 in width, dual controls, and vent layout" class="proto-img">
+                                    <svg viewBox="0 0 440 230" class="svgd" role="img" aria-label="Prototype 1 Dimensioned Side Elevation Diagram">
+                                        <g class="anim-photon">
+                                            <line x1="165" y1="16" x2="190" y2="41" class="s-amber" stroke-width="2.4" stroke-linecap="round"/>
+                                            <line x1="215" y1="26" x2="240" y2="51" class="s-amber" stroke-width="2.4" stroke-linecap="round"/>
+                                            <line x1="265" y1="38" x2="290" y2="63" class="s-amber" stroke-width="2.4" stroke-linecap="round"/>
+                                        </g>
+                                        <line x1="95" y1="18" x2="95" y2="212" class="s-muted" stroke-width="2.2" stroke-dasharray="5,4"/>
+                                        <text x="86" y="34" font-size="10" class="f-muted fade-in" text-anchor="end">EXT. WALL</text>
+                                        <polygon points="95,48 320,122 320,178 95,178" class="f-skyfill s-sky draw" stroke-width="2.4"/>
+                                        <line x1="95" y1="45" x2="323" y2="119" class="s-amber draw" stroke-width="5" stroke-linecap="round"/>
+                                        <polyline points="95,178 95,210 250,178" fill="none" class="s-ink2 draw" stroke-width="2.4"/>
+                                        <path d="M 265,122 A 52,52 0 0,0 270,104" fill="none" class="s-amber draw" stroke-width="1.8"/>
+                                        <line x1="95" y1="122" x2="320" y2="122" class="s-muted" stroke-width="1.2" stroke-dasharray="3,3"/>
+                                        <text x="235" y="114" font-size="11" font-weight="700" class="f-amber-text fade-in">30° PV Tilt</text>
+                                        <text x="225" y="68" font-size="10.5" font-weight="600" class="f-amber-deep fade-in" transform="rotate(18 225 68)">Roof: 27.6" × 31.5"</text>
+                                        <text x="330" y="152" font-size="10.5" class="f-ink fade-in">15.0" Front</text>
+                                        <text x="104" y="112" font-size="10.5" class="f-ink fade-in">28.6" Back</text>
+                                        <text x="208" y="196" font-size="10.5" class="f-ink fade-in" text-anchor="middle">Depth: 23.6" | Width: 31.5"</text>
+                                    </svg>
                                 </div>
-                                <p class="fig-cap">Figure 3 — Dimensioned Interior-Facing Elevation Sketch (Side #5, 31.5 in Width)</p>
+                                <p class="fig-cap">Figure 3 — Orthographic Elevation & 30° PV Roof Geometry</p>
                             </div>
 
                             <div class="span-5 card card-pad-lg" data-reveal="right" data-tilt="4">
                                 <span class="proto-num" aria-hidden="true">01</span>
-                                <h3 class="h3">Orthographic Sketches & PV Sizing</h3>
+                                <h3 class="h3">6-Side Orthographic Sketches & PV Sizing</h3>
                                 <p class="body-sm" style="margin-top:14px">
-                                    Created dimensioned hand sketches of the unit's faces, control placement, and louvered vent/filter layout—including the interior-facing elevation (31.5 in width)—to test spatial proportions and PV roof sizing early.
+                                    Created dimensioned 2D drawings of all six faces plus dual triangular wall-mounting brackets to test the riskiest geometric assumption: fitting a meaningful solar collector inside a standard window footprint.
                                 </p>
                                 <div style="margin-top:18px">
                                     <div class="kv"><span class="k">PV Roof Area:</span><span class="v">869.4 in² (0.56 m²)</span></div>
@@ -657,13 +675,13 @@
                                 <span class="proto-num" aria-hidden="true">02</span>
                                 <h3 class="h3">3D CAD Assembly & Structural Mass Analysis</h3>
                                 <p class="body-sm" style="margin-top:14px">
-                                    Built a comprehensive 3D CAD assembly integrating the 30°-angled photovoltaic roof, louvered intake grilles, dual-dial/LCD control panel, and under-window wall brackets while evaluating housing materials against safety and weight limits.
+                                    Built a comprehensive 3D CAD assembly (X:Y:Z ratio 3:4:1.9) integrating louvered intake grilles, interior dual-dial/LCD control panel, and under-window wall brackets. Using CAD shell volume (2.03 in³ scaled by 7.87³ to 0.57 ft³), we tested housing materials against pedestrian safety and cost.
                                 </p>
                                 <div style="margin-top:18px">
                                     <div class="kv"><span class="k">CAD Scale Ratio:</span><span class="v">1 : 7.87 (3 : 4 : 1.9)</span></div>
                                     <div class="kv"><span class="k">Selected Housing:</span><span class="v v-sky">Plastic + Aluminum Core</span></div>
                                     <div class="finding">
-                                        <strong>Key Finding:</strong> Eliminated heavy steel-only enclosures in favour of a weather-resistant housing and dual angled wall brackets for safer mounting.
+                                        <strong>Key Finding:</strong> Eliminated stainless steel (267.9 lb); proposed a multi-layer polymer shell over a thin aluminum frame for weather durability without excessive wall load.
                                     </div>
                                 </div>
                             </div>
@@ -671,13 +689,24 @@
                             <div class="span-7 card card-pad order-1 lg-order-2" data-reveal="right">
                                 <div class="row-between" style="margin-bottom:14px">
                                     <span class="tag">PROTOTYPE 02</span>
-                                    <span class="caption">SolidWorks CAD Assembly</span>
+                                    <span class="caption">3D CAD & Material Trade-Off</span>
                                 </div>
-                                <div class="blueprint proto-media">
+                                <div class="blueprint">
                                     <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-                                    <img src="CADscreenshot1.jpg" alt="Prototype 02 SolidWorks CAD assembly showing 30-degree solar panel roof, dual dials, two digital readouts, louvered grilles, and angled support brackets" class="proto-img">
+                                    <svg viewBox="0 0 440 230" class="svgd" role="img" aria-label="Prototype 2 CAD Housing Material Weight and Cost Tradeoff Chart">
+                                        <text x="14" y="24" font-size="10.5" font-weight="600" class="f-ink2 fade-in">Full-Scale Housing (0.57 ft³ Vol.)</text>
+                                        <text x="14" y="62" font-size="12" font-weight="600" class="f-emerald fade-in" style="font-family: var(--font-body)">Plastic</text>
+                                        <rect x="108" y="47" width="54" height="18" rx="3" class="f-emerald grow-x" style="--dd:.1s"/>
+                                        <text x="170" y="61" font-size="11" font-weight="700" class="f-emerald fade-in" style="--dd:.6s">34.2 lb • $30 CAD</text>
+                                        <text x="14" y="122" font-size="12" font-weight="600" class="f-sky fade-in" style="font-family: var(--font-body)">Aluminum</text>
+                                        <rect x="108" y="107" width="150" height="18" rx="3" class="f-sky grow-x" style="--dd:.3s"/>
+                                        <text x="266" y="121" font-size="11" font-weight="700" class="f-sky fade-in" style="--dd:.9s">96.9 lb • $130 CAD</text>
+                                        <text x="14" y="182" font-size="12" font-weight="600" class="f-red fade-in" style="font-family: var(--font-body)">Stainless</text>
+                                        <rect x="108" y="167" width="295" height="18" rx="3" class="f-red grow-x" opacity="0.88" style="--dd:.5s"/>
+                                        <text x="108" y="205" font-size="10.5" font-weight="600" class="f-red fade-in" style="--dd:1.2s">267.9 lb • $185 CAD (Rejected: Safety Hazard)</text>
+                                    </svg>
                                 </div>
-                                <p class="fig-cap">Figure 4 — SolidWorks CAD Model: PV Roof, Dual Dials, Readouts, Louvers & Brackets</p>
+                                <p class="fig-cap">Figure 4 — CAD Density & Cost Analysis (1:7.87 Scale)</p>
                             </div>
                         </div>
 
@@ -741,20 +770,38 @@
                             <div class="span-7 card card-pad" data-reveal="left">
                                 <div class="row-between" style="margin-bottom:14px">
                                     <span class="tag eco">PROTOTYPE 03</span>
-                                    <span class="caption">Physical Solar & Vent Rig</span>
+                                    <span class="caption">Physical Solar & Airflow Rig</span>
                                 </div>
-                                <div class="blueprint proto-media">
+                                <div class="blueprint">
                                     <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-                                    <img src="PHYSICALscreenshot1.jpg" alt="Prototype 03 physical box prototype outdoors with foldable solar panel on top and slotted vents along the sides" class="proto-img">
+                                    <svg viewBox="0 0 440 230" class="svgd" role="img" aria-label="Prototype 3 Physical Solar Powered Fan and Airflow Test Diagram">
+                                        <rect x="92" y="72" width="256" height="114" rx="5" class="f-emeraldfill s-emerald draw" stroke-width="2.4"/>
+                                        <rect x="102" y="42" width="236" height="24" rx="3" class="f-panel s-panel" stroke-width="1.8"/>
+                                        <text x="220" y="58" font-size="10.5" font-weight="600" class="f-white" text-anchor="middle">FlexSolar 20W PV Panel (5V USB)</text>
+                                        <path d="M 338,54 L 368,54 L 368,122 L 308,122" fill="none" class="s-amber anim-dash-flow" stroke-width="2.8" stroke-dasharray="6 4"/>
+                                        <text x="375" y="92" font-size="10.5" font-weight="700" class="f-amber-text fade-in">5V DC</text>
+                                        <path d="M 22,114 L 88,114" class="s-sky anim-dash-flow" stroke-width="2.2" stroke-dasharray="5 3"/>
+                                        <path d="M 22,146 L 88,146" class="s-sky anim-dash-flow" stroke-width="2.2" stroke-dasharray="5 3"/>
+                                        <text x="16" y="102" font-size="10" font-weight="600" class="f-sky fade-in">Intake Vents</text>
+                                        <text x="16" y="164" font-size="9.5" class="f-muted fade-in">(Inward Flow)</text>
+                                        <rect x="256" y="96" width="46" height="66" rx="3" class="f-skyfill s-sky draw" stroke-width="1.8"/>
+                                        <text x="279" y="125" font-size="10" font-weight="700" class="f-sky-strong fade-in" text-anchor="middle">2×40mm</text>
+                                        <text x="279" y="139" font-size="9" class="f-sky-strong fade-in" text-anchor="middle">Fans</text>
+                                        <path d="M 352,116 L 418,116" class="s-emerald anim-dash-flow" stroke-width="2.8" stroke-dasharray="6 3"/>
+                                        <path d="M 352,142 L 418,142" class="s-emerald anim-dash-flow" stroke-width="2.8" stroke-dasharray="6 3"/>
+                                        <text x="355" y="164" font-size="10" font-weight="600" class="f-emerald-text fade-in">Exhaust Vent</text>
+                                        <text x="355" y="177" font-size="9.5" class="f-muted fade-in">(3/3 Trials Pass)</text>
+                                        <text x="220" y="206" font-size="10" class="f-ink2 fade-in" text-anchor="middle">43 cm × 30 cm Housing • $150 CAD Total Build</text>
+                                    </svg>
                                 </div>
-                                <p class="fig-cap">Figure 5 — Physical Prototype Outdoors: Rooftop PV Panel & Slotted Vents</p>
+                                <p class="fig-cap">Figure 5 — Physical Solar-to-Fan & Vent Airflow Bench Setup</p>
                             </div>
 
                             <div class="span-5 card card-pad-lg" data-reveal="right" data-tilt="4">
                                 <span class="proto-num" aria-hidden="true">03</span>
                                 <h3 class="h3">Physical Solar Power & Vent Airflow Validation</h3>
                                 <p class="body-sm" style="margin-top:14px">
-                                    Built a physical prototype with a top-mounted foldable solar panel, cable routing, and slotted enclosure vents to test real-world solar power delivery and airflow geometry outdoors.
+                                    Fabricated a 43 × 30 cm physical prototype ($150 CAD) with a removable roof, a <strong>FlexSolar 20W (450g) photovoltaic panel</strong> outputting 5V USB power, and dual 40 mm upHere U40 fans behind louvered intake/exhaust vents.
                                 </p>
                                 <div style="margin-top:18px">
                                     <div class="kv"><span class="k">Solar Fan Trials:</span><span class="v v-emerald">3 / 3 Passed (60s each)</span></div>
