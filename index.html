@@ -48,7 +48,6 @@
         <div class="blob b3"></div>
     </div>
     <div class="bg-layer grid-lines no-print" aria-hidden="true"></div>
-    <div class="bg-layer no-print" aria-hidden="true"><canvas id="particles"></canvas></div>
     <div class="bg-layer no-print" aria-hidden="true" style="overflow:hidden">
         <div class="gear gear-1" data-gear="0.12" data-spin="4">
             <svg viewBox="0 0 240 240" fill="none" stroke="currentColor">
@@ -212,7 +211,7 @@
             <div class="section-stack">
 
                 <div class="hero">
-                    <div class="stack" style="--gap:26px">
+                    <div class="hero-intro stack" style="--gap:26px" data-web>
                         <div data-reveal>
                             <span class="pill"><span class="live"></span><span>Bachelor of Applied Science • UBC Okanagan (Sept. 2026 – Present)</span></span>
                         </div>
@@ -223,7 +222,9 @@
                                 First-Year Engineering Student • CAD/CAM Manufacturing & Sustainable Design
                             </p>
                         </div>
+                    </div>
 
+                    <div class="hero-body stack" style="--gap:26px">
                         <div class="hero-prose" data-reveal style="--d:.45s">
                             <p>
                                 I am a first-year Bachelor of Applied Science (Engineering) student at the <strong>University of British Columbia — Okanagan Campus</strong> in Kelowna, BC. My path into engineering grew naturally out of a lifelong fascination with physics, hands-on fabrication, and understanding how mechanical systems work from the shop floor up.
@@ -262,20 +263,7 @@
                             <span class="conic-border" aria-hidden="true"></span>
                             <span class="glare" aria-hidden="true"></span>
                             <div class="headshot">
-                                <span class="scan-line" aria-hidden="true"></span>
-                                <img id="headshot-preview" src="" alt="Declan Joseph O'Donnell" class="hidden">
-                                <div id="headshot-fallback" class="headshot-fallback">
-                                    <div class="monogram" aria-hidden="true">DO</div>
-                                    <div>
-                                        <div class="n">Declan O'Donnell</div>
-                                        <div class="s">UBC Okanagan Engineering</div>
-                                    </div>
-                                </div>
-                                <label for="headshot-input" class="photo-btn no-print" data-cursor>
-                                    <i data-lucide="camera"></i>
-                                    <span>Add Photo</span>
-                                </label>
-                                <input type="file" id="headshot-input" accept="image/*" class="sr-only" onchange="previewHeadshot(event)">
+                                <img src="linkedinshot.jpg" width="1258" height="1600" alt="Headshot of Declan Joseph O'Donnell">
                             </div>
 
                             <div class="profile-tiles">
@@ -451,7 +439,7 @@
         <section id="section-design-project" class="tab-section">
             <div class="section-stack">
 
-                <div class="page-head">
+                <div class="page-head" data-web>
                     <div class="stack" style="--gap:20px; max-width:780px">
                         <div class="row" data-reveal>
                             <span class="pill amber">APSC 169 • Sustainable Engineering Design</span>
@@ -626,31 +614,105 @@
                             <div class="span-7 card card-pad" data-reveal="left">
                                 <div class="row-between" style="margin-bottom:14px">
                                     <span class="tag">PROTOTYPE 01</span>
-                                    <span class="caption">6-View Sketch & PV Sizing</span>
+                                    <span class="caption">6-View Orthographic Sketches</span>
                                 </div>
                                 <div class="blueprint">
                                     <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-                                    <svg viewBox="0 0 440 230" class="svgd" role="img" aria-label="Prototype 1 Dimensioned Side Elevation Diagram">
-                                        <g class="anim-photon">
-                                            <line x1="165" y1="16" x2="190" y2="41" class="s-amber" stroke-width="2.4" stroke-linecap="round"/>
-                                            <line x1="215" y1="26" x2="240" y2="51" class="s-amber" stroke-width="2.4" stroke-linecap="round"/>
-                                            <line x1="265" y1="38" x2="290" y2="63" class="s-amber" stroke-width="2.4" stroke-linecap="round"/>
+                                    <svg viewBox="0 0 470 500" class="svgd proto-fig" fill="none" role="img" aria-label="Prototype 1 sketch, redrawn: Side 5, the back face that faces inside the house. 31.5 by 35.4 inches, with two control dials and two displays up top and a louvered vent with a grate and filter below. All dimensions in inches.">
+                                        <defs>
+                                            <marker id="p1-arr" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.6 L8,4 L0,7.4 z" class="f-muted"/></marker>
+                                            <pattern id="p1-grate" width="5" height="10" patternUnits="userSpaceOnUse"><line x1="2.5" y1="0" x2="2.5" y2="10" class="s-emerald" stroke-width="0.7" opacity="0.75"/></pattern>
+                                        </defs>
+
+                                        <text x="237.5" y="28" font-size="11" font-weight="700" letter-spacing="1" class="f-ink fade-in" text-anchor="middle">SIDE #5 — BACK FACE (FACING INSIDE HOUSE)</text>
+                                        <text x="237.5" y="44" font-size="8.5" letter-spacing="0.8" class="f-muted fade-in" text-anchor="middle">ALL DIMENSIONS IN INCHES</text>
+
+                                        <!-- Housing outline -->
+                                        <rect x="80" y="60" width="315" height="354" rx="2" class="s-ink2 draw" stroke-width="2.2"/>
+
+                                        <!-- Control dials -->
+                                        <rect x="100" y="119" width="39" height="98" rx="2" class="s-muted draw" stroke-width="1.4"/>
+                                        <circle cx="119.5" cy="143.5" r="15.5" class="s-amber draw" stroke-width="2"/>
+                                        <circle cx="119.5" cy="192.5" r="15.5" class="s-amber draw" stroke-width="2"/>
+                                        <g class="s-amber fade-in" stroke-width="1.8" stroke-linecap="round">
+                                            <line x1="119.5" y1="143.5" x2="119.5" y2="132"/>
+                                            <line x1="119.5" y1="192.5" x2="128" y2="185"/>
                                         </g>
-                                        <line x1="95" y1="18" x2="95" y2="212" class="s-muted" stroke-width="2.2" stroke-dasharray="5,4"/>
-                                        <text x="86" y="34" font-size="10" class="f-muted fade-in" text-anchor="end">EXT. WALL</text>
-                                        <polygon points="95,48 320,122 320,178 95,178" class="f-skyfill s-sky draw" stroke-width="2.4"/>
-                                        <line x1="95" y1="45" x2="323" y2="119" class="s-amber draw" stroke-width="5" stroke-linecap="round"/>
-                                        <polyline points="95,178 95,210 250,178" fill="none" class="s-ink2 draw" stroke-width="2.4"/>
-                                        <path d="M 265,122 A 52,52 0 0,0 270,104" fill="none" class="s-amber draw" stroke-width="1.8"/>
-                                        <line x1="95" y1="122" x2="320" y2="122" class="s-muted" stroke-width="1.2" stroke-dasharray="3,3"/>
-                                        <text x="235" y="114" font-size="11" font-weight="700" class="f-amber-text fade-in">30° PV Tilt</text>
-                                        <text x="225" y="68" font-size="10.5" font-weight="600" class="f-amber-deep fade-in" transform="rotate(18 225 68)">Roof: 27.6" × 31.5"</text>
-                                        <text x="330" y="152" font-size="10.5" class="f-ink fade-in">15.0" Front</text>
-                                        <text x="104" y="112" font-size="10.5" class="f-ink fade-in">28.6" Back</text>
-                                        <text x="208" y="196" font-size="10.5" class="f-ink fade-in" text-anchor="middle">Depth: 23.6" | Width: 31.5"</text>
+
+                                        <!-- Displays -->
+                                        <rect x="159" y="119" width="216" height="39" rx="2" class="f-skyfill s-sky draw" stroke-width="1.8"/>
+                                        <rect x="159" y="178" width="216" height="39" rx="2" class="f-skyfill s-sky draw" stroke-width="1.8"/>
+                                        <text x="245" y="142" font-size="9.5" font-weight="600" letter-spacing="1" class="f-sky fade-in" text-anchor="middle">DISPLAY 1</text>
+                                        <text x="245" y="201" font-size="9.5" font-weight="600" letter-spacing="1" class="f-sky fade-in" text-anchor="middle">DISPLAY 2</text>
+
+                                        <!-- Interior vent: grate with filter behind -->
+                                        <rect x="100" y="284" width="275" height="110" rx="3" class="f-emeraldfill s-emerald draw" stroke-width="1.8"/>
+                                        <g class="s-emerald fade-in" stroke-width="1.2">
+                                            <rect x="110" y="291" width="255" height="10" rx="5" fill="url(#p1-grate)"/>
+                                            <rect x="110" y="308.2" width="255" height="10" rx="5" fill="url(#p1-grate)"/>
+                                            <rect x="110" y="325.4" width="255" height="10" rx="5" fill="url(#p1-grate)"/>
+                                            <rect x="110" y="342.6" width="255" height="10" rx="5" fill="url(#p1-grate)"/>
+                                            <rect x="110" y="359.8" width="255" height="10" rx="5" fill="url(#p1-grate)"/>
+                                            <rect x="110" y="377" width="255" height="10" rx="5" fill="url(#p1-grate)"/>
+                                        </g>
+
+                                        <!-- Dimension & extension lines -->
+                                        <g class="s-muted fade-in" stroke-width="0.8" opacity="0.7">
+                                            <line x1="80" y1="418" x2="80" y2="446"/>
+                                            <line x1="395" y1="418" x2="395" y2="446"/>
+                                            <line x1="399" y1="60" x2="432" y2="60"/>
+                                            <line x1="399" y1="414" x2="432" y2="414"/>
+                                            <line x1="100" y1="96" x2="100" y2="116"/>
+                                            <line x1="139" y1="96" x2="139" y2="116"/>
+                                            <line x1="159" y1="96" x2="159" y2="116"/>
+                                        </g>
+                                        <g class="s-muted fade-in" stroke-width="1" marker-start="url(#p1-arr)" marker-end="url(#p1-arr)">
+                                            <line x1="80" y1="440" x2="395" y2="440"/>
+                                            <line x1="426" y1="60" x2="426" y2="414"/>
+                                            <line x1="80" y1="100" x2="100" y2="100"/>
+                                            <line x1="100" y1="100" x2="139" y2="100"/>
+                                            <line x1="139" y1="100" x2="159" y2="100"/>
+                                            <line x1="300" y1="60" x2="300" y2="119"/>
+                                            <line x1="360" y1="119" x2="360" y2="158"/>
+                                            <line x1="360" y1="158" x2="360" y2="178"/>
+                                            <line x1="360" y1="178" x2="360" y2="217"/>
+                                            <line x1="375" y1="139" x2="395" y2="139"/>
+                                            <line x1="144" y1="119" x2="144" y2="217"/>
+                                            <line x1="300" y1="217" x2="300" y2="284"/>
+                                            <line x1="90" y1="284" x2="90" y2="394"/>
+                                            <line x1="375" y1="339" x2="395" y2="339"/>
+                                            <line x1="330" y1="394" x2="330" y2="414"/>
+                                        </g>
+                                        <line x1="60" y1="118" x2="108.5" y2="132.5" class="s-muted fade-in" stroke-width="1" marker-end="url(#p1-arr)"/>
+
+                                        <!-- Dimension values (inches) -->
+                                        <g class="fade-in" font-size="9" font-weight="600">
+                                            <text x="237.5" y="457" font-size="10.5" font-weight="700" class="f-ink" text-anchor="middle">31.5 in</text>
+                                            <text x="446" y="237" font-size="10.5" font-weight="700" class="f-ink" text-anchor="middle" transform="rotate(-90 446 237)">35.4 in</text>
+                                            <text x="90" y="94" class="f-muted" text-anchor="middle">2.0</text>
+                                            <text x="119.5" y="94" class="f-muted" text-anchor="middle">3.9</text>
+                                            <text x="149" y="94" class="f-muted" text-anchor="middle">2.0</text>
+                                            <text x="306" y="93" class="f-muted">5.9</text>
+                                            <text x="354" y="141.5" class="f-muted" text-anchor="end">3.9</text>
+                                            <text x="354" y="171" class="f-muted" text-anchor="end">2.0</text>
+                                            <text x="354" y="200.5" class="f-muted" text-anchor="end">3.9</text>
+                                            <text x="385" y="134" class="f-muted" text-anchor="middle">2.0</text>
+                                            <text x="157" y="168" class="f-muted" text-anchor="middle" transform="rotate(-90 157 168)">9.8</text>
+                                            <text x="306" y="254" class="f-muted">6.7</text>
+                                            <text x="74" y="342" class="f-muted" text-anchor="end">11.0</text>
+                                            <text x="385" y="334" class="f-muted" text-anchor="middle">2.0</text>
+                                            <text x="336" y="407" class="f-muted">2.0</text>
+                                            <text x="56" y="121" class="f-amber-text" text-anchor="end">Ø3.1</text>
+                                        </g>
+
+                                        <!-- Notes -->
+                                        <g class="fade-in" font-size="9.5">
+                                            <text x="80" y="480" class="f-ink2">• Two control dials + two displays mounted up top</text>
+                                            <text x="80" y="494" class="f-ink2">• Inner vents: grate with a filter behind</text>
+                                        </g>
                                     </svg>
                                 </div>
-                                <p class="fig-cap">Figure 3 — Orthographic Elevation & 30° PV Roof Geometry</p>
+                                <p class="fig-cap">Figure 3 — Side #5 Orthographic Sketch: Back Face Facing Inside the House (Redrawn from the Original)</p>
                             </div>
 
                             <div class="span-5 card card-pad-lg" data-reveal="right" data-tilt="4">
@@ -689,24 +751,13 @@
                             <div class="span-7 card card-pad order-1 lg-order-2" data-reveal="right">
                                 <div class="row-between" style="margin-bottom:14px">
                                     <span class="tag">PROTOTYPE 02</span>
-                                    <span class="caption">3D CAD & Material Trade-Off</span>
+                                    <span class="caption">3D CAD Assembly</span>
                                 </div>
                                 <div class="blueprint">
                                     <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-                                    <svg viewBox="0 0 440 230" class="svgd" role="img" aria-label="Prototype 2 CAD Housing Material Weight and Cost Tradeoff Chart">
-                                        <text x="14" y="24" font-size="10.5" font-weight="600" class="f-ink2 fade-in">Full-Scale Housing (0.57 ft³ Vol.)</text>
-                                        <text x="14" y="62" font-size="12" font-weight="600" class="f-emerald fade-in" style="font-family: var(--font-body)">Plastic</text>
-                                        <rect x="108" y="47" width="54" height="18" rx="3" class="f-emerald grow-x" style="--dd:.1s"/>
-                                        <text x="170" y="61" font-size="11" font-weight="700" class="f-emerald fade-in" style="--dd:.6s">34.2 lb • $30 CAD</text>
-                                        <text x="14" y="122" font-size="12" font-weight="600" class="f-sky fade-in" style="font-family: var(--font-body)">Aluminum</text>
-                                        <rect x="108" y="107" width="150" height="18" rx="3" class="f-sky grow-x" style="--dd:.3s"/>
-                                        <text x="266" y="121" font-size="11" font-weight="700" class="f-sky fade-in" style="--dd:.9s">96.9 lb • $130 CAD</text>
-                                        <text x="14" y="182" font-size="12" font-weight="600" class="f-red fade-in" style="font-family: var(--font-body)">Stainless</text>
-                                        <rect x="108" y="167" width="295" height="18" rx="3" class="f-red grow-x" opacity="0.88" style="--dd:.5s"/>
-                                        <text x="108" y="205" font-size="10.5" font-weight="600" class="f-red fade-in" style="--dd:1.2s">267.9 lb • $185 CAD (Rejected: Safety Hazard)</text>
-                                    </svg>
+                                    <img src="CADscreenshot1.png" width="690" height="702" loading="lazy" decoding="async" class="proto-fig" alt="SolidWorks render of the Prototype 2 CAD assembly: a grey housing with a solar-panel roof, two control dials, two displays, louvered vents and angled wall-mounting brackets">
                                 </div>
-                                <p class="fig-cap">Figure 4 — CAD Density & Cost Analysis (1:7.87 Scale)</p>
+                                <p class="fig-cap">Figure 4 — 3D CAD Assembly: Isometric View of the SolidWorks Model</p>
                             </div>
                         </div>
 
@@ -774,27 +825,9 @@
                                 </div>
                                 <div class="blueprint">
                                     <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-                                    <svg viewBox="0 0 440 230" class="svgd" role="img" aria-label="Prototype 3 Physical Solar Powered Fan and Airflow Test Diagram">
-                                        <rect x="92" y="72" width="256" height="114" rx="5" class="f-emeraldfill s-emerald draw" stroke-width="2.4"/>
-                                        <rect x="102" y="42" width="236" height="24" rx="3" class="f-panel s-panel" stroke-width="1.8"/>
-                                        <text x="220" y="58" font-size="10.5" font-weight="600" class="f-white" text-anchor="middle">FlexSolar 20W PV Panel (5V USB)</text>
-                                        <path d="M 338,54 L 368,54 L 368,122 L 308,122" fill="none" class="s-amber anim-dash-flow" stroke-width="2.8" stroke-dasharray="6 4"/>
-                                        <text x="375" y="92" font-size="10.5" font-weight="700" class="f-amber-text fade-in">5V DC</text>
-                                        <path d="M 22,114 L 88,114" class="s-sky anim-dash-flow" stroke-width="2.2" stroke-dasharray="5 3"/>
-                                        <path d="M 22,146 L 88,146" class="s-sky anim-dash-flow" stroke-width="2.2" stroke-dasharray="5 3"/>
-                                        <text x="16" y="102" font-size="10" font-weight="600" class="f-sky fade-in">Intake Vents</text>
-                                        <text x="16" y="164" font-size="9.5" class="f-muted fade-in">(Inward Flow)</text>
-                                        <rect x="256" y="96" width="46" height="66" rx="3" class="f-skyfill s-sky draw" stroke-width="1.8"/>
-                                        <text x="279" y="125" font-size="10" font-weight="700" class="f-sky-strong fade-in" text-anchor="middle">2×40mm</text>
-                                        <text x="279" y="139" font-size="9" class="f-sky-strong fade-in" text-anchor="middle">Fans</text>
-                                        <path d="M 352,116 L 418,116" class="s-emerald anim-dash-flow" stroke-width="2.8" stroke-dasharray="6 3"/>
-                                        <path d="M 352,142 L 418,142" class="s-emerald anim-dash-flow" stroke-width="2.8" stroke-dasharray="6 3"/>
-                                        <text x="355" y="164" font-size="10" font-weight="600" class="f-emerald-text fade-in">Exhaust Vent</text>
-                                        <text x="355" y="177" font-size="9.5" class="f-muted fade-in">(3/3 Trials Pass)</text>
-                                        <text x="220" y="206" font-size="10" class="f-ink2 fade-in" text-anchor="middle">43 cm × 30 cm Housing • $150 CAD Total Build</text>
-                                    </svg>
+                                    <img src="PHYSICALscreenshot1.png" width="796" height="1066" loading="lazy" decoding="async" class="proto-fig" alt="Physical Prototype 3: a white vented box housing with a folding FlexSolar panel on its roof, set on an outdoor table">
                                 </div>
-                                <p class="fig-cap">Figure 5 — Physical Solar-to-Fan & Vent Airflow Bench Setup</p>
+                                <p class="fig-cap">Figure 5 — Physical Prototype: FlexSolar 20W Panel on the Vented Housing</p>
                             </div>
 
                             <div class="span-5 card card-pad-lg" data-reveal="right" data-tilt="4">
@@ -946,7 +979,7 @@
         <!-- ========================================================= -->
         <section id="section-reflection" class="tab-section">
             <div class="section-stack">
-                <div class="page-head">
+                <div class="page-head" data-web>
                     <div class="stack" style="--gap:16px">
                         <span class="eyebrow emerald" data-reveal>APSC 169 ePortfolio • Metacognitive Reflection</span>
                         <h1 class="page-title split-words">Personal Engineering Reflection</h1>
@@ -957,33 +990,36 @@
                 <div class="card card-pad-lg stack" style="--gap:24px" data-reveal>
                     <div class="row-between" style="align-items:flex-end; gap:20px">
                         <div class="stack" style="--gap:10px">
-                            <span class="pill sky" style="width:max-content"><i data-lucide="video"></i><span>VIDEO REFLECTION SUBMISSION</span></span>
+                            <span class="pill sky" style="width:max-content"><i data-lucide="video"></i><span>VIDEO REFLECTION</span></span>
                             <h2 class="h3 split-words">
                                 APSC 169 Learning & Growth Reflection Video
                             </h2>
                             <p class="body-sm muted">
-                                Paste your unlisted YouTube or Vimeo link below (or select a local MP4/MOV file) to embed your video reflection directly on this page.
+                                A video walkthrough of my APSC 169 reflection: what I learned, why it matters, and what I will do next.
                             </p>
                         </div>
-
-                        <div class="embed-row no-print">
-                            <input type="text" id="reflection-video-url" placeholder="Paste YouTube/Vimeo URL..." class="input" aria-label="YouTube or Vimeo URL">
-                            <button type="button" onclick="embedReflectionVideo()" class="btn btn-primary btn-sm mono">
-                                <span class="btn-inner">Embed Video</span>
-                            </button>
-                        </div>
+                        <a href="https://youtu.be/9afp3fMbzoU" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-xs no-print">
+                            <span class="btn-inner"><span>Open on YouTube</span><i data-lucide="external-link"></i></span>
+                        </a>
                     </div>
 
-                    <div id="reflection-video-container" class="dropzone">
-                        <div class="dz-icon"><i data-lucide="play"></i></div>
-                        <h3 class="h4">Ready for Your Video Reflection Embed</h3>
-                        <p class="body-sm muted" style="max-width:460px; margin-top:6px">
-                            Once you upload your reflection video to YouTube (Unlisted) or Vimeo, paste the link in the box above and click <strong>Embed Video</strong>—or load a local video file below to preview it immediately.
-                        </p>
-                        <label for="reflection-file-input" class="btn btn-ghost btn-sm mono" style="margin-top:18px; cursor:pointer">
-                            <span class="btn-inner"><i data-lucide="upload" class="v-sky"></i><span>Preview Local Video File (.mp4 / .mov)</span></span>
-                        </label>
-                        <input type="file" id="reflection-file-input" accept="video/*" class="sr-only" onchange="previewLocalReflectionVideo(event)">
+                    <div id="reflection-video-box" class="video-frame">
+                        <div id="reflection-youtube-slot"></div>
+                        <button
+                            id="reflection-thumbnail-overlay"
+                            type="button"
+                            onclick="playReflectionVideo()"
+                            aria-label="Play Personal Reflection Video"
+                            class="video-thumb"
+                            data-cursor-label="Play">
+                            <img src="THUMBNAIL.jpg" width="1920" height="1445" loading="lazy" decoding="async" alt="Declan O'Donnell at his desk — APSC 169 Personal Reflection Video">
+                            <span class="overlay">
+                                <span class="play-btn">
+                                    <span class="pb-icon"><i data-lucide="play"></i></span>
+                                    <span>Play Reflection Video</span>
+                                </span>
+                            </span>
+                        </button>
                     </div>
                 </div>
 
@@ -1070,7 +1106,7 @@
         <!-- ========================================================= -->
         <section id="section-experience" class="tab-section print-include">
             <div class="section-stack">
-                <div class="page-head">
+                <div class="page-head" data-web>
                     <div class="stack" style="--gap:16px">
                         <span class="eyebrow sky" data-reveal>Industry, Operations & Builds</span>
                         <h1 class="page-title split-words">Work Experience & Engineering Projects</h1>
@@ -1223,7 +1259,7 @@
         <!-- ========================================================= -->
         <section id="section-skills" class="tab-section print-include">
             <div class="section-stack">
-                <div class="page-head">
+                <div class="page-head" data-web>
                     <div class="stack" style="--gap:16px">
                         <span class="eyebrow sky" data-reveal>Qualifications & Capabilities</span>
                         <h1 class="page-title split-words">Education, Technical Skills & Certifications</h1>
@@ -1389,7 +1425,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="footer no-print">
+    <footer class="footer no-print" data-web="footer">
         <div class="footer-word" aria-hidden="true">Declan O'Donnell</div>
         <div class="footer-row">
             <div>

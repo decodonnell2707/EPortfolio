@@ -34,8 +34,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initRiskMatrix();
     initPalette();
     initKeyboard();
-    initDropzone();
     initCadLazy();
+    initWebFields();
 
     const initialTab = window.location.hash.replace('#', '');
     switchTab(VALID_TABS.includes(initialTab) ? initialTab : 'about', false);
@@ -414,91 +414,115 @@ function initTiltAndSpotlight() {
     });
 }
 
-/* ---------- Particle constellation ---------- */
-function initParticles() {
-    const canvas = document.getElementById('particles');
-    if (!canvas || prefersReduced) return;
-    const ctx = canvas.getContext('2d');
-    let w, h, dpr, points = [];
+/* ---------- Interactive web: drifting connected dots behind the page titles + footer name ---------- */
+function initWebFields() {
+    if (prefersReduced) return;
+    const zones = Array.from(document.querySelectorAll('[data-web]'));
+    if (!zones.length) return;
+
     const mouse = { x: -9999, y: -9999 };
-
-    const accent = () => getComputedStyle(document.body).getPropertyValue('--a1').trim() || '#38bdf8';
-    const hexToRgb = hex => {
-        const m = hex.replace('#', '').match(/^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
-        return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : [56, 189, 248];
-    };
-    let rgb = hexToRgb(accent());
-    let target = rgb.slice();
-
-    const resize = () => {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = canvas.clientWidth; h = canvas.clientHeight;
-        canvas.width = w * dpr; canvas.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const count = Math.round(Math.min(70, (w * h) / 22000));
-        points = Array.from({ length: count }, () => ({
-            x: Math.random() * w, y: Math.random() * h,
-            vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
-            r: Math.random() * 1.4 + 0.5
-        }));
-    };
-    resize();
-    window.addEventListener('resize', resize);
     window.addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-    new MutationObserver(() => { target = hexToRgb(accent()); }).observe(document.body, { attributes: true, attributeFilter: ['data-section'] });
+    document.documentElement.addEventListener('pointerleave', () => { mouse.x = -9999; mouse.y = -9999; });
 
-    let running = true;
-    document.addEventListener('visibilitychange', () => {
-        running = !document.hidden;
-        if (running) requestAnimationFrame(frame);
+    const hexToRgb = hex => {
+        const m = String(hex).trim().replace('#', '').match(/^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+        return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : [114, 161, 242];
+    };
+    let rgb = [0, 0, 0];
+    let isDark = true;
+    const readTheme = () => {
+        rgb = hexToRgb(getComputedStyle(document.documentElement).getPropertyValue('--a1'));
+        isDark = document.documentElement.classList.contains('dark');
+    };
+    readTheme();
+    new MutationObserver(readTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+    const fields = zones.map(zone => {
+        const canvas = document.createElement('canvas');
+        canvas.className = 'web-field';
+        canvas.setAttribute('aria-hidden', 'true');
+        zone.appendChild(canvas);
+        return { zone, canvas, ctx: canvas.getContext('2d'), w: 0, h: 0, points: [], visible: false };
     });
 
-    function frame() {
-        if (!running) return;
-        rgb = rgb.map((c, i) => c + (target[i] - c) * 0.04);
-        const [r, g, b] = rgb.map(Math.round);
-        const isDark = document.documentElement.classList.contains('dark');
-        const baseA = isDark ? 0.5 : 0.35;
+    const seed = f => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        f.w = f.canvas.clientWidth;
+        f.h = f.canvas.clientHeight;
+        if (!f.w || !f.h) { f.points = []; return; }
+        f.canvas.width = Math.round(f.w * dpr);
+        f.canvas.height = Math.round(f.h * dpr);
+        f.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.round(Math.min(80, Math.max(22, (f.w * f.h) / 7000)));
+        f.points = Array.from({ length: count }, () => ({
+            x: Math.random() * f.w, y: Math.random() * f.h,
+            vx: (Math.random() - 0.5) * 0.22, vy: (Math.random() - 0.5) * 0.22,
+            r: Math.random() * 1.3 + 0.6
+        }));
+    };
+
+    const ro = new ResizeObserver(entries => entries.forEach(en => {
+        const f = fields.find(x => x.canvas === en.target);
+        if (f) seed(f);
+    }));
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+        const f = fields.find(x => x.canvas === en.target);
+        if (f) f.visible = en.isIntersecting;
+    }));
+    fields.forEach(f => { ro.observe(f.canvas); io.observe(f.canvas); });
+
+    const LINK = 135, REACH = 180, PUSH = 130;
+
+    const draw = f => {
+        const { ctx, w, h, points } = f;
+        const rect = f.canvas.getBoundingClientRect();
+        const mx = mouse.x - rect.left, my = mouse.y - rect.top;
+        const [r, g, b] = rgb;
+        const dotA = isDark ? 0.6 : 0.5;
+        const lineA = isDark ? 0.22 : 0.18;
+        const reachA = isDark ? 0.4 : 0.32;
         ctx.clearRect(0, 0, w, h);
 
         for (const p of points) {
             p.x += p.vx; p.y += p.vy;
             if (p.x < 0 || p.x > w) p.vx *= -1;
             if (p.y < 0 || p.y > h) p.vy *= -1;
-            const dx = p.x - mouse.x, dy = p.y - mouse.y;
-            const d2 = dx * dx + dy * dy;
-            if (d2 < 140 * 140) {
-                const f = (1 - Math.sqrt(d2) / 140) * 0.6;
-                p.x += (dx / Math.sqrt(d2 || 1)) * f;
-                p.y += (dy / Math.sqrt(d2 || 1)) * f;
+            const dx = p.x - mx, dy = p.y - my;
+            const d = Math.hypot(dx, dy);
+            if (d < PUSH && d > 0) {
+                const f2 = (1 - d / PUSH) * 0.55;
+                p.x += (dx / d) * f2;
+                p.y += (dy / d) * f2;
             }
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${r},${g},${b},${baseA})`;
+            ctx.fillStyle = `rgba(${r},${g},${b},${dotA})`;
             ctx.fill();
         }
-        const maxD = 130;
+
+        ctx.lineWidth = 1;
         for (let i = 0; i < points.length; i++) {
             const a = points[i];
             for (let j = i + 1; j < points.length; j++) {
                 const c = points[j];
-                const dx = a.x - c.x, dy = a.y - c.y;
-                const d = Math.sqrt(dx * dx + dy * dy);
-                if (d < maxD) {
-                    ctx.strokeStyle = `rgba(${r},${g},${b},${(1 - d / maxD) * (isDark ? 0.16 : 0.12)})`;
-                    ctx.lineWidth = 1;
+                const d = Math.hypot(a.x - c.x, a.y - c.y);
+                if (d < LINK) {
+                    ctx.strokeStyle = `rgba(${r},${g},${b},${(1 - d / LINK) * lineA})`;
                     ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(c.x, c.y); ctx.stroke();
                 }
             }
-            const mdx = a.x - mouse.x, mdy = a.y - mouse.y;
-            const md = Math.sqrt(mdx * mdx + mdy * mdy);
-            if (md < 180) {
-                ctx.strokeStyle = `rgba(${r},${g},${b},${(1 - md / 180) * 0.4})`;
-                ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+            const md = Math.hypot(a.x - mx, a.y - my);
+            if (md < REACH) {
+                ctx.strokeStyle = `rgba(${r},${g},${b},${(1 - md / REACH) * reachA})`;
+                ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mx, my); ctx.stroke();
             }
         }
+    };
+
+    const frame = () => {
+        fields.forEach(f => { if (f.visible && f.points.length) draw(f); });
         requestAnimationFrame(frame);
-    }
+    };
     requestAnimationFrame(frame);
 }
 
@@ -688,6 +712,7 @@ const PALETTE_ITEMS = [
     { group: 'Sections', label: 'Experience & Projects', icon: 'briefcase', key: '4', run: () => switchTab('experience') },
     { group: 'Sections', label: 'Skills, Education & Certifications', icon: 'graduation-cap', key: '5', run: () => switchTab('skills') },
     { group: 'Actions', label: 'Play Summary Video', icon: 'play', run: () => { switchTab('design-project'); setTimeout(() => { playSummaryVideo(); document.getElementById('summary-video-box').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 450); } },
+    { group: 'Actions', label: 'Play Reflection Video', icon: 'play', run: () => { switchTab('reflection'); setTimeout(() => { playReflectionVideo(); document.getElementById('reflection-video-box').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 450); } },
     { group: 'Actions', label: 'Copy Email', icon: 'copy', run: () => copyToClipboard('decodonnell2007@outlook.com', 'Copied decodonnell2007@outlook.com') },
     { group: 'Actions', label: 'Toggle Light / Dark Mode', icon: 'sun-moon', run: () => toggleTheme() },
     { group: 'Actions', label: 'Open on YouTube', icon: 'external-link', run: () => window.open('https://youtu.be/QNwazUX_4TI', '_blank', 'noopener') },
@@ -795,15 +820,15 @@ function initKeyboard() {
     });
 }
 
-/* ---------- Video: project summary ---------- */
-function playSummaryVideo() {
-    const slot = document.getElementById('summary-youtube-slot');
-    const overlay = document.getElementById('summary-thumbnail-overlay');
+/* ---------- Videos: custom thumbnail, swapped for the YouTube player on click ---------- */
+function playYouTube(slotId, overlayId, videoId, title) {
+    const slot = document.getElementById(slotId);
+    const overlay = document.getElementById(overlayId);
     if (!slot || slot.querySelector('iframe')) return;
 
     const iframe = document.createElement('iframe');
-    iframe.src = 'https://www.youtube.com/embed/QNwazUX_4TI?autoplay=1&rel=0';
-    iframe.title = 'APSC 169 Team L2E-4 — Solar-Powered Window-Mounted AC Summary Video';
+    iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+    iframe.title = title;
     iframe.setAttribute('frameborder', '0');
     iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -818,83 +843,12 @@ function playSummaryVideo() {
     }
 }
 
-/* ---------- Headshot ---------- */
-function previewHeadshot(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-        const img = document.getElementById('headshot-preview');
-        const fallback = document.getElementById('headshot-fallback');
-        img.src = e.target.result;
-        img.classList.remove('hidden');
-        fallback.classList.add('hidden');
-        img.animate([{ opacity: 0, transform: 'scale(1.08)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 700, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-        showToast('Headshot photo updated!');
-    };
-    reader.readAsDataURL(file);
+function playSummaryVideo() {
+    playYouTube('summary-youtube-slot', 'summary-thumbnail-overlay', 'QNwazUX_4TI', 'APSC 169 Team L2E-4 — Solar-Powered Window-Mounted AC Summary Video');
 }
 
-/* ---------- Reflection video ---------- */
-function setReflectionMedia(el) {
-    const container = document.getElementById('reflection-video-container');
-    container.className = 'dropzone is-embedded';
-    container.innerHTML = '';
-    container.appendChild(el);
-    container.animate([{ opacity: 0, transform: 'scale(0.98)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-}
-
-function embedReflectionVideo() {
-    const rawUrl = document.getElementById('reflection-video-url').value.trim();
-    if (!rawUrl) { showToast('Please paste a YouTube or Vimeo link first.'); return; }
-
-    let embedSrc = '';
-    const ytMatch = rawUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
-    const vimeoMatch = rawUrl.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-
-    if (ytMatch && ytMatch[1]) embedSrc = `https://www.youtube.com/embed/${ytMatch[1]}`;
-    else if (vimeoMatch && vimeoMatch[1]) embedSrc = `https://player.vimeo.com/video/${vimeoMatch[1]}`;
-    else { showToast('Could not parse video ID. Try a standard YouTube or Vimeo URL.'); return; }
-
-    const iframe = document.createElement('iframe');
-    iframe.src = embedSrc;
-    iframe.title = "Declan O'Donnell — APSC 169 Personal Reflection Video";
-    iframe.setAttribute('frameborder', '0');
-    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-    iframe.allowFullscreen = true;
-    setReflectionMedia(iframe);
-    showToast('Reflection video embedded!');
-}
-
-function loadLocalVideo(file) {
-    if (!file || !file.type.startsWith('video/')) return;
-    const video = document.createElement('video');
-    video.controls = true;
-    video.src = URL.createObjectURL(file);
-    video.style.objectFit = 'contain';
-    setReflectionMedia(video);
-    showToast(`Loaded "${file.name}" for preview.`);
-}
-
-function previewLocalReflectionVideo(event) {
-    loadLocalVideo(event.target.files[0]);
-}
-
-function initDropzone() {
-    const dz = document.getElementById('reflection-video-container');
-    if (!dz) return;
-    ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => {
-        if (dz.classList.contains('is-embedded')) return;
-        e.preventDefault();
-        dz.classList.add('is-drag');
-    }));
-    ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, () => dz.classList.remove('is-drag')));
-    dz.addEventListener('drop', e => {
-        if (dz.classList.contains('is-embedded')) return;
-        e.preventDefault();
-        loadLocalVideo(e.dataTransfer.files[0]);
-    });
+function playReflectionVideo() {
+    playYouTube('reflection-youtube-slot', 'reflection-thumbnail-overlay', '9afp3fMbzoU', "Declan O'Donnell — APSC 169 Personal Reflection Video");
 }
 
 /* ---------- Clipboard + toasts ---------- */
